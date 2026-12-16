@@ -18,6 +18,13 @@ const features = [
     href:  '/signup',
   },
   {
+    icon: <BookOpen className="w-6 h-6" />,
+    title: 'Grade 4 Literacy Hub',
+    desc:  'Caribbean fluency checks, word lab, Patwa–SJE bridge, MoESYI-style mock test and RTI grouping.',
+    color: 'bg-brand-100 text-brand-700',
+    href:  '/grade-4-hub.html',
+  },
+  {
     icon: <Zap className="w-6 h-6" />,
     title: 'Interactive Activities',
     desc:  'Drag-and-drop phoneme segmentation, word building, flashcards, and more.',
@@ -241,6 +248,7 @@ export default function HomePage() {
           <Link href="/signup"    className="hover:text-brand-700 transition-colors">Sign Up</Link>
           <Link href="/login"     className="hover:text-brand-700 transition-colors">Log In</Link>
           <Link href="/signup?role=teacher" className="hover:text-brand-700 transition-colors">For Teachers</Link>
+          <a href="/grade-4-hub.html" className="hover:text-brand-700 transition-colors">Grade 4 Hub</a>
         </div>
         KELO Literacy Program © {new Date().getFullYear()} · <em>Knowledge Empowers, Literacy Opens Doors</em> 🇯🇲
       </footer>

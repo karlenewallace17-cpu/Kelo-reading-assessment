@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KELO Reading · Global Roots Grade 4 Literacy & Assessment Hub</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        caribbean: {
+                            navy: '#0B2545',
+                            deep: '#13315C',
+                            emerald: '#047857',
+                            emeraldLight: '#10B981',
+                            gold: '#F59E0B',
+                            goldLight: '#FEF3C7',
+                            sand: '#F8FAFC',
+                            coral: '#E11D48'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #F1F5F9;
+            color: #0F172A;
+        }
+        .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        /* Custom scrollbar for sleek navigation */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        .word-token {
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+        .word-token:hover {
+            transform: translateY(-1px);
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            body {
+                background: white !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row antialiased selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- Toast / Notification Banner (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Mobile Header -->
+    <header class="lg:hidden bg-[#0B2545] text-white px-4 py-3.5 flex items-center justify-between shadow-md no-print sticky top-0 z-40">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-amber-400 flex items-center justify-center text-[#0B2545] font-extrabold shadow">
+                GR
+            </div>
+            <div>
+                <h1 class="font-display font-bold text-base leading-tight">Global Roots</h1>
+                <p class="text-[11px] text-amber-300 font-medium">Caribbean Grade 4 Literacy Hub</p>
+            </div>
+        </div>
+        <button id="mobile-menu-btn" onclick="toggleMobileSidebar()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-[#0B2545] text-white transform -translate-x-full lg:translate-x-0 lg:static lg:flex lg:flex-col justify-between transition-transform duration-300 ease-in-out shadow-2xl no-print">
+        <div>
+            <!-- Brand Header -->
+            <div class="p-6 border-b border-white/10">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-500 via-teal-400 to-amber-400 flex items-center justify-center text-[#0B2545] font-display font-extrabold text-xl shadow-lg">
+                        GR
+                    </div>
+                    <div>
+                        <span class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-300 rounded-full mb-0.5">
+                            MoESYI • NSC • CARICOM
+                        </span>
+                        <h1 class="font-display font-extrabold text-lg tracking-tight leading-none text-white">Global Roots</h1>
+                        <p class="text-xs text-slate-300 mt-0.5">Grade 4 Literacy & Assessment</p>
+                        <a href="/" class="text-[11px] text-amber-300 hover:underline">← KELO Reading home</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Navigation Links -->
+            <nav class="p-4 space-y-1.5">
+                <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-2">Core Literacy Modules</p>
+
+                <button onclick="switchTab('dibels')" id="nav-dibels" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all bg-emerald-600 text-white shadow-md">
+                    <i data-lucide="timer" class="w-5 h-5 text-amber-300 shrink-0"></i>
+                    <div>
+                        <div class="font-semibold">1-Minute Fluency Check</div>
+                        <div class="text-[11px] opacity-80">ORF Fluency & Tier Benchmark</div>
+                    </div>
+                </button>
+
+                <button onclick="switchTab('ufli')" id="nav-ufli" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-all">
+                    <i data-lucide="heart-handshake" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                    <div>
+                        <div class="font-semibold">Word Lab</div>
+                        <div class="text-[11px] opacity-75">Heart Words, Syllables & NSC Bank</div>
+                    </div>
+                </button>
+
+                <button onclick="switchTab('stellar')" id="nav-stellar" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-all">
+                    <i data-lucide="languages" class="w-5 h-5 text-amber-400 shrink-0"></i>
+                    <div>
+                        <div class="font-semibold">Patwa–SJE Bridge</div>
+                        <div class="text-[11px] opacity-75">Contrastive Analysis Studio</div>
+                    </div>
+                </button>
+
+                <button onclick="switchTab('moesyi')" id="nav-moesyi" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-all">
+                    <i data-lucide="file-check-2" class="w-5 h-5 text-sky-400 shrink-0"></i>
+                    <div>
+                        <div class="font-semibold">MoESYI Grade 4 Mock</div>
+                        <div class="text-[11px] opacity-75">3-Part National Exam Simulator</div>
+                    </div>
+                </button>
+
+                <button onclick="switchTab('planner')" id="nav-planner" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium text-slate-300 hover:bg-white/10 hover:text-white transition-all">
+                    <i data-lucide="calendar-clock" class="w-5 h-5 text-rose-400 shrink-0"></i>
+                    <div>
+                        <div class="font-semibold">60-Min Lesson & RTI Hub</div>
+                        <div class="text-[11px] opacity-75">KELO small-group intervention</div>
+                    </div>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Global Frameworks Badge Footer -->
+        <div class="p-4 m-4 rounded-2xl bg-[#13315C] border border-white/10">
+            <div class="flex items-center gap-2 text-amber-300 text-xs font-bold mb-1.5">
+                <i data-lucide="globe" class="w-4 h-4"></i>
+                <span>Integrated Global Evidence</span>
+            </div>
+            <p class="text-[11px] text-slate-300 leading-relaxed">
+                Uniting <strong>Jamaica MoESYI NSC</strong> with <strong>Science of Reading</strong> practice: explicit phonics, morphology, fluency checks and shared-book language bridging.
+            </p>
+        </div>
+    </aside>
+
+    <!-- Backdrop for mobile drawer -->
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/60 z-30 hidden lg:hidden"></div>
+
+    <!-- Main Workspace -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+
+        <!-- Top Context Bar -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200/80 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 no-print">
+            <div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Grade 4 Benchmark: 115–130 WCPM</span>
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800">Science of Reading Aligned</span>
+                </div>
+                <h2 id="module-title" class="font-display font-bold text-xl sm:text-2xl text-[#0B2545] mt-1.5">1-Minute Oral Reading Fluency Check</h2>
+            </div>
+            <div class="flex items-center gap-2 self-start sm:self-center">
+                <div class="text-right hidden md:block mr-2">
+                    <div class="text-xs font-semibold text-slate-500">Regional Standard</div>
+                    <div class="text-xs font-bold text-[#0B2545]">Jamaica & CARICOM Primary</div>
+                </div>
+                <button onclick="openFrameworkModal()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold flex items-center gap-1.5 transition">
+                    <i data-lucide="info" class="w-4 h-4 text-emerald-700"></i>
+                    <span>Program Blueprint</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 1: 1-MINUTE FLUENCY CHECK                            -->
+        <!-- ===================================================================== -->
+        <section id="tab-dibels" class="module-section space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Left/Main Passage Area -->
+                <div class="lg:col-span-2 bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                        <div>
+                            <label for="passage-select" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Select Cultural Benchmark Passage</label>
+                            <select id="passage-select" onchange="loadDibelsPassage()" class="w-full sm:w-80 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2 text-sm font-semibold text-[#0B2545] focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                                <option value="0">1. Misty Trails of the Blue Mountains (Informational)</option>
+                                <option value="1">2. Nanny of the Maroons & Windward Spirit (Heritage)</option>
+                                <option value="2">3. Anansi and the Harvest Festival Stew (Narrative)</option>
+                                <option value="3">4. Caring for Cockpit Country & Reefs (Science/Env)</option>
+                            </select>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span id="passage-word-count" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">142 Words</span>
+                            <button onclick="readPassageAloud()" class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold flex items-center gap-1.5 transition" title="Listen to model fluent reading">
+                                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                <span>Model Audio</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Instructions Banner -->
+                    <div class="mt-4 p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-start gap-2.5">
+                        <i data-lucide="mouse-pointer-click" class="w-4 h-4 text-emerald-700 shrink-0 mt-0.5"></i>
+                        <div>
+                            <strong>Assessor Instructions:</strong> Click <strong>Start 60s Timer</strong> as the student begins reading aloud. Click any word mispronounced, skipped, or hesitated on (>3 sec) to mark an error. At 0:00 (or when finished), click the <strong>last word read</strong> to compute exact WCPM & Tier placement.
+                        </div>
+                    </div>
+
+                    <!-- Interactive Passage Word Grid -->
+                    <div id="dibels-passage-box" class="mt-5 p-5 rounded-2xl bg-slate-50 border border-slate-200 leading-relaxed text-lg sm:text-xl font-medium text-slate-800 flex flex-wrap gap-x-1.5 gap-y-2.5">
+                        <!-- Words injected by JS -->
+                    </div>
+
+                    <!-- Legend -->
+                    <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-500">
+                        <div class="flex flex-wrap items-center gap-4">
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> Marked Error (Click word to toggle)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-amber-400 inline-block"></span> Last Word Reached (Set via button below)</span>
+                        </div>
+                        <button id="set-last-word-mode-btn" onclick="toggleLastWordMode()" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold transition">
+                            Mode: Mark Errors
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Control & Live Telemetry Panel -->
+                <div class="space-y-6">
+                    <!-- Timer Card -->
+                    <div class="bg-[#0B2545] text-white rounded-2xl p-6 shadow-lg">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Fluency Timer</span>
+                            <span id="timer-status-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 text-slate-200">Ready</span>
+                        </div>
+                        <div class="text-center my-4">
+                            <div id="dibels-timer-display" class="font-display font-extrabold text-6xl tracking-tight text-white tabular-nums">01:00</div>
+                            <p class="text-xs text-slate-300 mt-1">Target Grade 4 Benchmark: <strong>115–130+ WCPM</strong></p>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 mt-5">
+                            <button id="btn-start-timer" onclick="startDibelsTimer()" class="col-span-2 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#0B2545] font-display font-extrabold text-sm flex items-center justify-center gap-2 shadow transition">
+                                <i data-lucide="play" class="w-4 h-4 fill-current"></i>
+                                <span>Start 60s</span>
+                            </button>
+                            <button onclick="resetDibels()" class="py-3 px-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm flex items-center justify-center gap-1 transition">
+                                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                                <span>Reset</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Real-time Metrics & Tier Recommendation -->
+                    <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                        <h3 class="font-display font-bold text-base text-[#0B2545] mb-4 flex items-center gap-2">
+                            <i data-lucide="bar-chart-3" class="w-5 h-5 text-emerald-600"></i>
+                            <span>Live Diagnostic Score</span>
+                        </h3>
+
+                        <div class="grid grid-cols-3 gap-2.5 text-center mb-5">
+                            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+                                <div class="text-[11px] font-semibold text-slate-500">Words Read</div>
+                                <div id="metric-total-read" class="font-display font-extrabold text-xl text-[#0B2545] mt-0.5">0</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-rose-50 border border-rose-200">
+                                <div class="text-[11px] font-semibold text-rose-700">Errors</div>
+                                <div id="metric-errors" class="font-display font-extrabold text-xl text-rose-700 mt-0.5">0</div>
+                            </div>
+                            <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                                <div class="text-[11px] font-semibold text-emerald-700">Accuracy</div>
+                                <div id="metric-accuracy" class="font-display font-extrabold text-xl text-emerald-700 mt-0.5">100%</div>
+                            </div>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-gradient-to-r from-[#0B2545] to-[#13315C] text-white text-center mb-4">
+                            <div class="text-xs uppercase tracking-wider text-amber-300 font-bold">Words Correct Per Minute</div>
+                            <div id="metric-wcpm" class="font-display font-extrabold text-4xl mt-1">0 <span class="text-base font-normal text-slate-300">WCPM</span></div>
+                        </div>
+
+                        <!-- Automated Tier Placement Box -->
+                        <div id="tier-recommendation-box" class="p-4 rounded-xl bg-slate-100 border border-slate-200 text-xs text-slate-700 space-y-1.5">
+                            <div class="font-bold text-slate-900 flex items-center gap-1.5">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+                                <span>Tier Placement & Action Plan</span>
+                            </div>
+                            <p id="tier-recommendation-text">Run the 60-second probe or click words to generate an automatic intervention grouping.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 2: HEART WORDS & MORPHOLOGY WORD LAB                                  -->
+        <!-- ===================================================================== -->
+        <section id="tab-ufli" class="module-section hidden space-y-6">
+            <!-- Top Row: Heart Word Mapper + Syllable & Morphology Builder -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Heart Word Mapper -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 text-xs font-bold">Orthographic Mapping</span>
+                            <button onclick="pronounceWord(currentHeartWord.word)" class="px-3 py-1.5 rounded-xl bg-[#0B2545] hover:bg-[#13315C] text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                                <i data-lucide="volume-2" class="w-4 h-4 text-amber-300"></i>
+                                <span>Hear Word</span>
+                            </button>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-[#0B2545]">Grade 4 Irregular "Heart Word" Mapper</h3>
+                        <p class="text-xs text-slate-600 mt-1">Select a high-frequency or Jamaican cultural word. Click any sound box to toggle the <strong>Heart (♥)</strong> marker over irregular graphemes students must learn by heart.</p>
+
+                        <!-- Word Pills -->
+                        <div id="heart-word-pills" class="flex flex-wrap gap-2 mt-4">
+                            <!-- Injected via JS -->
+                        </div>
+
+                        <!-- Interactive Elkonin Sound Boxes -->
+                        <div class="mt-6 p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+                            <div id="heart-word-display" class="font-display font-extrabold text-3xl text-[#0B2545] tracking-wide mb-4">although</div>
+                            <div id="elkonin-boxes" class="flex flex-wrap justify-center gap-3 my-4">
+                                <!-- Grapheme boxes injected via JS -->
+                            </div>
+                            <p id="heart-word-explanation" class="text-xs text-slate-600 bg-white p-3 rounded-xl border border-slate-200 mt-4 text-left leading-relaxed">
+                                <!-- Explanation injected via JS -->
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Morphology & Syllable Division Lab -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">Morphology & Syllables</span>
+                            <button onclick="pronounceBuiltWord()" class="px-3 py-1.5 rounded-xl bg-emerald-700 hover:bg-emerald-600 text-white text-xs font-semibold flex items-center gap-1.5 transition">
+                                <i data-lucide="volume-2" class="w-4 h-4"></i>
+                                <span>Blend & Read</span>
+                            </button>
+                        </div>
+                        <h3 class="font-display font-bold text-lg text-[#0B2545]">Multisyllabic Word & Affix Builder</h3>
+                        <p class="text-xs text-slate-600 mt-1">Combine prefixes, Caribbean/NSC root words, and suffixes to practice structural analysis tested on the MoESYI Word Recognition paper.</p>
+
+                        <!-- Builder Selectors -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Prefix</label>
+                                <select id="morph-prefix" onchange="updateMorphologyBuilder()" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-2.5 text-sm font-semibold text-[#0B2545]">
+                                    <option value="|">(None)</option>
+                                    <option value="un|not">un- (not)</option>
+                                    <option value="dis|opposite of">dis- (opposite)</option>
+                                    <option value="re|again">re- (again)</option>
+                                    <option value="im|not">im- (not)</option>
+                                    <option value="pre|before">pre- (before)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Base / Root</label>
+                                <select id="morph-root" onchange="updateMorphologyBuilder()" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-2.5 text-sm font-semibold text-[#0B2545]">
+                                    <option value="comfort|ease or well-being">comfort</option>
+                                    <option value="agree|have the same opinion">agree</option>
+                                    <option value="protect|keep safe from harm">protect</option>
+                                    <option value="celebrate|honour a special event">celebrate</option>
+                                    <option value="danger|possibility of harm">danger</option>
+                                    <option value="possible|able to be done">possible</option>
+                                    <option value="transport|carry from place to place">transport</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Suffix</label>
+                                <select id="morph-suffix" onchange="updateMorphologyBuilder()" class="w-full rounded-xl border border-slate-300 bg-slate-50 p-2.5 text-sm font-semibold text-[#0B2545]">
+                                    <option value="|">(None)</option>
+                                    <option value="able|capable of being">-able</option>
+                                    <option value="ment|act or state of">-ment</option>
+                                    <option value="tion|act or process of">-tion</option>
+                                    <option value="ous|full of">-ous</option>
+                                    <option value="ly|in a certain way">-ly</option>
+                                    <option value="ful|full of">-ful</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Constructed Word Output -->
+                        <div class="mt-5 p-5 rounded-2xl bg-amber-50/70 border border-amber-200 text-center">
+                            <div class="text-xs font-bold uppercase tracking-wider text-amber-800">Constructed Multisyllabic Word</div>
+                            <div id="morph-result-word" class="font-display font-extrabold text-3xl text-[#0B2545] mt-1">uncomfortable</div>
+                            <div id="morph-syllables" class="inline-block mt-2 px-3 py-1 rounded-full bg-white border border-amber-300 text-xs font-bold text-emerald-800">
+                                Syllable Scoop: un • com • fort • a • ble (5 syllables)
+                            </div>
+                            <p id="morph-meaning" class="text-xs text-slate-700 mt-3 bg-white p-3 rounded-xl border border-amber-200/80">
+                                <strong>Meaning:</strong> Not in a state of ease or well-being.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Row: Searchable Jamaica Grade 4 NSC + Cultural Word Bank -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-[#0B2545]">Jamaica Grade 4 NSC & Caribbean Core Word Bank</h3>
+                        <p class="text-xs text-slate-600">Click any word card to hear Standard Jamaican English pronunciation and view its phoneme/syllable breakdown.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="word-search" oninput="filterWordBank()" placeholder="Search word..." class="rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        <select id="word-category-filter" onchange="filterWordBank()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-sm font-semibold text-slate-700">
+                            <option value="all">All Categories</option>
+                            <option value="High-Frequency / Academic">High-Frequency / Academic</option>
+                            <option value="Jamaican Cultural & NSC">Jamaican Cultural & NSC</option>
+                            <option value="Morphology & Multisyllabic">Morphology & Multisyllabic</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="word-bank-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                    <!-- Word cards injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 3: PATWA-TO-SJE CONTRASTIVE BRIDGE           -->
+        <!-- ===================================================================== -->
+        <section id="tab-stellar" class="module-section hidden space-y-6">
+            <div class="bg-gradient-to-r from-[#0B2545] to-[#13315C] text-white rounded-2xl p-6 shadow-md">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="max-w-2xl">
+                        <span class="px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold">Shared Book + Jamaica Bilingual Literacy</span>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl mt-2">Contrastive Analysis: Jamaican Creole (Patwa) & Standard Jamaican English (SJE)</h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1.5 leading-relaxed">
+                            Respecting home language while explicitly teaching the grammatical code-switch required for Grade 4 MoESYI comprehension and writing success.
+                        </p>
+                    </div>
+                    <div class="bg-white/10 border border-white/15 rounded-xl p-3.5 text-xs shrink-0">
+                        <div class="font-bold text-amber-300">MLEA & Shared Book Strategy</div>
+                        <div class="text-slate-200 mt-1">1. Notice Home Pattern<br>2. Compare SJE Rule<br>3. Code-Switch in Print</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grammar Rule Comparison Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">1. Pluralization Markers</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[11px] font-bold">NSC Grammar Focus</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 mt-3 text-sm">
+                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                            <div class="text-[11px] font-bold text-amber-800 uppercase">Jamaican Creole (Patwa)</div>
+                            <p class="font-semibold text-slate-800 mt-1">"Di mango <strong>dem</strong> sweet."</p>
+                            <p class="text-xs text-slate-600 mt-1">Uses post-nominal <em>dem</em> to show plural.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div class="text-[11px] font-bold text-emerald-800 uppercase">Standard Jamaican English</div>
+                            <p class="font-semibold text-slate-800 mt-1">"The mango<strong>es are</strong> sweet."</p>
+                            <p class="text-xs text-slate-600 mt-1">Uses inflectional suffix <em>-s / -es</em> + plural verb.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">2. Past Tense & Habitual Aspect</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[11px] font-bold">NSC Grammar Focus</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 mt-3 text-sm">
+                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                            <div class="text-[11px] font-bold text-amber-800 uppercase">Jamaican Creole (Patwa)</div>
+                            <p class="font-semibold text-slate-800 mt-1">"Him <strong>did go</strong> a market yesterday."</p>
+                            <p class="text-xs text-slate-600 mt-1">Uses pre-verbal marker <em>did / ben</em> + base verb.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div class="text-[11px] font-bold text-emerald-800 uppercase">Standard Jamaican English</div>
+                            <p class="font-semibold text-slate-800 mt-1">"<strong>He went</strong> to the market yesterday."</p>
+                            <p class="text-xs text-slate-600 mt-1">Uses irregular past verb <em>went</em> or <em>-ed</em> suffix.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">3. Subject-Verb Agreement & Copula</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[11px] font-bold">NSC Grammar Focus</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 mt-3 text-sm">
+                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                            <div class="text-[11px] font-bold text-amber-800 uppercase">Jamaican Creole (Patwa)</div>
+                            <p class="font-semibold text-slate-800 mt-1">"Mi sister <strong>ready</strong> fi school."</p>
+                            <p class="text-xs text-slate-600 mt-1">Adjectives act as predicates without <em>is/am/are</em>.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div class="text-[11px] font-bold text-emerald-800 uppercase">Standard Jamaican English</div>
+                            <p class="font-semibold text-slate-800 mt-1">"<strong>My</strong> sister <strong>is</strong> ready <strong>for</strong> school."</p>
+                            <p class="text-xs text-slate-600 mt-1">Requires linking verb <em>is</em> before the adjective.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">4. Possession (Ownership)</span>
+                        <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-800 text-[11px] font-bold">NSC Grammar Focus</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 mt-3 text-sm">
+                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200">
+                            <div class="text-[11px] font-bold text-amber-800 uppercase">Jamaican Creole (Patwa)</div>
+                            <p class="font-semibold text-slate-800 mt-1">"Dat a <strong>Devon book</strong>."</p>
+                            <p class="text-xs text-slate-600 mt-1">Juxtaposes owner and object directly.</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200">
+                            <div class="text-[11px] font-bold text-emerald-800 uppercase">Standard Jamaican English</div>
+                            <p class="font-semibold text-slate-800 mt-1">"<strong>That is Devon's</strong> book."</p>
+                            <p class="text-xs text-slate-600 mt-1">Uses apostrophe + <em>s</em> (<em>'s</em>) to show ownership.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Code-Switching Sentence Studio -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h4 class="font-display font-bold text-lg text-[#0B2545]">Interactive Code-Switching Practice Studio</h4>
+                        <p class="text-xs text-slate-600">Translate each spoken Jamaican Creole sentence into formal Standard Jamaican English for a Grade 4 composition.</p>
+                    </div>
+                    <span id="stellar-score-badge" class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold self-start">Score: 0 / 4</span>
+                </div>
+
+                <div id="stellar-drills-container" class="space-y-4">
+                    <!-- Drills injected via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 4: MoESYI GRADE 4 MOCK ASSESSMENT SIMULATOR                    -->
+        <!-- ===================================================================== -->
+        <section id="tab-moesyi" class="module-section hidden space-y-6">
+            <!-- Sub-navigation for the 3 Exam Papers -->
+            <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="switchExamPart('partA')" id="btn-partA" class="exam-part-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#0B2545] text-white transition">
+                        Part A: Word Recognition
+                    </button>
+                    <button onclick="switchExamPart('partB')" id="btn-partB" class="exam-part-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Part B: Functional & Passage Comprehension
+                    </button>
+                    <button onclick="switchExamPart('partC')" id="btn-partC" class="exam-part-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">
+                        Part C: Guided Writing & NSC Rubric
+                    </button>
+                </div>
+                <button onclick="calculateFullMockReport()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow transition">
+                    <i data-lucide="award" class="w-4 h-4"></i>
+                    <span>Generate Mastery Report</span>
+                </button>
+            </div>
+
+            <!-- Overall Mastery Report Banner (Hidden until generated) -->
+            <div id="mock-mastery-report" class="hidden bg-gradient-to-r from-emerald-800 to-[#0B2545] text-white rounded-2xl p-6 shadow-lg">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-[#0B2545] text-xs font-extrabold uppercase">MoESYI Attainment Summary</span>
+                        <h3 id="report-attainment-level" class="font-display font-extrabold text-2xl mt-1.5">Mastery Achieved!</h3>
+                        <p id="report-feedback" class="text-xs sm:text-sm text-slate-200 mt-1"></p>
+                    </div>
+                    <div class="flex gap-3 text-center">
+                        <div class="bg-white/10 rounded-xl p-3 min-w-[90px]">
+                            <div class="text-[11px] text-amber-300 font-bold">Word Rec.</div>
+                            <div id="rep-score-a" class="font-display font-extrabold text-xl">0/5</div>
+                        </div>
+                        <div class="bg-white/10 rounded-xl p-3 min-w-[90px]">
+                            <div class="text-[11px] text-amber-300 font-bold">Comprehension</div>
+                            <div id="rep-score-b" class="font-display font-extrabold text-xl">0/6</div>
+                        </div>
+                        <div class="bg-white/10 rounded-xl p-3 min-w-[90px]">
+                            <div class="text-[11px] text-amber-300 font-bold">Writing Rubric</div>
+                            <div id="rep-score-c" class="font-display font-extrabold text-xl">0/5</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART A: WORD RECOGNITION -->
+            <div id="exam-partA" class="exam-part-panel bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                <div class="border-b border-slate-100 pb-3">
+                    <h3 class="font-display font-bold text-lg text-[#0B2545]">Part A: Word Recognition, Homophones & Context Clues</h3>
+                    <p class="text-xs text-slate-600">Select the best word to complete each sentence, modeled on the Jamaica Grade 4 Literacy Test.</p>
+                </div>
+                <div id="partA-questions" class="space-y-4">
+                    <!-- Injected via JS -->
+                </div>
+            </div>
+
+            <!-- PART B: FUNCTIONAL TEXT & PASSAGE COMPREHENSION -->
+            <div id="exam-partB" class="exam-part-panel hidden space-y-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- Left Stimulus Column (Functional Notice + Story) -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <!-- Functional Text Artifact: Jamaican School Canteen & Hurricane Notice -->
+                        <div class="bg-amber-50 rounded-2xl p-5 border-2 border-amber-300 shadow-sm">
+                            <div class="flex items-center justify-between border-b border-amber-300 pb-2.5 mb-3">
+                                <span class="text-xs font-extrabold uppercase tracking-wider text-amber-900">Stimulus 1: Functional Text</span>
+                                <span class="px-2 py-0.5 rounded bg-amber-200 text-amber-950 text-[10px] font-bold">Canteen Menu & Notice</span>
+                            </div>
+                            <h4 class="font-display font-extrabold text-base text-center text-[#0B2545]">ST. ELIZABETH PRIMARY CANTEEN SPECIALS</h4>
+                            <p class="text-[11px] text-center text-slate-600 mb-3">Open Monday – Friday | 10:00 a.m. – 1:30 p.m.</p>
+                            <table class="w-full text-xs text-left border-collapse bg-white rounded-xl overflow-hidden shadow-xs">
+                                <thead>
+                                    <tr class="bg-[#0B2545] text-white">
+                                        <th class="p-2">Day</th>
+                                        <th class="p-2">Nutritious Meal</th>
+                                        <th class="p-2 text-right">Cost</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-200">
+                                    <tr><td class="p-2 font-bold">Monday</td><td class="p-2">Stew Peas & Brown Rice + June Plum Juice</td><td class="p-2 text-right font-semibold">$250</td></tr>
+                                    <tr><td class="p-2 font-bold">Wednesday</td><td class="p-2">Baked Chicken, Bammy & Steamed Callaloo</td><td class="p-2 text-right font-semibold">$300</td></tr>
+                                    <tr><td class="p-2 font-bold">Friday</td><td class="p-2">Escoveitch Fish, Festival & Fresh Fruit Cup</td><td class="p-2 text-right font-semibold">$350</td></tr>
+                                </tbody>
+                            </table>
+                            <div class="mt-3 p-2.5 rounded-lg bg-rose-100 border border-rose-200 text-[11px] text-rose-900">
+                                <strong>Notice:</strong> Students with PATH lunch vouchers collect meals before 12:15 p.m. No sodas sold on campus per MoESYI Nutrition Policy.
+                            </div>
+                        </div>
+
+                        <!-- Narrative/Informational Passage -->
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Stimulus 2: Reading Passage</span>
+                            <h4 class="font-display font-bold text-base text-[#0B2545] mt-1">The Secret of the Rio Grande Bamboo Raft</h4>
+                            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed mt-2.5 space-y-2">
+                                Long ago in Portland, farmers needed a clever way to carry heavy bunches of bananas down the rushing Rio Grande river to the harbour at Port Antonio. They lashed together long stalks of seasoned bamboo using strong forest vines. Years later, visitors from around the world admired how smoothly the rafts glided past lush green ferns and limestone cliffs. Today, skilled raft captains use a single thirty-foot bamboo pole to steer passengers safely down the river, sharing stories of Jamaican heritage along every bend.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right Comprehension Questions Column -->
+                    <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+                        <h3 class="font-display font-bold text-lg text-[#0B2545] pb-3 border-b border-slate-100">Part B: Literal, Inferential & Critical Questions</h3>
+                        <div id="partB-questions" class="space-y-4 mt-4">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PART C: GUIDED WRITING & NSC RUBRIC -->
+            <div id="exam-partC" class="exam-part-panel hidden bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <div class="lg:col-span-2 space-y-4">
+                        <div class="p-4 rounded-xl bg-sky-50 border border-sky-200">
+                            <span class="text-xs font-extrabold uppercase text-sky-900">MoESYI Grade 4 Guided Writing Prompt</span>
+                            <p class="text-sm font-semibold text-[#0B2545] mt-1">
+                                Imagine your parish is hosting a Heritage Day celebration at your school. Write a short paragraph (5–7 sentences) inviting a friend from another Caribbean island to attend. Describe <strong>two</strong> cultural foods or activities they will enjoy and give the date and time.
+                            </p>
+                        </div>
+                        <textarea id="writing-response" rows="8" oninput="analyzeWritingDraft()" placeholder="Dear Devon, I would love to invite you to our Heritage Day celebration at..." class="w-full rounded-2xl border border-slate-300 p-4 text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-600 leading-relaxed"></textarea>
+                        <div class="flex items-center justify-between text-xs text-slate-500">
+                            <span id="writing-word-counter">Word Count: 0 words | Sentences: 0</span>
+                            <button onclick="insertSampleSJE()" class="text-emerald-700 font-bold hover:underline">Insert Model Grade 4 Sample</button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive NSC Writing Rubric Self/Teacher Check -->
+                    <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-3">
+                        <h4 class="font-display font-bold text-base text-[#0B2545]">NSC Writing Assessment Rubric</h4>
+                        <p class="text-xs text-slate-600">Check each criterion demonstrated in the student's Standard Jamaican English response:</p>
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer text-xs">
+                            <input type="checkbox" class="rubric-check mt-0.5 accent-emerald-600" onchange="updateRubricScore()">
+                            <span><strong>1. Task & Audience:</strong> Clearly invites a friend and includes event date/time.</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer text-xs">
+                            <input type="checkbox" class="rubric-check mt-0.5 accent-emerald-600" onchange="updateRubricScore()">
+                            <span><strong>2. Supporting Details:</strong> Describes at least two Jamaican/Caribbean foods or activities.</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer text-xs">
+                            <input type="checkbox" class="rubric-check mt-0.5 accent-emerald-600" onchange="updateRubricScore()">
+                            <span><strong>3. SJE Grammar & Tense:</strong> Uses Standard Jamaican English subject-verb agreement (no unedited Creole markers).</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer text-xs">
+                            <input type="checkbox" class="rubric-check mt-0.5 accent-emerald-600" onchange="updateRubricScore()">
+                            <span><strong>4. Mechanics & Punctuation:</strong> Proper capital letters, commas, and end punctuation.</span>
+                        </label>
+                        <label class="flex items-start gap-2.5 p-2.5 rounded-xl bg-white border border-slate-200 cursor-pointer text-xs">
+                            <input type="checkbox" class="rubric-check mt-0.5 accent-emerald-600" onchange="updateRubricScore()">
+                            <span><strong>5. Vocabulary & Spelling:</strong> Accurate spelling of Grade 4 NSC words (e.g., <em>celebration, favourite, special</em>).</span>
+                        </label>
+                        <div class="pt-2 text-center">
+                            <span id="rubric-total-badge" class="inline-block w-full py-2 rounded-xl bg-[#0B2545] text-amber-300 font-display font-bold text-sm">Rubric Score: 0 / 5</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 5: 60-MIN DAILY LESSON & TIERED INTERVENTION PLANNER           -->
+        <!-- ===================================================================== -->
+        <section id="tab-planner" class="module-section hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                <div>
+                    <h3 class="font-display font-bold text-lg text-[#0B2545]">Daily 60-Minute Structured Literacy Block & RTI Grouping</h3>
+                    <p class="text-xs text-slate-600">Actionable classroom schedule uniting Tier 1 whole-class instruction with Tier 2/3 KELO Reading small groups.</p>
+                </div>
+                <button onclick="window.print()" class="px-4 py-2.5 rounded-xl bg-[#0B2545] hover:bg-[#13315C] text-white text-xs font-bold flex items-center gap-2 self-start sm:self-center shadow transition no-print">
+                    <i data-lucide="printer" class="w-4 h-4 text-amber-300"></i>
+                    <span>Print / Export Lesson Plan</span>
+                </button>
+            </div>
+
+            <!-- 4-Part 60-Minute Daily Block Timeline -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-5 border-t-4 border-rose-500 shadow-sm">
+                    <span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800 text-[11px] font-extrabold">Minutes 00–10</span>
+                    <h4 class="font-display font-bold text-base text-[#0B2545] mt-2">Word Work & Morphology</h4>
+                    <p class="text-[11px] font-bold text-emerald-700 mt-0.5">Explicit phonics + grammar</p>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        Explicit syllable division (VC/CV, V/CV), prefix/suffix drills, and <strong>Heart Word</strong> orthographic mapping of Grade 4 high-frequency/NSC sight words.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border-t-4 border-amber-500 shadow-sm">
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold">Minutes 10–25</span>
+                    <h4 class="font-display font-bold text-base text-[#0B2545] mt-2">Oral-to-Print SJE Bridge</h4>
+                    <p class="text-[11px] font-bold text-emerald-700 mt-0.5">Shared Book + Language Experience</p>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        Shared Book reading with Jamaican cultural texts followed by explicit Patwa-to-SJE contrastive grammar practice (plurals, past tense, copula).
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border-t-4 border-emerald-600 shadow-sm">
+                    <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 text-[11px] font-extrabold">Minutes 25–45</span>
+                    <h4 class="font-display font-bold text-base text-[#0B2545] mt-2">Close & Functional Reading</h4>
+                    <p class="text-[11px] font-bold text-emerald-700 mt-0.5">MoESYI NSC + Reciprocal Teaching</p>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        Analyze posters, canteen menus, schedules, and Caribbean passages using 4 Reciprocal Teaching roles: <em>Predictor, Clarifier, Questioner, Summarizer</em>.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-5 border-t-4 border-[#0B2545] shadow-sm">
+                    <span class="px-2.5 py-0.5 rounded-full bg-slate-200 text-[#0B2545] text-[11px] font-extrabold">Minutes 45–60</span>
+                    <h4 class="font-display font-bold text-base text-[#0B2545] mt-2">Tiered RTI Small Groups</h4>
+                    <p class="text-[11px] font-bold text-emerald-700 mt-0.5">KELO small-group intervention</p>
+                    <p class="text-xs text-slate-600 mt-2 leading-relaxed">
+                        Tier 1 students do paired fluency & enrichment; Teacher leads 15-min multisensory decoding & decodable readers for Tier 2/3 students.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Interactive Class Roster & Tier Grouping Manager -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h4 class="font-display font-bold text-lg text-[#0B2545]">Grade 4 Class RTI Grouping & Fluency Roster</h4>
+                        <p class="text-xs text-slate-600">Add students and their fluency (WCPM) score to automatically assign them to Tier 1, Tier 2, or Tier 3 intervention groups.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 no-print">
+                        <input type="text" id="new-student-name" placeholder="Student Name (e.g., Brianna K.)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        <input type="number" id="new-student-wcpm" placeholder="WCPM (e.g., 88)" min="0" max="250" class="w-32 rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-emerald-600">
+                        <button onclick="addStudentToRoster()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition">
+                            + Add Student
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-5" id="rti-columns">
+                    <!-- Tier 1 Column -->
+                    <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-display font-bold text-sm text-emerald-900">Tier 1: Benchmark (≥115 WCPM)</span>
+                            <span id="count-tier1" class="px-2 py-0.5 rounded-full bg-emerald-200 text-emerald-900 text-xs font-bold">0</span>
+                        </div>
+                        <p class="text-[11px] text-emerald-800 mb-3">Focus: NSC Comprehension, Reciprocal Teaching & Independent Literature Circles.</p>
+                        <div id="list-tier1" class="space-y-2"></div>
+                    </div>
+
+                    <!-- Tier 2 Column -->
+                    <div class="rounded-2xl bg-amber-50/70 border border-amber-200 p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-display font-bold text-sm text-amber-900">Tier 2: Strategic (85–114 WCPM)</span>
+                            <span id="count-tier2" class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-900 text-xs font-bold">0</span>
+                        </div>
+                        <p class="text-[11px] text-amber-800 mb-3">Focus: Multisyllabic review and partner repeated reading.</p>
+                        <div id="list-tier2" class="space-y-2"></div>
+                    </div>
+
+                    <!-- Tier 3 Column -->
+                    <div class="rounded-2xl bg-rose-50/70 border border-rose-200 p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="font-display font-bold text-sm text-rose-900">Tier 3: Intensive (&lt;85 WCPM)</span>
+                            <span id="count-tier3" class="px-2 py-0.5 rounded-full bg-rose-200 text-rose-900 text-xs font-bold">0</span>
+                        </div>
+                        <p class="text-[11px] text-rose-800 mb-3">Focus: Daily 20-min KELO 10-step multisensory phonics.</p>
+                        <div id="list-tier3" class="space-y-2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Framework Blueprint Modal -->
+    <div id="blueprint-modal" class="fixed inset-0 bg-slate-900/70 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Ministry & School Rollout Architecture</span>
+                    <h3 class="font-display font-extrabold text-xl text-[#0B2545]">Global Roots Pedagogical Synthesis</h3>
+                </div>
+                <button onclick="closeFrameworkModal()" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="space-y-4 mt-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                <p><strong>Global Roots</strong> bridges the gap between regional Caribbean curriculum expectations and global Science of Reading research so no Grade 4 student transitions to upper primary without functional literacy.</p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-[#0B2545]">Jamaica MoESYI (NSC)</div>
+                        <p class="text-xs mt-1">Aligns directly with Word Recognition, Functional Text Reading, Comprehension, and Guided Writing attainment targets.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-[#0B2545]">Explicit, Multisensory Phonics</div>
+                        <p class="text-xs mt-1">Provides Heart Word orthographic mapping and 10-step multisensory synthetic phonics for Tier 2/3 catch-up.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-[#0B2545]">1-Minute Fluency Checks</div>
+                        <p class="text-xs mt-1">1-minute Oral Reading Fluency screening with an approximate 115–130 WCPM Grade 4 target (to be confirmed locally) to replace guesswork with real-time data.</p>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="font-bold text-[#0B2545]">Shared Book & Language Experience</div>
+                        <p class="text-xs mt-1">Adapts Shared Book and Language Experience approaches to honor Jamaican Creole while building Standard Jamaican English mastery.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-6 text-right">
+                <button onclick="closeFrameworkModal()" class="px-5 py-2.5 rounded-xl bg-[#0B2545] text-white text-xs font-bold hover:bg-[#13315C] transition">
+                    Return to Hub
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // =========================================================================
+        // 1. DATA REPOSITORIES (Culturally Relevant Jamaican & Caribbean Content)
+        // =========================================================================
+
+        const dibelsPassages = [
+            {
+                title: "Misty Trails of the Blue Mountains",
+                text: "High above the bustling streets of Kingston, the Blue Mountains rise into cool silver clouds. Early each morning, farmers walk along narrow misty trails to tend rows of world-famous coffee trees. Bright red coffee berries glisten with dew beside giant tree ferns and wild ginger lilies. As the sun climbs higher, colourful doctor birds dart from branch to branch sipping sweet nectar. Visitors who hike toward the peak must wear warm jackets because the mountain breeze feels chilly even in July. Protecting this special forest keeps clean water flowing into rivers across eastern Jamaica for every community."
+            },
+            {
+                title: "Nanny of the Maroons & Windward Spirit",
+                text: "Deep within the forested valleys of Portland, the Windward Maroons built strong communities that defended their freedom with remarkable courage. Their leader, Nanny, knew every hidden ridge, rushing waterfall, and secret mountain path. Using the sound of the abeng horn, Maroon scouts sent coded messages across the hills long before enemies could approach. Nanny also taught her people how to grow nutritious crops and use forest herbs to heal the sick. Today, her portrait on the Jamaican five-hundred-dollar note reminds every student that wisdom and unity can overcome any challenge."
+            },
+            {
+                title: "Anansi and the Harvest Festival Stew",
+                text: "One sunny Saturday morning, Brother Anansi smelled a delicious pot of pumpkin and gungo peas bubbling in Sister Tiger's yard. Anansi wanted a big bowl of stew, but he did not want to help weed the garden or fetch water from the spring. Cleverly, he tied a long silk thread around his waist and gave the end to Sister Tiger, promising to return when the food was ready. Soon he smelled roasted breadfruit at Brother Mongoose's house and tied another thread there too. When both pots finished cooking at the exact same minute, poor Anansi was pulled in two directions at once!"
+            },
+            {
+                title: "Caring for Cockpit Country & Reefs",
+                text: "Across Jamaica, limestone hills and coastal coral reefs work together like neighbours keeping a house clean. When heavy tropical rain falls over Cockpit Country, forested sinkholes filter the water naturally before it travels underground toward the sea. Healthy mangrove trees along the shore trap muddy runoff so seagrass beds and colourful parrotfish can thrive in clear turquoise water. If people dump plastic garbage into gullies, storm water carries that waste straight onto the reef. By recycling bottles and planting trees, Grade 4 students help protect both island forests and ocean life."
+            }
+        ];
+
+        const heartWordsData = [
+            {
+                word: "although",
+                graphemes: [
+                    { text: "al", heart: true, note: "'al' spells /awl/ here" },
+                    { text: "th", heart: false, note: "Regular voiced /th/ digraph" },
+                    { text: "ough", heart: true, note: "'ough' spells long /ō/ sound — learn by heart!" }
+                ],
+                explanation: "In 'although', the digraph 'th' is completely regular, while 'al' (/awl/) and 'ough' (/ō/) are tricky orthographic parts students map by heart."
+            },
+            {
+                word: "island",
+                graphemes: [
+                    { text: "i", heart: false, note: "Open syllable long /ī/" },
+                    { text: "s", heart: true, note: "Silent 's' — historical spelling from 'isle'" },
+                    { text: "l", heart: false, note: "Regular /l/" },
+                    { text: "a", heart: false, note: "Schwa /ə/ in unstressed syllable" },
+                    { text: "n", heart: false, note: "Regular /n/" },
+                    { text: "d", heart: false, note: "Regular /d/" }
+                ],
+                explanation: "Students easily decode i-l-a-n-d, so they only need to put a 'heart' over the silent 's' in 'island'."
+            },
+            {
+                word: "beautiful",
+                graphemes: [
+                    { text: "b", heart: false, note: "Regular /b/" },
+                    { text: "eau", heart: true, note: "Tricky vowel trigraph 'eau' spells /yū/" },
+                    { text: "t", heart: false, note: "Regular /t/" },
+                    { text: "i", heart: false, note: "Short /ĭ/ or schwa" },
+                    { text: "f", heart: false, note: "Regular /f/" },
+                    { text: "u", heart: false, note: "Regular suffix vowel" },
+                    { text: "l", heart: false, note: "Regular /l/" }
+                ],
+                explanation: "Only the French-origin vowel team 'eau' (/yū/) is irregular; all other consonants and suffix '-ful' follow standard phonics rules."
+            },
+            {
+                word: "through",
+                graphemes: [
+                    { text: "th", heart: false, note: "Regular unvoiced /th/" },
+                    { text: "r", heart: false, note: "Regular /r/" },
+                    { text: "ough", heart: true, note: "'ough' spells /ū/ — irregular spelling" }
+                ],
+                explanation: "The initial blend 'thr-' is fully decodable; 'ough' represents the long /oo/ sound and is marked with a heart."
+            },
+            {
+                word: "ackee",
+                graphemes: [
+                    { text: "a", heart: false, note: "Short /ă/ in closed syllable" },
+                    { text: "ck", heart: false, note: "Regular /k/ after short vowel" },
+                    { text: "ee", heart: false, note: "Regular long /ē/ vowel team" }
+                ],
+                explanation: "100% Decodable! 'Ackee' follows closed-syllable '-ck' and vowel-team '-ee' rules—zero heart parts needed!"
+            },
+            {
+                word: "government",
+                graphemes: [
+                    { text: "g", heart: false, note: "Hard /g/" },
+                    { text: "o", heart: true, note: "'o' spells short /ŭ/ sound" },
+                    { text: "v", heart: false, note: "Regular /v/" },
+                    { text: "er", heart: false, note: "R-controlled /er/" },
+                    { text: "n", heart: true, note: "Often silent/elided in rapid speech" },
+                    { text: "m", heart: false, note: "Regular /m/" },
+                    { text: "e", heart: false, note: "Schwa /ə/" },
+                    { text: "n", heart: false, note: "Regular /n/" },
+                    { text: "t", heart: false, note: "Regular /t/" }
+                ],
+                explanation: "Highlighting the 'o' (/ŭ/) and medial 'n' prevents the common Grade 4 spelling error 'goverment'."
+            }
+        ];
+
+        const grade4WordBank = [
+            { word: "ackee", category: "Jamaican Cultural & NSC", syllables: "ack • ee", note: "National fruit; closed + vowel team" },
+            { word: "bammy", category: "Jamaican Cultural & NSC", syllables: "bam • my", note: "Traditional cassava flatbread" },
+            { word: "parish", category: "Jamaican Cultural & NSC", syllables: "par • ish", note: "Administrative division in Jamaica" },
+            { word: "hurricane", category: "Jamaican Cultural & NSC", syllables: "hur • ri • cane", note: "Tropical cyclone; silent-e ending" },
+            { word: "heritage", category: "Jamaican Cultural & NSC", syllables: "her • i • tage", note: "Cultural traditions & history" },
+            { word: "maroons", category: "Jamaican Cultural & NSC", syllables: "ma • roons", note: "Freedom fighters of Jamaica" },
+            { word: "escoveitch", category: "Jamaican Cultural & NSC", syllables: "es • co • veitch", note: "Pickled spicy fish dish" },
+            { word: "agriculture", category: "Jamaican Cultural & NSC", syllables: "ag • ri • cul • ture", note: "Farming crops and livestock" },
+            { word: "although", category: "High-Frequency / Academic", syllables: "al • though", note: "Subordinating conjunction" },
+            { word: "attention", category: "High-Frequency / Academic", syllables: "at • ten • tion", note: "Suffix -tion (/shən/)" },
+            { word: "beautiful", category: "High-Frequency / Academic", syllables: "beau • ti • ful", note: "Adjective with suffix -ful" },
+            { word: "carefully", category: "High-Frequency / Academic", syllables: "care • ful • ly", note: "Base + 2 suffixes (-ful + -ly)" },
+            { word: "certain", category: "High-Frequency / Academic", syllables: "cer • tain", note: "Soft 'c' before 'e'" },
+            { word: "different", category: "High-Frequency / Academic", syllables: "dif • fer • ent", note: "VC/CV double consonant split" },
+            { word: "especially", category: "High-Frequency / Academic", syllables: "es • pe • cial • ly", note: "Adverb; 'ci' spells /sh/" },
+            { word: "favourite", category: "High-Frequency / Academic", syllables: "fa • vour • ite", note: "Commonwealth '-our' spelling" },
+            { word: "knowledge", category: "High-Frequency / Academic", syllables: "knowl • edge", note: "Silent 'k' and '-dge' trigraph" },
+            { word: "mountain", category: "High-Frequency / Academic", syllables: "moun • tain", note: "Diphthong 'ou' + '-tain'" },
+            { word: "uncomfortable", category: "Morphology & Multisyllabic", syllables: "un • com • fort • a • ble", note: "Prefix un- + root + -able" },
+            { word: "disagreement", category: "Morphology & Multisyllabic", syllables: "dis • a • gree • ment", note: "Prefix dis- + agree + -ment" },
+            { word: "celebration", category: "Morphology & Multisyllabic", syllables: "cel • e • bra • tion", note: "Drop-e rule before -tion" },
+            { word: "transportation", category: "Morphology & Multisyllabic", syllables: "trans • por • ta • tion", note: "Latin root 'port' (carry)" },
+            { word: "environment", category: "Morphology & Multisyllabic", syllables: "en • vi • ron • ment", note: "Note silent 'n' before 'm'" },
+            { word: "mysterious", category: "Morphology & Multisyllabic", syllables: "mys • te • ri • ous", note: "Suffix -ous (full of)" }
+        ];
+
+        const stellarDrillsData = [
+            {
+                id: 0,
+                patwa: "Di tree book dem deh pan di table.",
+                hint: "Change 'Di' to 'The', 'tree' (3) to 'three', use plural '-s' on 'books', and use linking verb 'are on'.",
+                options: [
+                    "The three book are on the table.",
+                    "The three books are on the table.",
+                    "The three books is on the table."
+                ],
+                correct: 1
+            },
+            {
+                id: 1,
+                patwa: "Mi fren dem did walk go a river yesterday.",
+                hint: "Use possessive 'My', plural 'friends', and simple past tense 'walked to the'.",
+                options: [
+                    "My friends walked to the river yesterday.",
+                    "My friend walked to the river yesterday.",
+                    "My friends did walk to the river yesterday."
+                ],
+                correct: 0
+            },
+            {
+                id: 2,
+                patwa: "A who bag dat lef under di bench?",
+                hint: "Use possessive interrogative 'Whose' and passive/past verb 'was left'.",
+                options: [
+                    "Who bag is left under the bench?",
+                    "Whose bag is that left under the bench?",
+                    "Whose bag dem left under the bench?"
+                ],
+                correct: 1
+            },
+            {
+                id: 3,
+                patwa: "Di pickney dem always listen when Granny a tell story.",
+                hint: "Translate 'pickney dem' to 'children' and 'a tell' to 'tells' or 'is telling'.",
+                options: [
+                    "The childrens always listen when Granny tells stories.",
+                    "The children always listens when Granny tells stories.",
+                    "The children always listen when Granny tells stories."
+                ],
+                correct: 2
+            }
+        ];
+
+        const mockPartAData = [
+            {
+                q: "1. During the heavy hurricane warning, families stored extra water in ______ plastic drums.",
+                options: ["their", "there", "they're"],
+                correct: 0
+            },
+            {
+                q: "2. The museum guide explained the ______ of the Taino artifacts found in St. Ann.",
+                options: ["historee", "history", "historical"],
+                correct: 1
+            },
+            {
+                q: "3. Which word means 'full of danger'?",
+                options: ["dangerless", "dangerous", "endanger"],
+                correct: 1
+            },
+            {
+                q: "4. We walked ______ the botanical gardens to observe the hummingbirds.",
+                options: ["threw", "thorough", "through"],
+                correct: 2
+            },
+            {
+                q: "5. Select the correctly spelled Grade 4 word to complete the sentence: 'Education is very ______ for our future.'",
+                options: ["importent", "important", "improtant"],
+                correct: 1
+            }
+        ];
+
+        const mockPartBData = [
+            {
+                q: "1. [Functional Text - Literal] How much does a Wednesday meal at St. Elizabeth Primary Canteen cost?",
+                options: ["$250", "$300", "$350"],
+                correct: 1
+            },
+            {
+                q: "2. [Functional Text - Inferential] Why can a student NOT buy a bottle of cola at the canteen?",
+                options: [
+                    "The canteen closes at 10:00 a.m.",
+                    "Only PATH students are allowed drinks.",
+                    "MoESYI Nutrition Policy prohibits selling sodas on campus."
+                ],
+                correct: 2
+            },
+            {
+                q: "3. [Functional Text - Application] Marcia has a PATH lunch voucher. What is the latest time she should collect her lunch?",
+                options: ["Before 12:15 p.m.", "At 1:30 p.m.", "After 2:00 p.m."],
+                correct: 0
+            },
+            {
+                q: "4. [Passage - Literal] Why did Portland farmers originally build bamboo rafts?",
+                options: [
+                    "To race tourists down the river",
+                    "To transport bunches of bananas to the harbour",
+                    "To fish for parrotfish near the reef"
+                ],
+                correct: 1
+            },
+            {
+                q: "5. [Passage - Vocabulary] In the passage, the word 'lashed' most closely means:",
+                options: ["painted brightly", "tied firmly together", "floated away"],
+                correct: 1
+            },
+            {
+                q: "6. [Passage - Critical/Main Idea] What is the main message of the Rio Grande passage?",
+                options: [
+                    "Bamboo rafts are faster than modern trucks.",
+                    "An invention created for farming became an important part of Jamaican tourism and heritage.",
+                    "Port Antonio is the wettest town in Jamaica."
+                ],
+                correct: 1
+            }
+        ];
+
+        // =========================================================================
+        // 2. NAVIGATION & UI SHELL
+        // =========================================================================
+
+        const moduleTitles = {
+            dibels: "1-Minute Oral Reading Fluency Check",
+            ufli: "Heart Words & Morphology Word Lab",
+            stellar: "Patwa-to-Standard Jamaican English Bridge",
+            moesyi: "Jamaica MoESYI Grade 4 Literacy Mock Assessment",
+            planner: "Daily 60-Minute Structured Literacy & RTI Intervention Hub"
+        };
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.module-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-emerald-600', 'text-white', 'shadow-md');
+                btn.classList.add('text-slate-300', 'hover:bg-white/10');
+            });
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            activeBtn.classList.remove('text-slate-300', 'hover:bg-white/10');
+            activeBtn.classList.add('bg-emerald-600', 'text-white', 'shadow-md');
+
+            document.getElementById('module-title').textContent = moduleTitles[tabId];
+
+            // Close mobile sidebar if open
+            const sidebar = document.getElementById('sidebar');
+            if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+                toggleMobileSidebar();
+            }
+        }
+
+        function toggleMobileSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const backdrop = document.getElementById('sidebar-backdrop');
+            sidebar.classList.toggle('-translate-x-full');
+            backdrop.classList.toggle('hidden');
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bg = type === 'error' ? 'bg-rose-700' : 'bg-[#0B2545]';
+            toast.className = `${bg} text-white px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2 border border-white/15 transition-all duration-300`;
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        function openFrameworkModal() {
+            const modal = document.getElementById('blueprint-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeFrameworkModal() {
+            const modal = document.getElementById('blueprint-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // =========================================================================
+        // 3. MODULE 1: 1-MINUTE FLUENCY CHECK LOGIC
+        // =========================================================================
+
+        let dibelsWords = [];
+        let dibelsErrors = new Set();
+        let lastWordIndex = -1;
+        let lastWordSelectionMode = false;
+        let dibelsInterval = null;
+        let secondsRemaining = 60;
+        let isTimerRunning = false;
+
+        function loadDibelsPassage() {
+            resetDibels();
+            const idx = parseInt(document.getElementById('passage-select').value, 10);
+            const passage = dibelsPassages[idx];
+            dibelsWords = passage.text.split(/\s+/);
+            lastWordIndex = dibelsWords.length - 1;
+
+            document.getElementById('passage-word-count').textContent = `${dibelsWords.length} Words`;
+            renderDibelsWords();
+            updateDibelsMetrics();
+        }
+
+        function renderDibelsWords() {
+            const box = document.getElementById('dibels-passage-box');
+            box.innerHTML = '';
+
+            dibelsWords.forEach((word, index) => {
+                const span = document.createElement('span');
+                span.textContent = word;
+                let classes = 'word-token px-1.5 py-0.5 rounded-lg cursor-pointer ';
+
+                if (dibelsErrors.has(index)) {
+                    classes += 'bg-rose-500 text-white font-bold line-through shadow-xs';
+                } else if (index === lastWordIndex) {
+                    classes += 'bg-amber-300 text-[#0B2545] font-bold ring-2 ring-amber-500';
+                } else if (index > lastWordIndex && lastWordIndex !== -1) {
+                    classes += 'text-slate-400';
+                } else {
+                    classes += 'hover:bg-emerald-100 text-slate-800';
+                }
+
+                span.className = classes;
+                span.onclick = () => handleWordClick(index);
+                box.appendChild(span);
+            });
+        }
+
+        function handleWordClick(index) {
+            if (lastWordSelectionMode) {
+                lastWordIndex = index;
+                // Remove errors beyond last word read
+                dibelsErrors.forEach(errIdx => {
+                    if (errIdx > lastWordIndex) dibelsErrors.delete(errIdx);
+                });
+                lastWordSelectionMode = false;
+                updateModeButtonUI();
+                showToast(`Last word reached set to word #${index + 1} ("${dibelsWords[index]}").`);
+            } else {
+                if (index > lastWordIndex && lastWordIndex !== -1) {
+                    lastWordIndex = index;
+                }
+                if (dibelsErrors.has(index)) {
+                    dibelsErrors.delete(index);
+                } else {
+                    dibelsErrors.add(index);
+                }
+            }
+            renderDibelsWords();
+            updateDibelsMetrics();
+        }
+
+        function toggleLastWordMode() {
+            lastWordSelectionMode = !lastWordSelectionMode;
+            updateModeButtonUI();
+        }
+
+        function updateModeButtonUI() {
+            const btn = document.getElementById('set-last-word-mode-btn');
+            if (lastWordSelectionMode) {
+                btn.textContent = 'Click Last Word in Passage...';
+                btn.className = 'px-3 py-1.5 rounded-lg bg-amber-400 text-[#0B2545] font-bold animate-pulse transition';
+            } else {
+                btn.textContent = 'Mode: Mark Errors';
+                btn.className = 'px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-800 font-semibold transition';
+            }
+        }
+
+        function startDibelsTimer() {
+            if (isTimerRunning) {
+                // Pause timer
+                clearInterval(dibelsInterval);
+                isTimerRunning = false;
+                document.getElementById('btn-start-timer').innerHTML = `<i data-lucide="play" class="w-4 h-4 fill-current"></i><span>Resume</span>`;
+                document.getElementById('timer-status-badge').textContent = 'Paused';
+                lucide.createIcons();
+                return;
+            }
+
+            if (secondsRemaining <= 0) secondsRemaining = 60;
+            isTimerRunning = true;
+            document.getElementById('btn-start-timer').innerHTML = `<i data-lucide="pause" class="w-4 h-4"></i><span>Pause</span>`;
+            document.getElementById('timer-status-badge').textContent = 'Recording Live...';
+            document.getElementById('timer-status-badge').className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500 text-[#0B2545]';
+            lucide.createIcons();
+
+            dibelsInterval = setInterval(() => {
+                secondsRemaining--;
+                updateTimerDisplay();
+                updateDibelsMetrics();
+
+                if (secondsRemaining <= 0) {
+                    clearInterval(dibelsInterval);
+                    isTimerRunning = false;
+                    document.getElementById('btn-start-timer').innerHTML = `<i data-lucide="check" class="w-4 h-4"></i><span>Done</span>`;
+                    document.getElementById('timer-status-badge').textContent = 'Time Up!';
+                    document.getElementById('timer-status-badge').className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-400 text-[#0B2545]';
+                    lastWordSelectionMode = true;
+                    updateModeButtonUI();
+                    showToast("60 seconds complete! Click the last word the student read.");
+                    lucide.createIcons();
+                }
+            }, 1000);
+        }
+
+        function resetDibels() {
+            clearInterval(dibelsInterval);
+            isTimerRunning = false;
+            secondsRemaining = 60;
+            dibelsErrors.clear();
+            lastWordIndex = dibelsWords.length - 1;
+            lastWordSelectionMode = false;
+            updateTimerDisplay();
+            updateModeButtonUI();
+            document.getElementById('btn-start-timer').innerHTML = `<i data-lucide="play" class="w-4 h-4 fill-current"></i><span>Start 60s</span>`;
+            document.getElementById('timer-status-badge').textContent = 'Ready';
+            document.getElementById('timer-status-badge').className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-white/10 text-slate-200';
+            renderDibelsWords();
+            updateDibelsMetrics();
+            lucide.createIcons();
+        }
+
+        function updateTimerDisplay() {
+            const mins = String(Math.floor(secondsRemaining / 60)).padStart(2, '0');
+            const secs = String(secondsRemaining % 60).padStart(2, '0');
+            document.getElementById('dibels-timer-display').textContent = `${mins}:${secs}`;
+        }
+
+        function updateDibelsMetrics() {
+            const totalRead = lastWordIndex >= 0 ? lastWordIndex + 1 : 0;
+            const errors = dibelsErrors.size;
+            const correct = Math.max(0, totalRead - errors);
+            const accuracy = totalRead > 0 ? Math.round((correct / totalRead) * 100) : 100;
+
+            // Elapsed time scaling if finished early, else 1 minute
+            const elapsed = 60 - secondsRemaining;
+            const wcpm = elapsed > 0 && secondsRemaining > 0 && !isTimerRunning
+                ? Math.round((correct / elapsed) * 60)
+                : correct;
+
+            document.getElementById('metric-total-read').textContent = totalRead;
+            document.getElementById('metric-errors').textContent = errors;
+            document.getElementById('metric-accuracy').textContent = `${accuracy}%`;
+            document.getElementById('metric-wcpm').innerHTML = `${wcpm} <span class="text-base font-normal text-slate-300">WCPM</span>`;
+
+            const recBox = document.getElementById('tier-recommendation-box');
+            const recText = document.getElementById('tier-recommendation-text');
+
+            if (wcpm >= 115 && accuracy >= 96) {
+                recBox.className = 'p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-xs text-emerald-950 space-y-1.5';
+                recText.innerHTML = `<strong>Tier 1 (At/Above Benchmark):</strong> Student meets Grade 4 fluency (115–130+ WCPM). Assign MoESYI inference tasks & literature circles.`;
+            } else if (wcpm >= 85) {
+                recBox.className = 'p-4 rounded-xl bg-amber-50 border border-amber-300 text-xs text-amber-950 space-y-1.5';
+                recText.innerHTML = `<strong>Tier 2 (Strategic Support):</strong> Below 115 WCPM target. Schedule 3x/week multisyllabic drills + partner fluency practice.`;
+            } else {
+                recBox.className = 'p-4 rounded-xl bg-rose-50 border border-rose-300 text-xs text-rose-950 space-y-1.5';
+                recText.innerHTML = `<strong>Tier 3 (Intensive Intervention):</strong> High risk for MoESYI non-mastery. Enrol in daily 20-min KELO 10-step phonics sessions.`;
+            }
+        }
+
+        function readPassageAloud() {
+            if (!('speechSynthesis' in window)) {
+                showToast("Audio speech synthesis is not supported in this browser.", "error");
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const idx = parseInt(document.getElementById('passage-select').value, 10);
+            const utterance = new SpeechSynthesisUtterance(dibelsPassages[idx].text);
+            utterance.rate = 0.95;
+            window.speechSynthesis.speak(utterance);
+            showToast("Playing fluent model reading...");
+        }
+
+        // =========================================================================
+        // 4. MODULE 2: HEART WORDS & MORPHOLOGY WORD LAB LOGIC
+        // =========================================================================
+
+        let currentHeartWord = heartWordsData[0];
+
+        function initHeartWords() {
+            const pillsContainer = document.getElementById('heart-word-pills');
+            pillsContainer.innerHTML = '';
+
+            heartWordsData.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.textContent = item.word;
+                btn.className = `px-3 py-1.5 rounded-xl text-xs font-bold transition ${idx === 0 ? 'bg-[#0B2545] text-amber-300 shadow' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`;
+                btn.onclick = () => {
+                    document.querySelectorAll('#heart-word-pills button').forEach(b => {
+                        b.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition bg-slate-100 text-slate-700 hover:bg-slate-200';
+                    });
+                    btn.className = 'px-3 py-1.5 rounded-xl text-xs font-bold transition bg-[#0B2545] text-amber-300 shadow';
+                    selectHeartWord(item);
+                };
+                pillsContainer.appendChild(btn);
+            });
+
+            selectHeartWord(heartWordsData[0]);
+        }
+
+        function selectHeartWord(wordObj) {
+            currentHeartWord = JSON.parse(JSON.stringify(wordObj));
+            document.getElementById('heart-word-display').textContent = currentHeartWord.word;
+            document.getElementById('heart-word-explanation').innerHTML = `<strong>Orthographic Mapping Note:</strong> ${currentHeartWord.explanation}`;
+            renderElkoninBoxes();
+        }
+
+        function renderElkoninBoxes() {
+            const container = document.getElementById('elkonin-boxes');
+            container.innerHTML = '';
+
+            currentHeartWord.graphemes.forEach((g, idx) => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'flex flex-col items-center cursor-pointer group';
+                wrapper.onclick = () => {
+                    currentHeartWord.graphemes[idx].heart = !currentHeartWord.graphemes[idx].heart;
+                    renderElkoninBoxes();
+                };
+
+                const heartBadge = document.createElement('div');
+                heartBadge.className = `h-6 flex items-center justify-center text-base transition-transform group-hover:scale-125 ${g.heart ? 'text-rose-600' : 'text-slate-300'}`;
+                heartBadge.innerHTML = g.heart ? '♥' : '♡';
+
+                const box = document.createElement('div');
+                box.className = `min-w-[54px] h-14 px-3 rounded-2xl border-2 flex items-center justify-center font-display font-extrabold text-xl transition ${g.heart ? 'bg-rose-50 border-rose-500 text-rose-900 shadow-sm' : 'bg-white border-slate-300 text-[#0B2545]'}`;
+                box.textContent = g.text;
+
+                wrapper.appendChild(heartBadge);
+                wrapper.appendChild(box);
+                container.appendChild(wrapper);
+            });
+        }
+
+        function pronounceWord(word) {
+            if (!('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(word);
+            utter.rate = 0.9;
+            window.speechSynthesis.speak(utter);
+        }
+
+        function updateMorphologyBuilder() {
+            const [prefix, pMeaning] = document.getElementById('morph-prefix').value.split('|');
+            const [root, rMeaning] = document.getElementById('morph-root').value.split('|');
+            const [suffix, sMeaning] = document.getElementById('morph-suffix').value.split('|');
+
+            // Apply basic silent-e drop rule when adding vowel suffix
+            let adjustedRoot = root;
+            if (suffix && ['able', 'ous', 'tion'].includes(suffix) && root.endsWith('e')) {
+                adjustedRoot = root.slice(0, -1);
+            }
+
+            const fullWord = `${prefix}${adjustedRoot}${suffix}`;
+            const parts = [prefix, adjustedRoot, suffix].filter(Boolean);
+
+            document.getElementById('morph-result-word').textContent = fullWord;
+            document.getElementById('morph-syllables').textContent = `Morpheme Parts: ${parts.join(' • ')}`;
+
+            let meaningParts = [];
+            if (pMeaning) meaningParts.push(`Prefix "${prefix}-" (${pMeaning})`);
+            meaningParts.push(`Root "${root}" (${rMeaning})`);
+            if (sMeaning) meaningParts.push(`Suffix "-${suffix}" (${sMeaning})`);
+
+            document.getElementById('morph-meaning').innerHTML = `<strong>Structural Analysis:</strong> ${meaningParts.join(' + ')}.`;
+        }
+
+        function pronounceBuiltWord() {
+            const word = document.getElementById('morph-result-word').textContent;
+            pronounceWord(word);
+        }
+
+        function renderWordBank(words = grade4WordBank) {
+            const grid = document.getElementById('word-bank-grid');
+            grid.innerHTML = '';
+
+            words.forEach(item => {
+                const card = document.createElement('button');
+                card.className = 'p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 text-left transition group flex flex-col justify-between';
+                card.onclick = () => {
+                    pronounceWord(item.word);
+                    showToast(`${item.word} (${item.syllables}): ${item.note}`);
+                };
+
+                card.innerHTML = `
+                    <div class="flex items-center justify-between">
+                        <span class="font-display font-bold text-sm text-[#0B2545] group-hover:text-emerald-800">${item.word}</span>
+                        <i data-lucide="volume-2" class="w-3.5 h-3.5 text-slate-400 group-hover:text-emerald-600"></i>
+                    </div>
+                    <div class="text-[11px] font-semibold text-emerald-700 mt-1">${item.syllables}</div>
+                    <div class="text-[10px] text-slate-500 mt-1 line-clamp-1">${item.note}</div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        function filterWordBank() {
+            const query = document.getElementById('word-search').value.toLowerCase().trim();
+            const cat = document.getElementById('word-category-filter').value;
+
+            const filtered = grade4WordBank.filter(w => {
+                const matchesQuery = w.word.toLowerCase().includes(query) || w.note.toLowerCase().includes(query);
+                const matchesCat = cat === 'all' || w.category === cat;
+                return matchesQuery && matchesCat;
+            });
+            renderWordBank(filtered);
+        }
+
+        // =========================================================================
+        // 5. MODULE 3: PATWA-TO-SJE CONTRASTIVE BRIDGE LOGIC
+        // =========================================================================
+
+        let stellarAnswers = {};
+
+        function renderStellarDrills() {
+            const container = document.getElementById('stellar-drills-container');
+            container.innerHTML = '';
+
+            stellarDrillsData.forEach((drill, dIdx) => {
+                const card = document.createElement('div');
+                card.className = 'p-4 rounded-2xl bg-slate-50 border border-slate-200';
+
+                let optionsHtml = drill.options.map((opt, oIdx) => `
+                    <button onclick="checkStellarAnswer(${dIdx}, ${oIdx})" id="stellar-opt-${dIdx}-${oIdx}"
+                        class="w-full text-left p-3 rounded-xl border border-slate-300 bg-white hover:bg-emerald-50 text-xs sm:text-sm font-medium text-slate-800 transition">
+                        ${opt}
+                    </button>
+                `).join('');
+
+                card.innerHTML = `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2.5">
+                        <div class="text-xs font-bold text-amber-800 bg-amber-100 px-2.5 py-1 rounded-lg inline-block self-start">
+                            Jamaican Creole: "${drill.patwa}"
+                        </div>
+                        <span class="text-[11px] text-slate-500">Hint: ${drill.hint}</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 mt-2">
+                        ${optionsHtml}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function checkStellarAnswer(drillIdx, optIdx) {
+            const drill = stellarDrillsData[drillIdx];
+            drill.options.forEach((_, idx) => {
+                const btn = document.getElementById(`stellar-opt-${drillIdx}-${idx}`);
+                btn.className = 'w-full text-left p-3 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-medium text-slate-800 transition';
+            });
+
+            const chosenBtn = document.getElementById(`stellar-opt-${drillIdx}-${optIdx}`);
+            if (optIdx === drill.correct) {
+                chosenBtn.className = 'w-full text-left p-3 rounded-xl border-2 border-emerald-600 bg-emerald-100 text-xs sm:text-sm font-bold text-emerald-950 transition';
+                stellarAnswers[drillIdx] = true;
+                showToast("Accurate Standard Jamaican English translation!");
+            } else {
+                chosenBtn.className = 'w-full text-left p-3 rounded-xl border-2 border-rose-500 bg-rose-100 text-xs sm:text-sm font-bold text-rose-950 transition';
+                stellarAnswers[drillIdx] = false;
+                showToast("Check plural markers or subject-verb agreement and try again.", "error");
+            }
+
+            const score = Object.values(stellarAnswers).filter(Boolean).length;
+            document.getElementById('stellar-score-badge').textContent = `Score: ${score} / ${stellarDrillsData.length}`;
+        }
+
+        // =========================================================================
+        // 6. MODULE 4: MoESYI GRADE 4 MOCK ASSESSMENT SIMULATOR
+        // =========================================================================
+
+        let partASelections = {};
+        let partBSelections = {};
+
+        function switchExamPart(partId) {
+            document.querySelectorAll('.exam-part-panel').forEach(p => p.classList.add('hidden'));
+            document.getElementById(`exam-${partId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.exam-part-btn').forEach(b => {
+                b.className = 'exam-part-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
+            });
+            document.getElementById(`btn-${partId}`).className = 'exam-part-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#0B2545] text-white transition';
+        }
+
+        function renderMockExam() {
+            // Render Part A
+            const partAContainer = document.getElementById('partA-questions');
+            partAContainer.innerHTML = mockPartAData.map((item, qIdx) => `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <p class="text-sm font-semibold text-slate-800 mb-3">${item.q}</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="selectExamOption('A', ${qIdx}, ${oIdx})" id="examA-${qIdx}-${oIdx}"
+                                class="p-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700 text-left transition">
+                                (${String.fromCharCode(65 + oIdx)}) ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            // Render Part B
+            const partBContainer = document.getElementById('partB-questions');
+            partBContainer.innerHTML = mockPartBData.map((item, qIdx) => `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <p class="text-xs sm:text-sm font-semibold text-slate-800 mb-2.5">${item.q}</p>
+                    <div class="space-y-2">
+                        ${item.options.map((opt, oIdx) => `
+                            <button onclick="selectExamOption('B', ${qIdx}, ${oIdx})" id="examB-${qIdx}-${oIdx}"
+                                class="w-full p-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 text-left transition">
+                                (${String.fromCharCode(65 + oIdx)}) ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectExamOption(part, qIdx, oIdx) {
+            const data = part === 'A' ? mockPartAData : mockPartBData;
+            if (part === 'A') partASelections[qIdx] = oIdx;
+            else partBSelections[qIdx] = oIdx;
+
+            data[qIdx].options.forEach((_, idx) => {
+                const btn = document.getElementById(`exam${part}-${qIdx}-${idx}`);
+                btn.className = idx === oIdx
+                    ? 'w-full p-2.5 rounded-xl border-2 border-[#0B2545] bg-[#0B2545] text-amber-300 text-xs sm:text-sm font-bold text-left transition'
+                    : 'w-full p-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-xs sm:text-sm font-semibold text-slate-700 text-left transition';
+            });
+        }
+
+        function analyzeWritingDraft() {
+            const text = document.getElementById('writing-response').value.trim();
+            const words = text ? text.split(/\s+/).length : 0;
+            const sentences = text ? text.split(/[.!?]+/).filter(s => s.trim().length > 0).length : 0;
+            document.getElementById('writing-word-counter').textContent = `Word Count: ${words} words | Sentences: ${sentences}`;
+        }
+
+        function insertSampleSJE() {
+            const sample = "Dear Devon,\n\nI am writing to invite you to our annual Heritage Day celebration at St. Elizabeth Primary School on Friday, October 16, beginning at 9:30 a.m. You will enjoy delicious Jamaican foods such as ackee and saltfish, roasted breadfruit, and sweet potato pudding. Our Grade 4 class will also perform traditional Kumina dances and Anansi folk stories on the main stage. Please let me know if you can travel to Jamaica for this special day!\n\nYour friend,\nKareem";
+            document.getElementById('writing-response').value = sample;
+            analyzeWritingDraft();
+            document.querySelectorAll('.rubric-check').forEach(cb => cb.checked = true);
+            updateRubricScore();
+            showToast("Inserted model Standard Jamaican English composition.");
+        }
+
+        function updateRubricScore() {
+            const checked = document.querySelectorAll('.rubric-check:checked').length;
+            document.getElementById('rubric-total-badge').textContent = `Rubric Score: ${checked} / 5`;
+        }
+
+        function calculateFullMockReport() {
+            let scoreA = 0;
+            mockPartAData.forEach((item, idx) => {
+                if (partASelections[idx] === item.correct) scoreA++;
+            });
+
+            let scoreB = 0;
+            mockPartBData.forEach((item, idx) => {
+                if (partBSelections[idx] === item.correct) scoreB++;
+            });
+
+            const scoreC = document.querySelectorAll('.rubric-check:checked').length;
+            const total = scoreA + scoreB + scoreC;
+            const maxTotal = mockPartAData.length + mockPartBData.length + 5;
+            const pct = Math.round((total / maxTotal) * 100);
+
+            const reportBox = document.getElementById('mock-mastery-report');
+            reportBox.classList.remove('hidden');
+
+            document.getElementById('rep-score-a').textContent = `${scoreA}/${mockPartAData.length}`;
+            document.getElementById('rep-score-b').textContent = `${scoreB}/${mockPartBData.length}`;
+            document.getElementById('rep-score-c').textContent = `${scoreC}/5`;
+
+            const levelEl = document.getElementById('report-attainment-level');
+            const feedbackEl = document.getElementById('report-feedback');
+
+            if (pct >= 75) {
+                levelEl.textContent = `Mastery (${pct}%) — Ready for Grade 5 Transition`;
+                feedbackEl.textContent = "Student demonstrates strong functional literacy, inferential comprehension, and Standard Jamaican English writing control.";
+            } else if (pct >= 50) {
+                levelEl.textContent = `Near Mastery (${pct}%) — Targeted Support Recommended`;
+                feedbackEl.textContent = "Reinforce homophones, functional text scanning, and Patwa-to-SJE editing during the daily 60-minute literacy block.";
+            } else {
+                levelEl.textContent = `Non-Mastery (${pct}%) — Intensive RTI Placement Required`;
+                feedbackEl.textContent = "Assign daily KELO decoding sessions and guided scaffolded comprehension.";
+            }
+
+            showToast("Generated MoESYI Grade 4 Attainment Report!");
+        }
+
+        // =========================================================================
+        // 7. MODULE 5: RTI ROSTER & LESSON PLANNER LOGIC
+        // =========================================================================
+
+        let classRoster = [
+            { name: "Brianna Campbell", wcpm: 132 },
+            { name: "Malik Brown", wcpm: 118 },
+            { name: "Tiana Grant", wcpm: 102 },
+            { name: "Jevon Reid", wcpm: 91 },
+            { name: "Kevon Walters", wcpm: 74 },
+            { name: "Shanice Daley", wcpm: 68 }
+        ];
+
+        function renderRtiRoster() {
+            const t1 = document.getElementById('list-tier1');
+            const t2 = document.getElementById('list-tier2');
+            const t3 = document.getElementById('list-tier3');
+            t1.innerHTML = '';
+            t2.innerHTML = '';
+            t3.innerHTML = '';
+
+            let c1 = 0, c2 = 0, c3 = 0;
+
+            classRoster.forEach((student, idx) => {
+                const card = document.createElement('div');
+                card.className = 'bg-white p-2.5 rounded-xl border border-slate-200 flex items-center justify-between text-xs shadow-2xs';
+                card.innerHTML = `
+                    <div>
+                        <span class="font-bold text-slate-800">${student.name}</span>
+                        <span class="ml-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">${student.wcpm} WCPM</span>
+                    </div>
+                    <button onclick="removeStudent(${idx})" class="text-slate-400 hover:text-rose-600 p-1" title="Remove">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                    </button>
+                `;
+
+                if (student.wcpm >= 115) {
+                    t1.appendChild(card);
+                    c1++;
+                } else if (student.wcpm >= 85) {
+                    t2.appendChild(card);
+                    c2++;
+                } else {
+                    t3.appendChild(card);
+                    c3++;
+                }
+            });
+
+            document.getElementById('count-tier1').textContent = c1;
+            document.getElementById('count-tier2').textContent = c2;
+            document.getElementById('count-tier3').textContent = c3;
+            lucide.createIcons();
+        }
+
+        function addStudentToRoster() {
+            const nameInput = document.getElementById('new-student-name');
+            const wcpmInput = document.getElementById('new-student-wcpm');
+            const name = nameInput.value.trim();
+            const wcpm = parseInt(wcpmInput.value, 10);
+
+            if (!name || isNaN(wcpm)) {
+                showToast("Please enter both a student name and WCPM score.", "error");
+                return;
+            }
+
+            classRoster.push({ name, wcpm });
+            nameInput.value = '';
+            wcpmInput.value = '';
+            renderRtiRoster();
+            showToast(`Added ${name} (${wcpm} WCPM) to RTI Roster.`);
+        }
+
+        function removeStudent(index) {
+            classRoster.splice(index, 1);
+            renderRtiRoster();
+        }
+
+        // =========================================================================
+        // 8. INITIALIZATION ON WINDOW LOAD
+        // =========================================================================
+
+        window.onload = function () {
+            lucide.createIcons();
+            loadDibelsPassage();
+            initHeartWords();
+            updateMorphologyBuilder();
+            renderWordBank();
+            renderStellarDrills();
+            renderMockExam();
+            renderRtiRoster();
+        };
+    </script>
+</body>
+</html>
