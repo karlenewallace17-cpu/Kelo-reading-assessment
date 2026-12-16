@@ -1,0 +1,1690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Roots Literacy & Assessment Hub · Grades 1 & 3</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        emeraldDeep: '#065f46',
+                        oceanTeal: '#0f766e',
+                        warmGold: '#d97706',
+                        crispSand: '#f8fafc',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #f8fafc;
+            color: #0f172a;
+        }
+        .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .word-chip {
+            transition: all 0.15s ease;
+            user-select: none;
+        }
+        .word-chip:hover {
+            transform: translateY(-1px);
+        }
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+            }
+            .print-expand {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row antialiased selection:bg-amber-200 selection:text-slate-900">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Mobile Top Header -->
+    <header class="lg:hidden bg-[#065f46] text-white px-4 py-3.5 flex items-center justify-between shadow-md sticky top-0 z-40 no-print">
+        <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400 to-teal-300 flex items-center justify-center text-[#065f46] font-display font-extrabold shadow">
+                GR
+            </div>
+            <div>
+                <h1 class="font-display font-bold text-base leading-tight">Global Roots</h1>
+                <p class="text-[11px] text-amber-300 font-medium">Grade 1 & Grade 3 Diagnostic Hub</p>
+            </div>
+        </div>
+        <button onclick="toggleMobileSidebar()" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white transition">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-72 bg-[#065f46] text-white transform -translate-x-full lg:translate-x-0 lg:static lg:flex lg:flex-col justify-between transition-transform duration-300 ease-in-out shadow-2xl no-print">
+        <div>
+            <!-- Brand Title -->
+            <div class="p-5 border-b border-white/15">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-amber-400 via-yellow-300 to-teal-300 flex items-center justify-center text-[#065f46] font-display font-extrabold text-xl shadow-lg shrink-0">
+                        GR
+                    </div>
+                    <div>
+                        <span class="inline-block px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider bg-amber-400/20 text-amber-200 rounded-full mb-0.5">
+                            MoESYI • ERAC • IDRI • CARICOM
+                        </span>
+                        <h1 class="font-display font-extrabold text-lg tracking-tight leading-none text-white">Global Roots</h1>
+                        <a href="/" class="block text-[11px] text-amber-300 hover:underline mt-1">← Literacy & Assessment Hub home</a> <a href="/grade-4-hub.html" class="block text-[11px] text-amber-300 hover:underline">Grade 4 hub →</a>
+                        <p class="text-[11px] text-emerald-100 mt-1">G1 Inventory & G3 Diagnostic Hub</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Core Navigation Tabs -->
+            <nav class="p-4 space-y-1.5">
+                <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-emerald-200/80 mb-2">Assessment & Pedagogy</p>
+
+                <button onclick="switchTab('g1')" id="nav-g1" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium transition-all bg-[#0f766e] text-white shadow-md ring-1 ring-amber-300/40">
+                    <i data-lucide="baby" class="w-5 h-5 text-amber-300 shrink-0"></i>
+                    <div>
+                        <div class="font-semibold">1. Grade 1 ERAC & IDRI</div>
+                        <div class="text-[11px] text-emerald-100">6-Part Inventory + Phonics Lab</div>
+                    </div>
+                </button>
+
+                <button onclick="switchTab('g3')" id="nav-g3" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium text-emerald-100 hover:bg-white/10 hover:text-white transition-all">
+                    <i data-lucide="file-search-2" class="w-5 h-5 text-amber-300 shrink-0"></i>
+                    <div>
+                        <div class="font-semibold">2. Grade 3 Diagnostic</div>
+                        <div class="text-[11px] opacity-80">MoESYI MCQ & Misconceptions</div>
+                    </div>
+                </button>
+
+                <button onclick="switchTab('matrix')" id="nav-matrix" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium text-emerald-100 hover:bg-white/10 hover:text-white transition-all">
+                    <i data-lucide="layers" class="w-5 h-5 text-teal-200 shrink-0"></i>
+                    <div>
+                        <div class="font-semibold">3. Global Matrix & Words</div>
+                        <div class="text-[11px] opacity-80">G1–G3 Word Bank & Alignment</div>
+                    </div>
+                </button>
+
+                <button onclick="switchTab('lesson')" id="nav-lesson" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium text-emerald-100 hover:bg-white/10 hover:text-white transition-all">
+                    <i data-lucide="clock-4" class="w-5 h-5 text-amber-300 shrink-0"></i>
+                    <div>
+                        <div class="font-semibold">4. 60-Min Literacy Block</div>
+                        <div class="text-[11px] opacity-80">Daily Lesson Planner (G1 vs G3)</div>
+                    </div>
+                </button>
+
+                <button onclick="switchTab('rti')" id="nav-rti" class="nav-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-left text-sm font-medium text-emerald-100 hover:bg-white/10 hover:text-white transition-all">
+                    <i data-lucide="users-round" class="w-5 h-5 text-emerald-200 shrink-0"></i>
+                    <div>
+                        <div class="font-semibold">5. Multi-Grade RTI Hub</div>
+                        <div class="text-[11px] opacity-80">Caribbean School Tier Tracker</div>
+                    </div>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Integrated Methodology Footer -->
+        <div class="p-4 m-4 rounded-2xl bg-[#044e39] border border-white/15">
+            <div class="flex items-center gap-2 text-amber-300 text-xs font-bold mb-1">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span>Science of Reading Synthesis</span>
+            </div>
+            <p class="text-[11px] text-emerald-100 leading-relaxed">
+                Merging <strong>MoESYI ERAC/IDRI & G3 Diagnostic</strong> with <strong>Science of Reading</strong> practice: phonemic awareness, explicit phonics, fluency checks and shared-book language bridging.
+            </p>
+        </div>
+    </aside>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" onclick="toggleMobileSidebar()" class="fixed inset-0 bg-slate-900/60 z-30 hidden lg:hidden"></div>
+
+    <!-- Main Workspace Container -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full">
+
+        <!-- Top Global Grade Switcher & Multi-Grade Classroom Summary Bar -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200 mb-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4 no-print">
+            <div>
+                <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                    <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-[#065f46]">Jamaica MoESYI & CARICOM Aligned</span>
+                    <span id="active-benchmark-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-[#d97706]">Grade 1 Target: ≥80% ERAC & 40–60 WCPM</span>
+                </div>
+                <h2 id="main-header-title" class="font-display font-extrabold text-xl sm:text-2xl text-slate-900">Grade 1 Early Reading Inventory (ERAC + IDRI + Fluency)</h2>
+            </div>
+
+            <!-- Grade Switcher + Unified Classroom Quick Stats -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                    <button id="grade-switch-g1" onclick="setGradeFocus('G1')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[#065f46] text-white shadow-xs transition">
+                        Grade 1 Inventory & Foundations
+                    </button>
+                    <button id="grade-switch-g3" onclick="setGradeFocus('G3')" class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 transition">
+                        Grade 3 Diagnostic & Transition
+                    </button>
+                </div>
+                <button onclick="switchTab('rti')" class="px-3.5 py-2 rounded-xl bg-teal-50 hover:bg-teal-100 border border-teal-200 text-[#0f766e] text-xs font-bold flex items-center justify-center gap-2 transition">
+                    <i data-lucide="bar-chart-2" class="w-4 h-4"></i>
+                    <span id="header-roster-summary">Classroom Tracker: 8 Students</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 1: GRADE 1 EARLY READING INVENTORY (ERAC + IDRI + PHONICS)  -->
+        <!-- ===================================================================== -->
+        <section id="tab-g1" class="module-section space-y-6">
+            <!-- ERAC Live Score & 80% Mastery Threshold Banner -->
+            <div class="bg-gradient-to-r from-[#065f46] to-[#0f766e] text-white rounded-2xl p-5 sm:p-6 shadow-md flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+                <div class="max-w-2xl">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-slate-950 text-[11px] font-extrabold uppercase">MoESYI Grade 1 ERAC & IDRI</span>
+                        <span class="text-xs text-emerald-100 font-medium">6 Official Inventory Components</span>
+                    </div>
+                    <h3 class="font-display font-bold text-lg sm:text-xl mt-1.5">Interactive Grade 1 Early Reading Assessment Checklist</h3>
+                    <p class="text-xs text-emerald-100 mt-1 leading-relaxed">
+                        Assess all 6 MoESYI components below. Students scoring <strong>≥80% overall</strong> meet the national Grade 1 readiness benchmark; students below 80% receive immediate Tier 2/3 small-group placement.
+                    </p>
+                </div>
+
+                <div class="flex items-center gap-4 bg-white/10 border border-white/15 rounded-2xl p-4 shrink-0">
+                    <div class="text-center">
+                        <div class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">ERAC Composite</div>
+                        <div id="erac-total-pct" class="font-display font-extrabold text-3xl text-white mt-0.5">0%</div>
+                        <div id="erac-raw-fraction" class="text-[11px] text-emerald-100">0 / 28 Items</div>
+                    </div>
+                    <div class="h-12 w-px bg-white/20"></div>
+                    <div>
+                        <div id="erac-status-pill" class="px-3 py-1 rounded-full bg-amber-400/20 text-amber-200 text-xs font-extrabold">
+                            In Progress (&lt;80%)
+                        </div>
+                        <button onclick="resetEracChecklist()" class="mt-2 text-[11px] text-emerald-100 hover:text-white underline flex items-center gap-1">
+                            <i data-lucide="rotate-ccw" class="w-3 h-3"></i> Reset Inventory
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6 Official ERAC Components Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Component 1: Concepts of Print (4 items) -->
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase text-[#0f766e]">Component 1 of 6</span>
+                            <h4 class="font-display font-bold text-base text-slate-900">Concepts of Print</h4>
+                        </div>
+                        <span id="erac-c1-score" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">0 / 4</span>
+                    </div>
+                    <div class="space-y-2 text-xs">
+                        <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 cursor-pointer">
+                            <span>1. Identifies front cover, back cover, and title of storybook</span>
+                            <input type="checkbox" class="erac-check w-4 h-4 accent-[#065f46]" data-comp="c1" onchange="updateEracScores()">
+                        </label>
+                        <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 cursor-pointer">
+                            <span>2. Demonstrates left-to-right and top-to-bottom tracking</span>
+                            <input type="checkbox" class="erac-check w-4 h-4 accent-[#065f46]" data-comp="c1" onchange="updateEracScores()">
+                        </label>
+                        <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 cursor-pointer">
+                            <span>3. Distinguishes between a single letter, a word, and a sentence</span>
+                            <input type="checkbox" class="erac-check w-4 h-4 accent-[#065f46]" data-comp="c1" onchange="updateEracScores()">
+                        </label>
+                        <label class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 cursor-pointer">
+                            <span>4. Identifies capital letters and end punctuation (period / question mark)</span>
+                            <input type="checkbox" class="erac-check w-4 h-4 accent-[#065f46]" data-comp="c1" onchange="updateEracScores()">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Component 2: Phonemic Awareness (Blending & Segmenting 2-4 Phonemes) -->
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase text-[#0f766e]">Component 2 of 6 • Phonemic Awareness</span>
+                            <h4 class="font-display font-bold text-base text-slate-900">Phonemic Awareness (2–4 Phonemes)</h4>
+                        </div>
+                        <span id="erac-c2-score" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">0 / 4</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mb-2.5">Click the audio icon to model segmented phonemes, then check if student blends/segments accurately:</p>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="flex items-center gap-2">
+                                <button onclick="speakText('m ... a ... n ... man')" class="p-1.5 rounded-lg bg-amber-100 text-amber-800 hover:bg-amber-200" title="Listen"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+                                <span><strong>/m/ /a/ /n/</strong> → <em>man</em> (3-phoneme CVC blend)</span>
+                            </div>
+                            <input type="checkbox" class="erac-check w-4 h-4 accent-[#065f46]" data-comp="c2" onchange="updateEracScores()">
+                        </div>
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="flex items-center gap-2">
+                                <button onclick="speakText('f ... a ... s ... t ... fast')" class="p-1.5 rounded-lg bg-amber-100 text-amber-800 hover:bg-amber-200" title="Listen"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+                                <span><strong>/f/ /a/ /s/ /t/</strong> → <em>fast</em> (4-phoneme CVCC blend)</span>
+                            </div>
+                            <input type="checkbox" class="erac-check w-4 h-4 accent-[#065f46]" data-comp="c2" onchange="updateEracScores()">
+                        </div>
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="flex items-center gap-2">
+                                <button onclick="speakText('j ... u ... m ... p ... jump')" class="p-1.5 rounded-lg bg-amber-100 text-amber-800 hover:bg-amber-200" title="Listen"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+                                <span><strong>/j/ /u/ /m/ /p/</strong> → <em>jump</em> (4-phoneme segmenting)</span>
+                            </div>
+                            <input type="checkbox" class="erac-check w-4 h-4 accent-[#065f46]" data-comp="c2" onchange="updateEracScores()">
+                        </div>
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+                            <div class="flex items-center gap-2">
+                                <button onclick="speakText('s ... u ... n ... sun')" class="p-1.5 rounded-lg bg-amber-100 text-amber-800 hover:bg-amber-200" title="Listen"><i data-lucide="volume-2" class="w-3.5 h-3.5"></i></button>
+                                <span><strong>/s/ /u/ /n/</strong> → <em>sun</em> (Isolate initial, medial, final sounds)</span>
+                            </div>
+                            <input type="checkbox" class="erac-check w-4 h-4 accent-[#065f46]" data-comp="c2" onchange="updateEracScores()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Component 3: Letter-Sound & Sight Word Identification (8 items) -->
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200">
+                    <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+                        <div>
+                            <span class="text-[11px] font-bold uppercase text-[#0f766e]">Component 3 of 6 • Pre-Primer / Primer Dolch + NSC</span>
+                            <h4 class="font-display font-bold text-base text-slate-900">Sight Word & Letter-Sound Check</h4>
+                        </div>
+                        <span id="erac-c3-score" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">0 / 8</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 mb-2.5">Tap each word card as the Grade 1 student reads it automatically within 3 seconds:</p>
+                    <div id="g1-sight-word-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <!-- Sight word toggle buttons injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Component 4 & 6: Graded Screening Sentences & Vocabulary Categorization (8 items total) -->
+                <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2.5">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-[#0f766e]">Component 4 of 6</span>
+                                <h4 class="font-display font-bold text-base text-slate-900">Graded Screening Sentences</h4>
+                            </div>
+                            <span id="erac-c4-score" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">0 / 4</span>
+                        </div>
+                        <div class="space-y-1.5 text-xs">
+                            <label class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                                <span><strong>Pre-Primer:</strong> "I see a big red bus."</span>
+                                <input type="checkbox" class="erac-check w-4 h-4 accent-[#065f46]" data-comp="c4" onchange="updateEracScores()">
+                            </label>
+                            <label class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                                <span><strong>Primer:</strong> "We like to eat sweet mango under the tree."</span>
+                                <input type="checkbox" class="erac-check w-4 h-4 accent-[#065f46]" data-comp="c4" onchange="updateEracScores()">
+                            </label>
+                            <label class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                                <span><strong>Grade 1A:</strong> "Devon can jump fast over the wet log."</span>
+                                <input type="checkbox" class="erac-check w-4 h-4 accent-[#065f46]" data-comp="c4" onchange="updateEracScores()">
+                            </label>
+                            <label class="flex items-center justify-between p-2 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer">
+                                <span><strong>Grade 1B:</strong> "Mother puts yellow ackee and bammy on my plate."</span>
+                                <input type="checkbox" class="erac-check w-4 h-4 accent-[#065f46]" data-comp="c4" onchange="updateEracScores()">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2 mb-2.5">
+                            <div>
+                                <span class="text-[11px] font-bold uppercase text-[#0f766e]">Component 6 of 6</span>
+                                <h4 class="font-display font-bold text-base text-slate-900">Vocabulary & Caribbean Categorization</h4>
+                            </div>
+                            <span id="erac-c6-score" class="px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">0 / 4</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+                            <label class="flex items-center justify-between p-2 rounded-xl bg-amber-50/70 border border-amber-200 cursor-pointer">
+                                <span><strong>Foods:</strong> ackee, yam, banana, festival</span>
+                                <input type="checkbox" class="erac-check w-4 h-4 accent-[#065f46]" data-comp="c6" onchange="updateEracScores()">
+                            </label>
+                            <label class="flex items-center justify-between p-2 rounded-xl bg-amber-50/70 border border-amber-200 cursor-pointer">
+                                <span><strong>Places:</strong> parish, market, school, beach</span>
+                                <input type="checkbox" class="erac-check w-4 h-4 accent-[#065f46]" data-comp="c6" onchange="updateEracScores()">
+                            </label>
+                            <label class="flex items-center justify-between p-2 rounded-xl bg-amber-50/70 border border-amber-200 cursor-pointer">
+                                <span><strong>Animals:</strong> doctor bird, goat, crab, turtle</span>
+                                <input type="checkbox" class="erac-check w-4 h-4 accent-[#065f46]" data-comp="c6" onchange="updateEracScores()">
+                            </label>
+                            <label class="flex items-center justify-between p-2 rounded-xl bg-amber-50/70 border border-amber-200 cursor-pointer">
+                                <span><strong>Opposites:</strong> hot/cold, fast/slow, big/little</span>
+                                <input type="checkbox" class="erac-check w-4 h-4 accent-[#065f46]" data-comp="c6" onchange="updateEracScores()">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Component 5: 1-Minute NWF & ORF Screener (Target 40-60 WCPM) -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-teal-100 text-[#0f766e] text-[11px] font-extrabold uppercase">Component 5 of 6 • 1-Minute Fluency Probe</span>
+                        <h4 class="font-display font-bold text-lg text-slate-900 mt-1">Grade 1 Oral Reading Fluency (ORF) & Nonsense Word Fluency (NWF)</h4>
+                        <p class="text-xs text-slate-600">End-of-Grade 1 Benchmark: <strong>40–60 WCPM</strong> (ORF) and <strong>40+ CLS</strong> (NWF). Click misread words to mark errors.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <select id="g1-probe-select" onchange="loadG1Probe()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-800">
+                            <option value="orf">Grade 1 ORF Passage: A Day at Negril Beach (65 Words)</option>
+                            <option value="nwf">Nonsense-Word Probe: CVC & Digraph Nonsense Words (45 Words)</option>
+                        </select>
+                        <button onclick="startG1Timer()" id="g1-timer-btn" class="px-4 py-2 rounded-xl bg-[#065f46] hover:bg-[#0f766e] text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
+                            <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i>
+                            <span id="g1-timer-label">Start 01:00</span>
+                        </button>
+                        <button onclick="resetG1Probe()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">Reset</button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-5 mt-4">
+                    <div id="g1-probe-words" class="lg:col-span-3 p-4 rounded-2xl bg-slate-50 border border-slate-200 flex flex-wrap gap-2 text-base sm:text-lg font-semibold text-slate-800">
+                        <!-- Words injected by JS -->
+                    </div>
+                    <div class="bg-[#065f46] text-white rounded-2xl p-4 flex flex-col justify-between">
+                        <div>
+                            <div class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Live G1 Fluency</div>
+                            <div id="g1-wcpm-display" class="font-display font-extrabold text-3xl mt-1">0 <span class="text-sm font-normal text-emerald-200">WCPM</span></div>
+                            <div class="text-xs text-emerald-100 mt-1">Errors: <strong id="g1-errors-display">0</strong> | Accuracy: <strong id="g1-acc-display">100%</strong></div>
+                        </div>
+                        <div id="g1-tier-badge" class="mt-4 p-2.5 rounded-xl bg-white/10 text-xs text-emerald-50 leading-snug">
+                            Click <strong>Start 01:00</strong> or tap words to evaluate against the 40–60 WCPM Grade 1 goal.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grade 1 Sound-to-Print Interactive Lab -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-[#d97706] text-[11px] font-extrabold uppercase">Phonemic Awareness + Explicit Phonics</span>
+                        <h4 class="font-display font-bold text-lg text-slate-900 mt-1">Grade 1 Sound-to-Print & Action Lab</h4>
+                        <p class="text-xs text-slate-600">Tap each sound box to hear individual phonemes, blend CVC/digraph words, or review Global Roots multisensory actions.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-1.5" id="g1-lab-word-buttons">
+                        <!-- Word buttons injected by JS -->
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-5">
+                    <!-- Sound Boxes (Elkonin Blending) -->
+                    <div class="p-5 rounded-2xl bg-slate-50 border border-slate-200 text-center">
+                        <div class="text-xs font-bold uppercase text-[#0f766e] mb-2">Elkonin Sound-to-Print Boxes</div>
+                        <div id="g1-elkonin-container" class="flex justify-center gap-3 my-4">
+                            <!-- Boxes injected by JS -->
+                        </div>
+                        <div class="flex justify-center gap-3 mt-4">
+                            <button onclick="blendG1LabWord()" class="px-4 py-2 rounded-xl bg-[#065f46] hover:bg-[#0f766e] text-white text-xs font-bold flex items-center gap-1.5 shadow transition">
+                                <i data-lucide="volume-2" class="w-4 h-4 text-amber-300"></i>
+                                <span>Blend & Read Word</span>
+                            </button>
+                        </div>
+                        <p id="g1-lab-tip" class="text-xs text-slate-600 mt-3 bg-white p-2.5 rounded-xl border border-slate-200"></p>
+                    </div>
+
+                    <!-- Multisensory Action Cards -->
+                    <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-200">
+                        <div class="text-xs font-bold uppercase text-[#d97706] mb-2">Global Roots Jamaica Action & Sound Cards</div>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="jolly-phonics-grid">
+                            <!-- Cards injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2: GRADE 3 LANGUAGE ARTS DIAGNOSTIC SIMULATOR (MoESYI 60-ITEM)    -->
+        <!-- ===================================================================== -->
+        <section id="tab-g3" class="module-section hidden space-y-6">
+            <!-- Header & Strand Filter -->
+            <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#065f46] text-[11px] font-extrabold uppercase">Jamaica MoESYI Grade 3 Language Arts Diagnostic</span>
+                        <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 mt-1">Diagnostic Simulator with Distractor Misconception Analytics</h3>
+                        <p class="text-xs text-slate-600 mt-1">Modeled directly on the official 60-item MoESYI Grade 3 Diagnostic Test. Every distractor identifies a specific phonics, morphology, or Creole-to-SJE grammar misconception.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="scoreG3Diagnostic()" class="px-4 py-2.5 rounded-xl bg-[#065f46] hover:bg-[#0f766e] text-white text-xs sm:text-sm font-bold flex items-center gap-2 shadow transition">
+                            <i data-lucide="stethoscope" class="w-4 h-4 text-amber-300"></i>
+                            <span>Run Misconception Diagnostic</span>
+                        </button>
+                        <button onclick="resetG3Diagnostic()" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                            Reset
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diagnostic Misconception Analytics Report (Revealed on Evaluation) -->
+            <div id="g3-diagnostic-report" class="hidden bg-white rounded-2xl p-6 shadow-md border-2 border-[#065f46] space-y-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-[#d97706] text-xs font-extrabold uppercase">MoESYI Strand-by-Strand Diagnostic Profile</span>
+                        <h4 id="g3-overall-headline" class="font-display font-extrabold text-xl text-slate-900 mt-1">Diagnostic Score: 0 / 16 (0%)</h4>
+                    </div>
+                    <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold flex items-center gap-1.5 self-start no-print">
+                        <i data-lucide="printer" class="w-4 h-4"></i> Print Profile
+                    </button>
+                </div>
+
+                <!-- 4 Strand Mastery Bars -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="g3-strand-cards">
+                    <!-- Injected by JS -->
+                </div>
+
+                <!-- Specific Pinpointed Misconceptions & Prescriptions -->
+                <div class="p-4 rounded-2xl bg-rose-50 border border-rose-200">
+                    <h5 class="font-display font-bold text-sm text-rose-950 flex items-center gap-2 mb-2">
+                        <i data-lucide="alert-triangle" class="w-4 h-4 text-rose-600"></i>
+                        <span>Pinpointed Distractor Misconceptions & Intervention Prescriptions</span>
+                    </h5>
+                    <ul id="g3-misconception-list" class="space-y-2 text-xs text-rose-900">
+                        <!-- Injected by JS -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Strand 1-3 Questions + Strand 4 Cultural Reading Passage -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left 7 Cols: Phonics, Vocabulary/Morphology, Grammar MCQs -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div id="g3-questions-container" class="space-y-4">
+                        <!-- Diagnostic MCQs injected by JS -->
+                    </div>
+                </div>
+
+                <!-- Right 5 Cols: Authentic Jamaican Cultural Passage + Comprehension Items -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-amber-50/80 rounded-2xl p-5 border-2 border-amber-300 shadow-sm sticky top-4">
+                        <div class="flex items-center justify-between border-b border-amber-300 pb-2.5 mb-3">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-[#d97706]">MoESYI Cultural Passage</span>
+                            <button onclick="speakPassageG3()" class="px-2.5 py-1 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-950 text-[11px] font-bold flex items-center gap-1">
+                                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i> Listen
+                            </button>
+                        </div>
+                        <h4 class="font-display font-extrabold text-base text-[#065f46]">Jamaica: A Melting Pot of Culture</h4>
+                        <div id="g3-cultural-passage-text" class="text-xs sm:text-sm text-slate-800 leading-relaxed mt-2.5 space-y-2.5">
+                            <p>Jamaica's motto, <em>"Out of Many, One People,"</em> tells the story of how different nations shaped our island home. Long before ships arrived across the ocean, the gentle <strong>Taino</strong> people lived in villages near rivers and coasts. They wove cotton <strong>hammocks</strong> for sleeping and roasted cassava over open fires.</p>
+                            <p>Later, the <strong>Spanish</strong> named rivers like <em>Rio Bueno</em> and introduced citrus trees and cattle. When the <strong>English</strong> took control, they brought their language and the popular game of <strong>cricket</strong>, which is still played on village greens today.</p>
+                            <p>Most importantly, our <strong>African</strong> ancestors brought resilience, drumming, and clever <strong>Anancy</strong> folktales. Even our everyday Jamaican words reflect this rich blend—such as <em>nyam</em> (to eat) from West Africa and <em>brawta</em> (an extra helping) from Spanish!</p>
+                        </div>
+
+                        <div class="mt-4 pt-4 border-t border-amber-300 space-y-3" id="g3-passage-questions">
+                            <!-- Passage questions injected by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 3: GLOBAL READING PROGRAMS MATRIX & G1-G3 GRADED WORD BANK        -->
+        <!-- ===================================================================== -->
+        <section id="tab-matrix" class="module-section hidden space-y-6">
+            <!-- Side-by-Side Curriculum Alignment Matrix -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="mb-4">
+                    <span class="px-2.5 py-0.5 rounded-full bg-teal-100 text-[#0f766e] text-[11px] font-extrabold uppercase">International Best Practices + Jamaica NSC</span>
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 mt-1">Global Science of Reading Alignment Matrix (Grades 1–3)</h3>
+                    <p class="text-xs text-slate-600">How Jamaica's existing classroom tools merge seamlessly with leading global structured literacy systems.</p>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-[#065f46] text-white">
+                                <th class="p-3.5 font-display font-bold">Literacy Domain</th>
+                                <th class="p-3.5 font-display font-bold">Current Jamaica Practice</th>
+                                <th class="p-3.5 font-display font-bold">Global Gold Standard Merged</th>
+                                <th class="p-3.5 font-display font-bold">G1–G3 Classroom Impact</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 bg-white">
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 font-bold text-slate-900">Phonemic Awareness</td>
+                                <td class="p-3.5 text-slate-700">ERAC Oral Blending & Segmenting (2–4 phonemes)</td>
+                                <td class="p-3.5 font-semibold text-[#0f766e]">Daily oral phonemic awareness drills</td>
+                                <td class="p-3.5 text-slate-600">10-minute daily oral manipulation (rhyming, onset-rime, phoneme deletion/substitution) before print.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 font-bold text-slate-900">Systematic Phonics & Sight Words</td>
+                                <td class="p-3.5 text-slate-700">Synthetic phonics programmes (G1–G2) & Dolch/NSC Word Lists</td>
+                                <td class="p-3.5 font-semibold text-[#0f766e]">Explicit phonics & Heart Word mapping</td>
+                                <td class="p-3.5 text-slate-600">Replaces rote flashcard memorization by mapping regular phonemes vs. irregular "heart" parts.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 font-bold text-slate-900">Tier 2/3 Catch-Up Remediation</td>
+                                <td class="p-3.5 text-slate-700">Informal Diagnostic Reading Inventory (IDRI)</td>
+                                <td class="p-3.5 font-semibold text-[#0f766e]">Structured multisensory 10-step lessons</td>
+                                <td class="p-3.5 text-slate-600">Multisensory VAKT decoding and 100% decodable readers for Grade 3 students reading below grade level.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 font-bold text-slate-900">Fluency & Universal Screening</td>
+                                <td class="p-3.5 text-slate-700">End-of-year ERAC & Grade 3 Diagnostic Exam</td>
+                                <td class="p-3.5 font-semibold text-[#0f766e]">1-minute curriculum-based fluency probes</td>
+                                <td class="p-3.5 text-slate-600">1-minute NWF & ORF probes (G1: 40–60 WCPM; G3: 100–115 WCPM) 3x per year to catch deficits early.</td>
+                            </tr>
+                            <tr class="hover:bg-slate-50">
+                                <td class="p-3.5 font-bold text-slate-900">Creole-to-SJE Grammar Bridge</td>
+                                <td class="p-3.5 text-slate-700">NSC Language Structure</td>
+                                <td class="p-3.5 font-semibold text-[#0f766e]">Shared Book & Modified Language Experience</td>
+                                <td class="p-3.5 text-slate-600">Shared Book & Modified Language Experience explicitly contrast Jamaican Patwa with Standard Jamaican English.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Searchable Grade 1 to Grade 3 Graded Word Bank -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-slate-900">Grade 1 – Grade 3 Graded Word Bank (Dolch + High-Frequency + Jamaican Cultural)</h3>
+                        <p class="text-xs text-slate-600">Click any word card to pronounce it aloud and inspect its <strong>Heart Word & Syllable Breakdown</strong>.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <input type="text" id="g13-word-search" oninput="filterG13Words()" placeholder="Search word..." class="rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-medium focus:outline-none focus:ring-2 focus:ring-[#065f46]">
+                        <select id="g13-level-filter" onchange="filterG13Words()" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold text-slate-700">
+                            <option value="all">All Levels (Pre-Primer – G3)</option>
+                            <option value="Pre-Primer">Pre-Primer (G1 Entry)</option>
+                            <option value="Primer">Primer (G1 Mid)</option>
+                            <option value="Grade 1">Grade 1 Core</option>
+                            <option value="Grade 2">Grade 2 Core</option>
+                            <option value="Grade 3">Grade 3 Diagnostic</option>
+                            <option value="Jamaican Cultural">Jamaican Cultural</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="g13-word-bank-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                    <!-- Word cards injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 4: DAILY 60-MINUTE STRUCTURED LITERACY BLOCK (G1 vs. G3)          -->
+        <!-- ===================================================================== -->
+        <section id="tab-lesson" class="module-section hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-[#d97706] text-[11px] font-extrabold uppercase">Daily Classroom Pacing Blueprint</span>
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-slate-900 mt-1">60-Minute Structured Literacy Block</h3>
+                    <p class="text-xs text-slate-600">Toggle between Grade 1 Foundations and Grade 3 Diagnostic Transition pacing schedules.</p>
+                </div>
+                <div class="flex items-center gap-2 no-print">
+                    <div class="inline-flex rounded-xl bg-slate-100 p-1 border border-slate-200">
+                        <button id="lesson-btn-g1" onclick="renderLessonBlock('G1')" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-[#065f46] text-white transition">Grade 1 Schedule</button>
+                        <button id="lesson-btn-g3" onclick="renderLessonBlock('G3')" class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-700 transition">Grade 3 Schedule</button>
+                    </div>
+                    <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5">
+                        <i data-lucide="printer" class="w-4 h-4"></i> Print
+                    </button>
+                </div>
+            </div>
+
+            <div id="lesson-blocks-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- 4 Pacing cards injected by JS -->
+            </div>
+
+            <!-- Sample Jamaican Cultural Shared Book Mini-Lesson -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <h4 class="font-display font-bold text-base text-[#065f46] mb-3 flex items-center gap-2">
+                    <i data-lucide="book-open-check" class="w-5 h-5 text-[#d97706]"></i>
+                    <span id="sample-lesson-heading">Sample Grade 1 Integrated Lesson: "Market Day in Mandeville"</span>
+                </h4>
+                <div id="sample-lesson-body" class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-700">
+                    <!-- Injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 5: CARIBBEAN SCHOOL RTI & MULTI-GRADE DATA DASHBOARD              -->
+        <!-- ===================================================================== -->
+        <section id="tab-rti" class="module-section hidden space-y-6">
+            <!-- Summary Metrics Row -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-xs">
+                    <div class="text-xs font-semibold text-slate-500">Total Screened Students</div>
+                    <div id="kpi-total-students" class="font-display font-extrabold text-2xl text-slate-900 mt-1">8</div>
+                    <div class="text-[11px] text-[#0f766e] font-semibold mt-0.5">Grades 1 & 3 Combined</div>
+                </div>
+                <div class="bg-emerald-50 rounded-2xl p-4 border border-emerald-200">
+                    <div class="text-xs font-semibold text-emerald-800">Tier 1: Benchmark</div>
+                    <div id="kpi-tier1" class="font-display font-extrabold text-2xl text-[#065f46] mt-1">3</div>
+                    <div class="text-[11px] text-emerald-700 mt-0.5">G1 ≥80% ERAC | G3 ≥75%</div>
+                </div>
+                <div class="bg-amber-50 rounded-2xl p-4 border border-amber-200">
+                    <div class="text-xs font-semibold text-amber-800">Tier 2: Strategic</div>
+                    <div id="kpi-tier2" class="font-display font-extrabold text-2xl text-[#d97706] mt-1">3</div>
+                    <div class="text-[11px] text-amber-800 mt-0.5">Phonics + Language Bridge Small Group</div>
+                </div>
+                <div class="bg-rose-50 rounded-2xl p-4 border border-rose-200">
+                    <div class="text-xs font-semibold text-rose-800">Tier 3: Intensive</div>
+                    <div id="kpi-tier3" class="font-display font-extrabold text-2xl text-rose-700 mt-1">2</div>
+                    <div class="text-[11px] text-rose-700 mt-0.5">Daily multisensory 10-Step</div>
+                </div>
+            </div>
+
+            <!-- Add Student & Filter Controls -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-slate-100">
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-slate-900">Caribbean School Multi-Grade RTI Roster</h3>
+                        <p class="text-xs text-slate-600">Log Grade 1 ERAC % & WCPM or Grade 3 Diagnostic % to auto-generate Tier 1/2/3 prescriptions.</p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2 no-print">
+                        <input type="text" id="rti-name" placeholder="Student Name" class="rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium">
+                        <select id="rti-grade" class="rounded-xl border border-slate-300 bg-slate-50 px-3 py-2 text-xs font-bold">
+                            <option value="Grade 1">Grade 1</option>
+                            <option value="Grade 3">Grade 3</option>
+                        </select>
+                        <input type="number" id="rti-score" placeholder="ERAC % or Diag %" min="0" max="100" class="w-36 rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium">
+                        <input type="number" id="rti-wcpm" placeholder="WCPM" min="0" max="200" class="w-24 rounded-xl border border-slate-300 px-3 py-2 text-xs font-medium">
+                        <button onclick="addRtiStudent()" class="px-4 py-2 rounded-xl bg-[#065f46] hover:bg-[#0f766e] text-white text-xs font-bold transition">
+                            + Log Record
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter Pills -->
+                <div class="flex flex-wrap items-center gap-2 my-4 no-print">
+                    <span class="text-xs font-bold text-slate-500">Filter Roster:</span>
+                    <button onclick="setRtiFilter('all')" class="rti-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-white">All Students</button>
+                    <button onclick="setRtiFilter('Grade 1')" class="rti-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">Grade 1 Only</button>
+                    <button onclick="setRtiFilter('Grade 3')" class="rti-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700">Grade 3 Only</button>
+                    <button onclick="setRtiFilter('Tier 3')" class="rti-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-800">Tier 3 Intensive</button>
+                </div>
+
+                <!-- Roster Table -->
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left border-collapse text-xs">
+                        <thead>
+                            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                                <th class="p-3 font-bold">Student Name</th>
+                                <th class="p-3 font-bold">Grade</th>
+                                <th class="p-3 font-bold">MoESYI Score</th>
+                                <th class="p-3 font-bold">Fluency (WCPM)</th>
+                                <th class="p-3 font-bold">RTI Placement</th>
+                                <th class="p-3 font-bold">Auto-Generated Intervention Prescription</th>
+                                <th class="p-3 font-bold text-right no-print">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rti-table-body" class="divide-y divide-slate-200 bg-white">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Word Breakdown Modal (for G1-G3 Graded Word Bank) -->
+    <div id="word-detail-modal" class="fixed inset-0 bg-slate-900/70 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <span id="modal-word-level" class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#065f46] text-xs font-bold">Grade 1</span>
+                <button onclick="closeWordModal()" class="p-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+            <div class="text-center my-5">
+                <div id="modal-word-title" class="font-display font-extrabold text-4xl text-slate-900">island</div>
+                <div id="modal-word-syllables" class="text-sm font-bold text-[#0f766e] mt-1">i • sland</div>
+                <div id="modal-grapheme-boxes" class="flex flex-wrap justify-center gap-2 mt-4">
+                    <!-- Grapheme heart boxes injected by JS -->
+                </div>
+            </div>
+            <div id="modal-word-note" class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-slate-800 leading-relaxed"></div>
+            <div class="mt-5 flex justify-between gap-2">
+                <button id="modal-speak-btn" class="flex-1 py-2.5 rounded-xl bg-[#065f46] hover:bg-[#0f766e] text-white text-xs font-bold flex items-center justify-center gap-1.5">
+                    <i data-lucide="volume-2" class="w-4 h-4 text-amber-300"></i> Pronounce Word
+                </button>
+                <button onclick="closeWordModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // =========================================================================
+        // 1. DATA STORES
+        // =========================================================================
+
+        const g1SightWords = [
+            "the", "and", "see", "like", "come", "here", "ackee", "school"
+        ];
+
+        const g1Probes = {
+            orf: {
+                targetMin: 40,
+                text: "On Saturday morning, Kemar and his sister Tia walked to the beach in Negril. The warm sun shone over the blue sea. Tia saw a small red crab run into a hole in the wet sand. Kemar helped his father pull a wooden boat onto the shore. They ate sweet yellow mangoes and drank cool coconut water under a shady palm tree."
+            },
+            nwf: {
+                targetMin: 40,
+                text: "mep tiv sog lun daf rit wob kud jem pex zot vum hig baf ren sug tok mip yad lox chud shif thog whap zed fim nup cov lat rog ked vip sul mag tep hox rin fub yot sig pam wud neg jit vox"
+            }
+        };
+
+        const g1LabWords = [
+            { word: "fast", phonemes: ["f", "a", "s", "t"], tip: "4-phoneme CVCC word. Tap each sound box (/f/ /ă/ /s/ /t/) and slide your finger across to blend 'fast'." },
+            { word: "jump", phonemes: ["j", "u", "m", "p"], tip: "4-phoneme CVCC word with short /ŭ/ and ending blend '-mp'." },
+            { word: "fish", phonemes: ["f", "i", "sh"], tip: "3 phonemes! Notice 'sh' sits in ONE sound box because two letters make one sound (/sh/)." },
+            { word: "chin", phonemes: ["ch", "i", "n"], tip: "3 phonemes! Digraph 'ch' sits in one box (/ch/ /ĭ/ /n/)." },
+            { word: "boat", phonemes: ["b", "oa", "t"], tip: "3 phonemes! Vowel team 'oa' spells long /ō/ in a single sound box." }
+        ];
+
+        const actionSoundCards = [
+            { sound: "s", word: "sun", action: "Draw a big sun in the air with one finger and hiss softly: sss." },
+            { sound: "a", word: "ant / ackee", action: "Pretend to pick an ackee from a high branch and say a, a, a." },
+            { sound: "t", word: "turtle", action: "Tap two fingers on the desk like slow turtle steps: t, t, t." },
+            { sound: "sh", word: "shell", action: "Hold a pretend shell to your ear, listen to the sea and say shhh." },
+            { sound: "ch", word: "chicken", action: "Tuck hands under arms and flap like a yard chicken: ch, ch, ch!" },
+            { sound: "oa", word: "goat / boat", action: "Rock side to side like a boat on the waves: oa, oa." }
+        ];
+
+        // MoESYI-style Grade 3 Diagnostic Questions (original items) with Distractor Misconception Mapping
+        const g3DiagnosticQuestions = [
+            {
+                id: 0,
+                strand: "Phonics & Word Structure",
+                q: "1. Which letters make the ending sound in the word 'roast'?",
+                options: ["oa", "st", "th"],
+                correct: 1,
+                misconceptions: {
+                    0: "Confused medial vowel digraph 'oa' with ending consonant cluster '-st'. Prescribe an ending-blends drill.",
+                    2: "Confused '-st' cluster with digraph '-th'. Prescribe final consonant blend discrimination practice."
+                }
+            },
+            {
+                id: 1,
+                strand: "Phonics & Word Structure",
+                q: "2. Which word has the SAME vowel sound as the underlined letters in 'dr<u>aw</u>'?",
+                options: ["taught", "star", "down"],
+                correct: 0,
+                misconceptions: {
+                    1: "Confused /aw/ vowel digraph with r-controlled /ar/. Prescribe a vowel-teams (aw/au/augh) lesson.",
+                    2: "Confused /aw/ with /ow/ diphthong in 'down'. Prescribe minimal-pair vowel contrast sorting."
+                }
+            },
+            {
+                id: 2,
+                strand: "Phonics & Word Structure",
+                q: "3. Which word has the SAME long 'o' vowel sound as 'b<u>oa</u>t'?",
+                options: ["slot", "plough", "grow"],
+                correct: 2,
+                misconceptions: {
+                    0: "Selected short /ŏ/ closed-syllable word 'slot'. Prescribe CVC vs. CVVC long-vowel contrast.",
+                    1: "Misread '-ough' as long /ō/ instead of /ow/. Prescribe irregular '-ough' Heart Word mapping."
+                }
+            },
+            {
+                id: 3,
+                strand: "Phonics & Word Structure",
+                q: "4. Which word begins with a SILENT letter just like '<u>wr</u>ite'?",
+                options: ["whistle", "west", "wrong"],
+                correct: 2,
+                misconceptions: {
+                    0: "Identified silent 't' in 'whistle' rather than initial silent 'w' in 'wr-'. Prescribe silent-letter digraphs (wr, kn, gn).",
+                    1: "Selected pronounced /w/ in 'west'. Prescribe initial consonant cluster 'wr-' orthographic rule."
+                }
+            },
+            {
+                id: 4,
+                strand: "Vocabulary & Morphology",
+                q: "5. Which word is OPPOSITE in meaning to 'disciplined'?",
+                options: ["obedient", "indisciplined", "careful"],
+                correct: 1,
+                misconceptions: {
+                    0: "Selected a synonym ('obedient') instead of an antonym. Reinforce antonym vs. synonym question stems.",
+                    2: "Missed negative prefix 'in-' (meaning 'not'). Prescribe negative-prefix practice (in-, un-, dis-)."
+                }
+            },
+            {
+                id: 5,
+                strand: "Vocabulary & Morphology",
+                q: "6. 'The vendor gave Marcia two extra ripe bananas as <u>brawta</u>.' What does 'brawta' mean?",
+                options: ["a rotten fruit", "a small extra gift or bonus", "a woven basket"],
+                correct: 1,
+                misconceptions: {
+                    0: "Failed to use context clue 'extra ripe bananas'. Prescribe Reciprocal Teaching Clarifying strategy.",
+                    2: "Guessed unrelated noun. Practice context-clue substitution in Caribbean cultural sentences."
+                }
+            },
+            {
+                id: 6,
+                strand: "Grammar & SJE Syntax",
+                q: "7. Change this sentence to the PLURAL form: 'This mango is sweet.'",
+                options: ["This mangoes are sweet.", "These mangoes are sweet.", "Dem mango sweet."],
+                correct: 1,
+                misconceptions: {
+                    0: "Pluralized noun ('mangoes') but kept singular demonstrative 'This'. Prescribe This/These & That/Those agreement.",
+                    2: "Used Jamaican Creole plural marker 'dem' and zero copula. Prescribe a Patwa-to-SJE contrastive drill."
+                }
+            },
+            {
+                id: 7,
+                strand: "Grammar & SJE Syntax",
+                q: "8. Which sentence correctly uses an apostrophe to show POSSESSION (ownership)?",
+                options: ["The boys' bags are on the bench.", "The boy's are running fast.", "Three girl's walked to school."],
+                correct: 0,
+                misconceptions: {
+                    1: "Confused contraction/plural verb with possessive apostrophe. Prescribe possessive apostrophe practice.",
+                    2: "Added apostrophe to a simple plural noun ('girl's'). Prescribe Plural '-s' vs. Possessive '-'s' sorting."
+                }
+            },
+            {
+                id: 8,
+                strand: "Grammar & SJE Syntax",
+                q: "9. Choose the correct Standard Jamaican English verb: 'Yesterday, Kemar ______ his bicycle to the library.'",
+                options: ["ride", "did ride", "rode"],
+                correct: 2,
+                misconceptions: {
+                    0: "Used unmarked base verb for past action (Creole transfer). Prescribe irregular past-tense verb mapping.",
+                    1: "Used Jamaican Creole pre-verbal past marker 'did + verb'. Prescribe past-tense code-switching practice."
+                }
+            },
+            {
+                id: 9,
+                strand: "Grammar & SJE Syntax",
+                q: "10. Complete the sentence correctly: 'Neither the teacher nor the students ______ late for assembly.'",
+                options: ["was", "were", "is"],
+                correct: 1,
+                misconceptions: {
+                    0: "Matched verb to singular 'teacher' instead of plural 'students'. Prescribe proximity subject-verb agreement.",
+                    2: "Used singular present 'is' with plural subject 'students'. Prescribe SJE subject-verb agreement."
+                }
+            }
+        ];
+
+        // 6 Comprehension Questions tied to the Jamaican Cultural Passage
+        const g3PassageQuestions = [
+            {
+                id: 10,
+                strand: "Reading Comprehension",
+                q: "11. [Literal] According to the passage, what did the Taino weave for sleeping?",
+                options: ["cassava baskets", "cotton hammocks", "bamboo rafts"],
+                correct: 1,
+                misconceptions: {
+                    0: "Confused cassava (food) with hammocks (sleeping). Practice text-evidence underlining.",
+                    2: "Brought in outside background knowledge instead of text evidence."
+                }
+            },
+            {
+                id: 11,
+                strand: "Reading Comprehension",
+                q: "12. [Vocabulary in Context] Where did the Jamaican word 'nyam' come from?",
+                options: ["Spain", "England", "West Africa"],
+                correct: 2,
+                misconceptions: {
+                    0: "Confused 'nyam' (West Africa) with 'brawta' (Spanish). Practice scanning proper nouns in paragraph 3.",
+                    1: "Confused English (cricket) with African linguistic heritage."
+                }
+            },
+            {
+                id: 12,
+                strand: "Reading Comprehension",
+                q: "13. [Inferential] Why is Jamaica called 'Out of Many, One People' in the passage?",
+                options: [
+                    "Because many different nations contributed food, sports, and words to Jamaican culture.",
+                    "Because Jamaica has many rivers and mountains.",
+                    "Because everyone in Jamaica plays cricket."
+                ],
+                correct: 0,
+                misconceptions: {
+                    1: "Selected true geographical fact not supported as the main reason in the passage.",
+                    2: "Over-generalized a single detail (cricket) into the main idea."
+                }
+            }
+        ];
+
+        const g13WordBank = [
+            { word: "see", level: "Pre-Primer", syllables: "see", graphemes: [{ t: "s", h: false }, { t: "ee", h: false }], note: "100% decodable vowel team 'ee' spelling long /ē/." },
+            { word: "the", level: "Pre-Primer", syllables: "the", graphemes: [{ t: "th", h: false }, { t: "e", h: true }], note: "Regular voiced 'th'; 'e' spells schwa /ə/ (heart part)." },
+            { word: "come", level: "Primer", syllables: "come", graphemes: [{ t: "c", h: false }, { t: "o", h: true }, { t: "m", h: false }, { t: "e", h: true }], note: "'o' spells short /ŭ/ and silent 'e' does not make 'o' long." },
+            { word: "said", level: "Primer", syllables: "said", graphemes: [{ t: "s", h: false }, { t: "ai", h: true }, { t: "d", h: false }], note: "'ai' spells short /ĕ/ here — map 'ai' by heart!" },
+            { word: "fast", level: "Grade 1", syllables: "fast", graphemes: [{ t: "f", h: false }, { t: "a", h: false }, { t: "s", h: false }, { t: "t", h: false }], note: "ERAC phonemic awareness benchmark word; 4 regular sounds." },
+            { word: "jump", level: "Grade 1", syllables: "jump", graphemes: [{ t: "j", h: false }, { t: "u", h: false }, { t: "m", h: false }, { t: "p", h: false }], note: "Closed syllable with ending consonant blend '-mp'." },
+            { word: "because", level: "Grade 2", syllables: "be • cause", graphemes: [{ t: "b", h: false }, { t: "e", h: false }, { t: "c", h: false }, { t: "au", h: true }, { t: "se", h: false }], note: "Open first syllable 'be-' + vowel team 'au' (/ŏ/ or /aw/)." },
+            { word: "friend", level: "Grade 2", syllables: "friend", graphemes: [{ t: "f", h: false }, { t: "r", h: false }, { t: "ie", h: true }, { t: "n", h: false }, { t: "d", h: false }], note: "'ie' spells short /ĕ/ — mark 'ie' with a heart." },
+            { word: "write", level: "Grade 3", syllables: "write", graphemes: [{ t: "wr", h: true }, { t: "i", h: false }, { t: "t", h: false }, { t: "e", h: false }], note: "MoESYI Grade 3 Diagnostic target: silent 'w' in 'wr-' + VCe long /ī/." },
+            { word: "roast", level: "Grade 3", syllables: "roast", graphemes: [{ t: "r", h: false }, { t: "oa", h: false }, { t: "s", h: false }, { t: "t", h: false }], note: "MoESYI Grade 3 Diagnostic target: vowel team 'oa' + ending cluster '-st'." },
+            { word: "taught", level: "Grade 3", syllables: "taught", graphemes: [{ t: "t", h: false }, { t: "augh", h: true }, { t: "t", h: false }], note: "Four-letter grapheme 'augh' spells /aw/ (rhymes with 'draw')." },
+            { word: "indisciplined", level: "Grade 3", syllables: "in • dis • ci • plined", graphemes: [{ t: "in", h: false }, { t: "dis", h: false }, { t: "ci", h: true }, { t: "plined", h: false }], note: "Prefix 'in-' (not) + root 'disciplined' (tested on G3 Diagnostic)." },
+            { word: "ackee", level: "Jamaican Cultural", syllables: "ack • ee", graphemes: [{ t: "a", h: false }, { t: "ck", h: false }, { t: "ee", h: false }], note: "Jamaica's national fruit; closed syllable '-ck' + vowel team '-ee'." },
+            { word: "brawta", level: "Jamaican Cultural", syllables: "braw • ta", graphemes: [{ t: "b", h: false }, { t: "r", h: false }, { t: "aw", h: false }, { t: "t", h: false }, { t: "a", h: true }], note: "Caribbean word for an extra helping; 'aw' + final schwa 'a'." },
+            { word: "hammock", level: "Jamaican Cultural", syllables: "ham • mock", graphemes: [{ t: "h", h: false }, { t: "a", h: false }, { t: "mm", h: false }, { t: "o", h: false }, { t: "ck", h: false }], note: "Taino origin word; VC/CV double-consonant syllable split." },
+            { word: "Taino", level: "Jamaican Cultural", syllables: "Ta • i • no", graphemes: [{ t: "T", h: false }, { t: "a", h: false }, { t: "i", h: false }, { t: "n", h: false }, { t: "o", h: false }], note: "Indigenous people of Jamaica and the Caribbean." }
+        ];
+
+        const lessonSchedules = {
+            G1: {
+                blocks: [
+                    { time: "Min 00–12", title: "Oral Phonemic Warm-Up", program: "Oral phonemic awareness", color: "border-rose-500", desc: "Fast-paced oral drills: rhyming, onset fluency, blending & segmenting 2–4 phonemes (e.g., /f/ /a/ /s/ /t/) with hand motions." },
+                    { time: "Min 12–30", title: "Explicit Phonics & Heart Words", program: "Explicit phonics + actions", color: "border-amber-500", desc: "Introduce grapheme-phoneme correspondence with a Global Roots action, Elkonin sound-to-print boxes, and Pre-Primer/Primer Heart Word mapping." },
+                    { time: "Min 30–45", title: "Shared Book & Oral Language", program: "Shared Book & Language Experience", color: "border-teal-600", desc: "Big Book reading with Jamaican settings; build oral Standard Jamaican English sentences from shared class experiences." },
+                    { time: "Min 45–60", title: "Decodable Small Groups", program: "ERAC targeted stations", color: "border-[#065f46]", desc: "Students read 100% decodable texts matching taught sounds while teacher runs 1-on-1 ERAC & nonsense-word progress checks." }
+                ],
+                heading: "Sample Grade 1 Integrated Lesson: 'Market Day in Mandeville'",
+                cards: [
+                    { label: "Phonemic Awareness + Phonics Focus", text: "Segment 4-phoneme market words (/m/ /i/ /l/ /k/, /f/ /a/ /s/ /t/) and map Heart Word 'come' & 'the'." },
+                    { label: "Shared Book", text: "Read 'Market Day' aloud; model changing 'Mi see mango dem' to 'I see sweet mangoes at the market.'" },
+                    { label: "Decodable Reader", text: "Tier 2/3 group reads 'Sam and the Red Bus' decodable story focusing on short vowels and '-st' blends." }
+                ]
+            },
+            G3: {
+                blocks: [
+                    { time: "Min 00–12", title: "Morphology & Silent Letters", program: "Word study + grammar", color: "border-rose-500", desc: "Target Grade 3 Diagnostic hotspots: silent letters (wr-, kn-), vowel teams (oa, aw/augh), and negative prefixes (in-, un-, dis-)." },
+                    { time: "Min 12–28", title: "Patwa-to-SJE Contrastive Studio", program: "Shared Book + NSC Grammar", color: "border-amber-500", desc: "Explicitly compare Jamaican Creole and SJE demonstrative plurals (This/These), irregular past tense, and possessive apostrophes." },
+                    { time: "Min 28–45", title: "Close Cultural Reading", program: "MoESYI Diagnostic + Reciprocal Teaching", color: "border-teal-600", desc: "Read Jamaican heritage & informational passages; practice distractor elimination (checking text evidence vs. false assumptions)." },
+                    { time: "Min 45–60", title: "Tiered RTI Catch-Up Groups", program: "Small groups + fluency pairs", color: "border-[#065f46]", desc: "Benchmark students do partner fluency (target 100–115 WCPM); Tier 2/3 students receive multisensory decoding lessons." }
+                ],
+                heading: "Sample Grade 3 Integrated Lesson: 'Jamaica: A Melting Pot of Culture'",
+                cards: [
+                    { label: "Word Study", text: "Contrast 'roast' (-st cluster, 'oa' vowel team) and 'taught' ('augh' = /aw/) with silent-w 'write'." },
+                    { label: "Grammar Bridge", text: "Transform 'Dem Taino hammock did soft' into 'Those Taino hammocks were soft' (demonstrative + plural + past)." },
+                    { label: "MoESYI Comprehension", text: "Use context clues in paragraph 3 to define 'nyam' and 'brawta' and distinguish literal vs. inferential items." }
+                ]
+            }
+        };
+
+        let rtiRoster = [
+            { name: "Brianna Campbell", grade: "Grade 1", score: 93, wcpm: 56 },
+            { name: "Tariq Gordon", grade: "Grade 1", score: 75, wcpm: 34 },
+            { name: "Aaliyah Bennett", grade: "Grade 1", score: 54, wcpm: 19 },
+            { name: "Malik Brown", grade: "Grade 3", score: 88, wcpm: 118 },
+            { name: "Jevon Reid", grade: "Grade 3", score: 81, wcpm: 106 },
+            { name: "Tiana Grant", grade: "Grade 3", score: 63, wcpm: 84 },
+            { name: "Kevon Walters", grade: "Grade 3", score: 56, wcpm: 79 },
+            { name: "Shanice Daley", grade: "Grade 3", score: 42, wcpm: 61 }
+        ];
+
+        // =========================================================================
+        // 2. NAVIGATION, GRADE SWITCHER & SPEECH UTILS
+        // =========================================================================
+
+        const tabHeaders = {
+            g1: "Grade 1 Early Reading Inventory (ERAC + IDRI + Fluency)",
+            g3: "Grade 3 Language Arts Diagnostic Simulator (MoESYI 60-Item Format)",
+            matrix: "Global Science of Reading Alignment Matrix & G1–G3 Word Bank",
+            lesson: "Daily 60-Minute Structured Literacy Block (Grade 1 vs. Grade 3)",
+            rti: "Caribbean School Multi-Grade RTI & Diagnostic Dashboard"
+        };
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.module-section').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-[#0f766e]', 'text-white', 'shadow-md', 'ring-1', 'ring-amber-300/40');
+                btn.classList.add('text-emerald-100', 'hover:bg-white/10');
+            });
+
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            activeBtn.classList.remove('text-emerald-100', 'hover:bg-white/10');
+            activeBtn.classList.add('bg-[#0f766e]', 'text-white', 'shadow-md', 'ring-1', 'ring-amber-300/40');
+
+            document.getElementById('main-header-title').textContent = tabHeaders[tabId];
+
+            if (tabId === 'g1') updateTopSwitcherUI('G1');
+            if (tabId === 'g3') updateTopSwitcherUI('G3');
+
+            const sidebar = document.getElementById('sidebar');
+            if (!sidebar.classList.contains('-translate-x-full') && window.innerWidth < 1024) {
+                toggleMobileSidebar();
+            }
+        }
+
+        function setGradeFocus(grade) {
+            updateTopSwitcherUI(grade);
+            if (grade === 'G1') {
+                switchTab('g1');
+                renderLessonBlock('G1');
+            } else {
+                switchTab('g3');
+                renderLessonBlock('G3');
+            }
+        }
+
+        function updateTopSwitcherUI(grade) {
+            const btn1 = document.getElementById('grade-switch-g1');
+            const btn3 = document.getElementById('grade-switch-g3');
+            const badge = document.getElementById('active-benchmark-badge');
+
+            if (grade === 'G1') {
+                btn1.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-[#065f46] text-white shadow-xs transition';
+                btn3.className = 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 transition';
+                badge.textContent = 'Grade 1 Target: ≥80% ERAC & 40–60 WCPM';
+            } else {
+                btn3.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-[#065f46] text-white shadow-xs transition';
+                btn1.className = 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 transition';
+                badge.textContent = 'Grade 3 Target: ≥75% Diagnostic Mastery & 100–115 WCPM';
+            }
+        }
+
+        function toggleMobileSidebar() {
+            document.getElementById('sidebar').classList.toggle('-translate-x-full');
+            document.getElementById('sidebar-backdrop').classList.toggle('hidden');
+        }
+
+        function speakText(text) {
+            if (!('speechSynthesis' in window)) {
+                showToast("Audio playback is unavailable in this browser.", "error");
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.rate = 0.9;
+            window.speechSynthesis.speak(utter);
+        }
+
+        function showToast(msg, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `${type === 'error' ? 'bg-rose-700' : 'bg-[#065f46]'} text-white px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2 border border-white/15 transition-opacity duration-300`;
+            toast.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-400"></span><span>${msg}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // =========================================================================
+        // 3. TAB 1: GRADE 1 ERAC + IDRI + FLUENCY LOGIC
+        // =========================================================================
+
+        let g1SightChecked = new Set();
+        let g1ProbeWordsList = [];
+        let g1ProbeErrors = new Set();
+        let g1TimerInterval = null;
+        let g1Seconds = 60;
+        let g1Running = false;
+        let currentG1LabWord = g1LabWords[0];
+
+        function initG1SightWords() {
+            const grid = document.getElementById('g1-sight-word-grid');
+            grid.innerHTML = '';
+            g1SightWords.forEach((word, idx) => {
+                const btn = document.createElement('button');
+                const active = g1SightChecked.has(idx);
+                btn.className = active
+                    ? 'py-2.5 px-3 rounded-xl bg-[#065f46] text-amber-300 font-display font-bold text-sm shadow-xs border border-[#065f46] transition'
+                    : 'py-2.5 px-3 rounded-xl bg-slate-50 hover:bg-emerald-50 text-slate-800 font-display font-bold text-sm border border-slate-200 transition';
+                btn.textContent = word;
+                btn.onclick = () => {
+                    if (g1SightChecked.has(idx)) g1SightChecked.delete(idx);
+                    else g1SightChecked.add(idx);
+                    initG1SightWords();
+                    updateEracScores();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function updateEracScores() {
+            const c1 = document.querySelectorAll('.erac-check[data-comp="c1"]:checked').length;
+            const c2 = document.querySelectorAll('.erac-check[data-comp="c2"]:checked').length;
+            const c3 = g1SightChecked.size;
+            const c4 = document.querySelectorAll('.erac-check[data-comp="c4"]:checked').length;
+            const c6 = document.querySelectorAll('.erac-check[data-comp="c6"]:checked').length;
+
+            // Component 5 (Fluency) contributes 4 points based on WCPM
+            const wcpm = computeG1Wcpm();
+            let c5 = 0;
+            if (wcpm >= 40) c5 = 4;
+            else if (wcpm >= 30) c5 = 3;
+            else if (wcpm >= 20) c5 = 2;
+            else if (wcpm >= 10) c5 = 1;
+
+            document.getElementById('erac-c1-score').textContent = `${c1} / 4`;
+            document.getElementById('erac-c2-score').textContent = `${c2} / 4`;
+            document.getElementById('erac-c3-score').textContent = `${c3} / 8`;
+            document.getElementById('erac-c4-score').textContent = `${c4} / 4`;
+            document.getElementById('erac-c6-score').textContent = `${c6} / 4`;
+
+            const total = c1 + c2 + c3 + c4 + c5 + c6;
+            const maxItems = 28;
+            const pct = Math.round((total / maxItems) * 100);
+
+            document.getElementById('erac-total-pct').textContent = `${pct}%`;
+            document.getElementById('erac-raw-fraction').textContent = `${total} / ${maxItems} Items`;
+
+            const pill = document.getElementById('erac-status-pill');
+            if (pct >= 80) {
+                pill.textContent = "Benchmark Met (≥80% Mastery)";
+                pill.className = "px-3 py-1 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold";
+            } else if (pct >= 60) {
+                pill.textContent = "Tier 2 Strategic (<80%)";
+                pill.className = "px-3 py-1 rounded-full bg-amber-400/25 text-amber-200 text-xs font-extrabold";
+            } else {
+                pill.textContent = "Tier 3 Intensive (<60%)";
+                pill.className = "px-3 py-1 rounded-full bg-rose-500/30 text-rose-100 text-xs font-extrabold";
+            }
+        }
+
+        function resetEracChecklist() {
+            document.querySelectorAll('.erac-check').forEach(cb => cb.checked = false);
+            g1SightChecked.clear();
+            initG1SightWords();
+            resetG1Probe();
+            updateEracScores();
+            showToast("Grade 1 ERAC Inventory reset.");
+        }
+
+        function loadG1Probe() {
+            resetG1Probe();
+            const type = document.getElementById('g1-probe-select').value;
+            g1ProbeWordsList = g1Probes[type].text.split(/\s+/);
+            renderG1ProbeWords();
+            updateG1ProbeMetrics();
+        }
+
+        function renderG1ProbeWords() {
+            const container = document.getElementById('g1-probe-words');
+            container.innerHTML = '';
+            g1ProbeWordsList.forEach((w, idx) => {
+                const span = document.createElement('span');
+                span.textContent = w;
+                const isErr = g1ProbeErrors.has(idx);
+                span.className = isErr
+                    ? 'word-chip px-2 py-0.5 rounded-lg bg-rose-500 text-white line-through cursor-pointer'
+                    : 'word-chip px-2 py-0.5 rounded-lg bg-white hover:bg-emerald-100 border border-slate-200 cursor-pointer';
+                span.onclick = () => {
+                    if (g1ProbeErrors.has(idx)) g1ProbeErrors.delete(idx);
+                    else g1ProbeErrors.add(idx);
+                    renderG1ProbeWords();
+                    updateG1ProbeMetrics();
+                    updateEracScores();
+                };
+                container.appendChild(span);
+            });
+        }
+
+        function computeG1Wcpm() {
+            if (g1ProbeWordsList.length === 0) return 0;
+            const correct = Math.max(0, g1ProbeWordsList.length - g1ProbeErrors.size);
+            return correct;
+        }
+
+        function updateG1ProbeMetrics() {
+            const total = g1ProbeWordsList.length;
+            const errs = g1ProbeErrors.size;
+            const wcpm = computeG1Wcpm();
+            const acc = total > 0 ? Math.round((wcpm / total) * 100) : 100;
+
+            document.getElementById('g1-wcpm-display').innerHTML = `${wcpm} <span class="text-sm font-normal text-emerald-200">WCPM</span>`;
+            document.getElementById('g1-errors-display').textContent = errs;
+            document.getElementById('g1-acc-display').textContent = `${acc}%`;
+
+            const badge = document.getElementById('g1-tier-badge');
+            if (wcpm >= 40 && acc >= 95) {
+                badge.textContent = "Benchmark Met (40–60+ WCPM): Ready for Grade 2 decodable & shared-book readers.";
+            } else if (wcpm >= 25) {
+                badge.textContent = "Strategic Support: Practice CVC/digraph blending + repeated partner reading.";
+            } else {
+                badge.textContent = "Intensive Support: Daily phoneme segmenting + Level 1 multisensory decoding.";
+            }
+        }
+
+        function startG1Timer() {
+            if (g1Running) {
+                clearInterval(g1TimerInterval);
+                g1Running = false;
+                document.getElementById('g1-timer-label').textContent = `Resume (00:${String(g1Seconds).padStart(2, '0')})`;
+                return;
+            }
+            if (g1Seconds <= 0) g1Seconds = 60;
+            g1Running = true;
+            g1TimerInterval = setInterval(() => {
+                g1Seconds--;
+                document.getElementById('g1-timer-label').textContent = `00:${String(g1Seconds).padStart(2, '0')}`;
+                if (g1Seconds <= 0) {
+                    clearInterval(g1TimerInterval);
+                    g1Running = false;
+                    document.getElementById('g1-timer-label').textContent = "Time Up!";
+                    showToast("Grade 1 60-second probe complete!");
+                }
+            }, 1000);
+        }
+
+        function resetG1Probe() {
+            clearInterval(g1TimerInterval);
+            g1Running = false;
+            g1Seconds = 60;
+            g1ProbeErrors.clear();
+            document.getElementById('g1-timer-label').textContent = "Start 01:00";
+            if (g1ProbeWordsList.length) {
+                renderG1ProbeWords();
+                updateG1ProbeMetrics();
+            }
+        }
+
+        function initG1SoundLab() {
+            const btnContainer = document.getElementById('g1-lab-word-buttons');
+            btnContainer.innerHTML = '';
+            g1LabWords.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.textContent = item.word;
+                btn.className = idx === 0
+                    ? 'px-3 py-1.5 rounded-xl bg-[#065f46] text-amber-300 text-xs font-bold shadow-xs'
+                    : 'px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold';
+                btn.onclick = () => {
+                    document.querySelectorAll('#g1-lab-word-buttons button').forEach(b => {
+                        b.className = 'px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold';
+                    });
+                    btn.className = 'px-3 py-1.5 rounded-xl bg-[#065f46] text-amber-300 text-xs font-bold shadow-xs';
+                    selectG1LabWord(item);
+                };
+                btnContainer.appendChild(btn);
+            });
+            selectG1LabWord(g1LabWords[0]);
+
+            // Render action cards
+            const jpGrid = document.getElementById('jolly-phonics-grid');
+            jpGrid.innerHTML = actionSoundCards.map(c => `
+                <button onclick="speakText('${c.sound} as in ${c.word}')" class="p-3 rounded-xl bg-white hover:bg-amber-100 border border-amber-200 text-left transition shadow-2xs">
+                    <div class="flex items-center justify-between">
+                        <span class="font-display font-extrabold text-lg text-[#065f46]">${c.sound}</span>
+                        <span class="text-[10px] font-bold text-[#d97706]">${c.word}</span>
+                    </div>
+                    <p class="text-[10px] text-slate-600 mt-1 leading-snug">${c.action}</p>
+                </button>
+            `).join('');
+        }
+
+        function selectG1LabWord(item) {
+            currentG1LabWord = item;
+            const container = document.getElementById('g1-elkonin-container');
+            container.innerHTML = '';
+            item.phonemes.forEach(ph => {
+                const box = document.createElement('button');
+                box.className = 'w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-white hover:bg-emerald-50 border-2 border-[#065f46] font-display font-extrabold text-2xl text-[#065f46] shadow-xs flex items-center justify-center transition active:scale-95';
+                box.textContent = ph;
+                box.onclick = () => speakText(ph);
+                container.appendChild(box);
+            });
+            document.getElementById('g1-lab-tip').textContent = item.tip;
+        }
+
+        function blendG1LabWord() {
+            const segmented = currentG1LabWord.phonemes.join(' ... ');
+            speakText(`${segmented} ... ${currentG1LabWord.word}`);
+        }
+
+        // =========================================================================
+        // 4. TAB 2: GRADE 3 DIAGNOSTIC SIMULATOR & MISCONCEPTION ANALYTICS
+        // =========================================================================
+
+        let g3UserAnswers = {};
+
+        function renderG3Diagnostic() {
+            const mainContainer = document.getElementById('g3-questions-container');
+            mainContainer.innerHTML = g3DiagnosticQuestions.map(q => renderG3QuestionCard(q)).join('');
+
+            const passageContainer = document.getElementById('g3-passage-questions');
+            passageContainer.innerHTML = g3PassageQuestions.map(q => renderG3QuestionCard(q, true)).join('');
+        }
+
+        function renderG3QuestionCard(q, compact = false) {
+            return `
+                <div class="bg-white rounded-2xl ${compact ? 'p-3.5' : 'p-5'} border border-slate-200 shadow-2xs" id="g3-card-${q.id}">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[10px] font-extrabold uppercase tracking-wider text-[#0f766e]">${q.strand}</span>
+                        <span id="g3-status-${q.id}" class="text-[11px] font-bold"></span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-semibold text-slate-900 mb-3">${q.q}</p>
+                    <div class="grid grid-cols-1 ${compact ? '' : 'sm:grid-cols-3'} gap-2">
+                        ${q.options.map((opt, idx) => `
+                            <button onclick="selectG3Option(${q.id}, ${idx})" id="g3-opt-${q.id}-${idx}"
+                                class="p-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-emerald-50 text-xs font-semibold text-slate-800 text-left transition">
+                                (${String.fromCharCode(65 + idx)}) ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div id="g3-feedback-${q.id}" class="hidden mt-2.5 p-2.5 rounded-xl text-[11px] leading-snug"></div>
+                </div>
+            `;
+        }
+
+        function selectG3Option(qId, optIdx) {
+            g3UserAnswers[qId] = optIdx;
+            const allQ = [...g3DiagnosticQuestions, ...g3PassageQuestions];
+            const qObj = allQ.find(item => item.id === qId);
+
+            qObj.options.forEach((_, idx) => {
+                const btn = document.getElementById(`g3-opt-${qId}-${idx}`);
+                btn.className = idx === optIdx
+                    ? 'p-2.5 rounded-xl border-2 border-[#065f46] bg-[#065f46] text-amber-300 text-xs font-bold text-left transition'
+                    : 'p-2.5 rounded-xl border border-slate-300 bg-slate-50 hover:bg-emerald-50 text-xs font-semibold text-slate-800 text-left transition';
+            });
+        }
+
+        function scoreG3Diagnostic() {
+            const allQ = [...g3DiagnosticQuestions, ...g3PassageQuestions];
+            let totalCorrect = 0;
+
+            const strandStats = {
+                "Phonics & Word Structure": { correct: 0, total: 0 },
+                "Vocabulary & Morphology": { correct: 0, total: 0 },
+                "Grammar & SJE Syntax": { correct: 0, total: 0 },
+                "Reading Comprehension": { correct: 0, total: 0 }
+            };
+
+            const detectedMisconceptions = [];
+
+            allQ.forEach(q => {
+                strandStats[q.strand].total++;
+                const chosen = g3UserAnswers[q.id];
+                const statusEl = document.getElementById(`g3-status-${q.id}`);
+                const fbEl = document.getElementById(`g3-feedback-${q.id}`);
+
+                if (chosen === q.correct) {
+                    totalCorrect++;
+                    strandStats[q.strand].correct++;
+                    statusEl.textContent = "✓ Mastered";
+                    statusEl.className = "text-[11px] font-bold text-[#065f46]";
+                    fbEl.classList.add('hidden');
+                } else {
+                    statusEl.textContent = chosen === undefined ? "• Unanswered" : "✗ Misconception";
+                    statusEl.className = "text-[11px] font-bold text-rose-600";
+
+                    const reason = chosen !== undefined && q.misconceptions[chosen]
+                        ? q.misconceptions[chosen]
+                        : `Unanswered item in ${q.strand}. Review target concept before transition.`;
+
+                    fbEl.className = "mt-2.5 p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-[11px] leading-snug";
+                    fbEl.innerHTML = `<strong>Diagnostic Insight:</strong> ${reason}`;
+                    fbEl.classList.remove('hidden');
+
+                    detectedMisconceptions.push(`<strong>Q${q.id + 1} (${q.strand}):</strong> ${reason}`);
+                }
+            });
+
+            const pct = Math.round((totalCorrect / allQ.length) * 100);
+            document.getElementById('g3-overall-headline').textContent = `Diagnostic Score: ${totalCorrect} / ${allQ.length} (${pct}%) — ${pct >= 75 ? 'Grade 4 Ready' : pct >= 55 ? 'Tier 2 Strategic Support' : 'Tier 3 Intensive Catch-Up'}`;
+
+            // Render 4 Strand Cards
+            const strandCardsEl = document.getElementById('g3-strand-cards');
+            strandCardsEl.innerHTML = Object.entries(strandStats).map(([name, st]) => {
+                const sPct = Math.round((st.correct / st.total) * 100);
+                const barColor = sPct >= 75 ? 'bg-[#065f46]' : sPct >= 50 ? 'bg-[#d97706]' : 'bg-rose-600';
+                return `
+                    <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                        <div class="text-xs font-bold text-slate-800">${name}</div>
+                        <div class="font-display font-extrabold text-xl text-slate-900 mt-1">${st.correct}/${st.total} <span class="text-xs font-semibold text-slate-500">(${sPct}%)</span></div>
+                        <div class="w-full h-2 rounded-full bg-slate-200 mt-2 overflow-hidden">
+                            <div class="h-full ${barColor}" style="width: ${sPct}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            const miscListEl = document.getElementById('g3-misconception-list');
+            miscListEl.innerHTML = detectedMisconceptions.length > 0
+                ? detectedMisconceptions.map(m => `<li class="flex items-start gap-2"><span>•</span><span>${m}</span></li>`).join('')
+                : `<li class="font-bold text-[#065f46]">Zero conceptual misconceptions detected! Student has mastered all Grade 3 NSC diagnostic strands.</li>`;
+
+            document.getElementById('g3-diagnostic-report').classList.remove('hidden');
+            showToast("Generated Grade 3 Misconception Diagnostic Report!");
+        }
+
+        function resetG3Diagnostic() {
+            g3UserAnswers = {};
+            document.getElementById('g3-diagnostic-report').classList.add('hidden');
+            renderG3Diagnostic();
+            showToast("Grade 3 Diagnostic reset.");
+        }
+
+        function speakPassageG3() {
+            const text = document.getElementById('g3-cultural-passage-text').innerText;
+            speakText(text);
+        }
+
+        // =========================================================================
+        // 5. TAB 3: G1-G3 GRADED WORD BANK & HEART WORD MODAL
+        // =========================================================================
+
+        function renderG13WordBank(list = g13WordBank) {
+            const grid = document.getElementById('g13-word-bank-grid');
+            grid.innerHTML = list.map((item, idx) => `
+                <button onclick="openWordModal(${g13WordBank.indexOf(item)})" class="p-3.5 rounded-xl bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-[#065f46] text-left transition group">
+                    <div class="flex items-center justify-between">
+                        <span class="font-display font-extrabold text-sm text-slate-900 group-hover:text-[#065f46]">${item.word}</span>
+                        <span class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-[9px] font-bold text-[#0f766e]">${item.level}</span>
+                    </div>
+                    <div class="text-[11px] font-semibold text-slate-500 mt-1">${item.syllables}</div>
+                </button>
+            `).join('');
+        }
+
+        function filterG13Words() {
+            const q = document.getElementById('g13-word-search').value.toLowerCase().trim();
+            const lvl = document.getElementById('g13-level-filter').value;
+
+            const filtered = g13WordBank.filter(w => {
+                const matchText = w.word.toLowerCase().includes(q) || w.note.toLowerCase().includes(q);
+                const matchLvl = lvl === 'all' || w.level === lvl;
+                return matchText && matchLvl;
+            });
+            renderG13WordBank(filtered);
+        }
+
+        function openWordModal(idx) {
+            const item = g13WordBank[idx];
+            document.getElementById('modal-word-level').textContent = item.level;
+            document.getElementById('modal-word-title').textContent = item.word;
+            document.getElementById('modal-word-syllables').textContent = `Syllables: ${item.syllables}`;
+            document.getElementById('modal-word-note').innerHTML = `<strong>NSC Pedagogical Note:</strong> ${item.note}`;
+
+            const boxes = document.getElementById('modal-grapheme-boxes');
+            boxes.innerHTML = item.graphemes.map(g => `
+                <div class="flex flex-col items-center">
+                    <span class="text-sm ${g.h ? 'text-rose-600' : 'text-slate-300'}">${g.h ? '♥' : '♡'}</span>
+                    <div class="min-w-[44px] h-11 px-2.5 rounded-xl border-2 ${g.h ? 'bg-rose-50 border-rose-500 text-rose-900' : 'bg-slate-50 border-slate-300 text-slate-900'} font-display font-extrabold text-lg flex items-center justify-center">
+                        ${g.t}
+                    </div>
+                </div>
+            `).join('');
+
+            document.getElementById('modal-speak-btn').onclick = () => speakText(item.word);
+            const modal = document.getElementById('word-detail-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            speakText(item.word);
+        }
+
+        function closeWordModal() {
+            const modal = document.getElementById('word-detail-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // =========================================================================
+        // 6. TAB 4: DAILY 60-MIN STRUCTURED LITERACY BLOCK RENDERER
+        // =========================================================================
+
+        function renderLessonBlock(grade) {
+            const btn1 = document.getElementById('lesson-btn-g1');
+            const btn3 = document.getElementById('lesson-btn-g3');
+            if (grade === 'G1') {
+                btn1.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-[#065f46] text-white transition';
+                btn3.className = 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-700 transition';
+            } else {
+                btn3.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-[#065f46] text-white transition';
+                btn1.className = 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-700 transition';
+            }
+
+            const data = lessonSchedules[grade];
+            document.getElementById('lesson-blocks-container').innerHTML = data.blocks.map(b => `
+                <div class="bg-white rounded-2xl p-5 border-t-4 ${b.color} shadow-sm border-x border-b border-slate-200">
+                    <span class="px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-800 text-[11px] font-extrabold">${b.time}</span>
+                    <h4 class="font-display font-bold text-base text-slate-900 mt-2">${b.title}</h4>
+                    <div class="text-[11px] font-bold text-[#0f766e] mt-0.5">${b.program}</div>
+                    <p class="text-xs text-slate-600 mt-2.5 leading-relaxed">${b.desc}</p>
+                </div>
+            `).join('');
+
+            document.getElementById('sample-lesson-heading').textContent = data.heading;
+            document.getElementById('sample-lesson-body').innerHTML = data.cards.map(c => `
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <div class="font-bold text-[#065f46] mb-1">${c.label}</div>
+                    <p class="leading-relaxed">${c.text}</p>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 7. TAB 5: MULTI-GRADE RTI ROSTER & DASHBOARD
+        // =========================================================================
+
+        let currentRtiFilter = 'all';
+
+        function classifyStudent(s) {
+            if (s.grade === 'Grade 1') {
+                if (s.score >= 80 && s.wcpm >= 40) {
+                    return { tier: 'Tier 1', badge: 'bg-emerald-100 text-[#065f46]', rx: 'Benchmark Met: Shared Book + Grade 2 Enrichment' };
+                } else if (s.score >= 60) {
+                    return { tier: 'Tier 2', badge: 'bg-amber-100 text-[#d97706]', rx: 'Phoneme Blending + Sound-to-Print Small Group' };
+                } else {
+                    return { tier: 'Tier 3', badge: 'bg-rose-100 text-rose-800', rx: 'Daily Level 1 Multisensory Decoding + 1-on-1 ERAC' };
+                }
+            } else {
+                if (s.score >= 75 && s.wcpm >= 100) {
+                    return { tier: 'Tier 1', badge: 'bg-emerald-100 text-[#065f46]', rx: 'Grade 4 Ready: Reciprocal Teaching + NSC Literature Circles' };
+                } else if (s.score >= 55) {
+                    return { tier: 'Tier 2', badge: 'bg-amber-100 text-[#d97706]', rx: 'Morphology/Silent Letters + Patwa-SJE Grammar' };
+                } else {
+                    return { tier: 'Tier 3', badge: 'bg-rose-100 text-rose-800', rx: 'Daily 10-Step Intervention + Bi-Weekly Fluency Check' };
+                }
+            }
+        }
+
+        function renderRtiDashboard() {
+            let t1 = 0, t2 = 0, t3 = 0;
+            rtiRoster.forEach(s => {
+                const info = classifyStudent(s);
+                if (info.tier === 'Tier 1') t1++;
+                else if (info.tier === 'Tier 2') t2++;
+                else t3++;
+            });
+
+            document.getElementById('kpi-total-students').textContent = rtiRoster.length;
+            document.getElementById('kpi-tier1').textContent = t1;
+            document.getElementById('kpi-tier2').textContent = t2;
+            document.getElementById('kpi-tier3').textContent = t3;
+            document.getElementById('header-roster-summary').textContent = `Classroom Tracker: ${rtiRoster.length} Students`;
+
+            const filtered = rtiRoster.filter(s => {
+                const info = classifyStudent(s);
+                if (currentRtiFilter === 'all') return true;
+                if (currentRtiFilter === 'Tier 3') return info.tier === 'Tier 3';
+                return s.grade === currentRtiFilter;
+            });
+
+            const tbody = document.getElementById('rti-table-body');
+            tbody.innerHTML = filtered.map(s => {
+                const idx = rtiRoster.indexOf(s);
+                const info = classifyStudent(s);
+                const scoreLabel = s.grade === 'Grade 1' ? `${s.score}% ERAC` : `${s.score}% Diag`;
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="p-3 font-bold text-slate-900">${s.name}</td>
+                        <td class="p-3"><span class="px-2 py-0.5 rounded bg-slate-100 font-semibold">${s.grade}</span></td>
+                        <td class="p-3 font-semibold">${scoreLabel}</td>
+                        <td class="p-3 font-semibold text-[#0f766e]">${s.wcpm} WCPM</td>
+                        <td class="p-3"><span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold ${info.badge}">${info.tier}</span></td>
+                        <td class="p-3 text-slate-600">${info.rx}</td>
+                        <td class="p-3 text-right no-print">
+                            <button onclick="removeRtiStudent(${idx})" class="text-slate-400 hover:text-rose-600 p-1" title="Remove">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function setRtiFilter(filterVal) {
+            currentRtiFilter = filterVal;
+            document.querySelectorAll('.rti-filter-btn').forEach(btn => {
+                btn.className = 'rti-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-700';
+            });
+            event.target.className = 'rti-filter-btn px-3 py-1 rounded-full text-xs font-bold bg-[#065f46] text-white';
+            renderRtiDashboard();
+        }
+
+        function addRtiStudent() {
+            const name = document.getElementById('rti-name').value.trim();
+            const grade = document.getElementById('rti-grade').value;
+            const score = parseInt(document.getElementById('rti-score').value, 10);
+            const wcpm = parseInt(document.getElementById('rti-wcpm').value, 10);
+
+            if (!name || isNaN(score) || isNaN(wcpm)) {
+                showToast("Enter student name, assessment %, and WCPM.", "error");
+                return;
+            }
+
+            rtiRoster.unshift({ name, grade, score, wcpm });
+            document.getElementById('rti-name').value = '';
+            document.getElementById('rti-score').value = '';
+            document.getElementById('rti-wcpm').value = '';
+            renderRtiDashboard();
+            showToast(`Logged ${name} (${grade}) into RTI Tracker.`);
+        }
+
+        function removeRtiStudent(idx) {
+            rtiRoster.splice(idx, 1);
+            renderRtiDashboard();
+        }
+
+        // =========================================================================
+        // 8. INITIALIZATION ON WINDOW LOAD
+        // =========================================================================
+
+        window.onload = function () {
+            lucide.createIcons();
+            initG1SightWords();
+            loadG1Probe();
+            updateEracScores();
+            initG1SoundLab();
+            renderG3Diagnostic();
+            renderG13WordBank();
+            renderLessonBlock('G1');
+            renderRtiDashboard();
+        };
+    </script>
+</body>
+</html>

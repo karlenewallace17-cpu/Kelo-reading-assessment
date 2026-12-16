@@ -19,6 +19,13 @@ const features = [
   },
   {
     icon: <BookOpen className="w-6 h-6" />,
+    title: 'Grades 1 & 3 Reading Inventory',
+    desc:  'Grade 1 early reading inventory and Grade 3 diagnostic, with phonics action lab, word bank and RTI grouping.',
+    color: 'bg-brand-100 text-brand-700',
+    href:  '/grade-1-3-hub.html',
+  },
+  {
+    icon: <BookOpen className="w-6 h-6" />,
     title: 'Grade 4 Literacy & Assessment',
     desc:  'Caribbean fluency checks, word lab, Patwa–SJE bridge, MoESYI-style mock test and RTI grouping.',
     color: 'bg-brand-100 text-brand-700',
@@ -248,7 +255,8 @@ export default function HomePage() {
           <Link href="/signup"    className="hover:text-brand-700 transition-colors">Sign Up</Link>
           <Link href="/login"     className="hover:text-brand-700 transition-colors">Log In</Link>
           <Link href="/signup?role=teacher" className="hover:text-brand-700 transition-colors">For Teachers</Link>
-          <a href="/grade-4-hub.html" className="hover:text-brand-700 transition-colors">Grade 4 Hub</a>
+          <a href="/grade-1-3-hub.html" className="hover:text-brand-700 transition-colors">Grades 1 & 3</a>
+          <a href="/grade-4-hub.html" className="hover:text-brand-700 transition-colors">Grade 4</a>
         </div>
         Global Roots Literacy & Assessment Hub © {new Date().getFullYear()} · Grades 1, 3 and 4 🇯🇲
       </footer>
