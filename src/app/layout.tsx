@@ -6,7 +6,7 @@ const inter   = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const nunito  = Nunito({ subsets: ['latin'], variable: '--font-nunito', weight: ['400','700','800','900'] })
 
 export const metadata: Metadata = {
-  title: 'KELO Literacy Program — Phonics-Based Literacy',
+  title: 'Global Roots Literacy & Assessment Hub',
   description: 'Knowledge Empowers, Literacy Opens Doors — structured phonics-based literacy program for K–3 readers.',
 }
 

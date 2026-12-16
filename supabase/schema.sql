@@ -1,5 +1,5 @@
 -- ============================================================
--- KELO Literacy Program — Supabase Schema
+-- Global Roots Literacy & Assessment Hub — Supabase Schema
 -- ============================================================
 
 -- Enable UUID extension

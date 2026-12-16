@@ -37,7 +37,7 @@ function LoginForm() {
       <div className="text-center mb-8">
         <span className="text-4xl">📖</span>
         <h1 className="text-2xl font-display font-black text-gray-900 mt-2">Welcome back</h1>
-        <p className="text-gray-500 text-sm mt-1">Sign in to KELO Literacy Program</p>
+        <p className="text-gray-500 text-sm mt-1">Sign in to Global Roots Literacy & Assessment Hub</p>
       </div>
 
       <form onSubmit={handleLogin} className="flex flex-col gap-4">

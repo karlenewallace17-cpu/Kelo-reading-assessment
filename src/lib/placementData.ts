@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// KELO Literacy Placement Test Data
-// Original KELO placement sections:
+// Global Roots Literacy & Assessment Hub — Placement Test Data
+// Original placement sections:
 //   Section A – Letter Names
 //   Section B – Letter Sounds / Phonograms
 //   Section C – Nonsense Words (pure decoding, no sight-word advantage)

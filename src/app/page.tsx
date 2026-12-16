@@ -19,7 +19,7 @@ const features = [
   },
   {
     icon: <BookOpen className="w-6 h-6" />,
-    title: 'Grade 4 Literacy Hub',
+    title: 'Grade 4 Literacy & Assessment',
     desc:  'Caribbean fluency checks, word lab, Patwa–SJE bridge, MoESYI-style mock test and RTI grouping.',
     color: 'bg-brand-100 text-brand-700',
     href:  '/grade-4-hub.html',
@@ -78,10 +78,10 @@ export default function HomePage() {
         <div className="max-w-6xl mx-auto flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity">
             <div className="relative w-11 h-11 flex-shrink-0">
-              <Image src="/images/mascot-thumb.png" alt="KELO mascot" fill className="object-contain" priority />
+              <Image src="/images/mascot-thumb.png" alt="Global Roots mascot" fill className="object-contain" priority />
             </div>
             <div>
-              <span className="text-xl font-display font-black text-brand-800 tracking-tight">KELO</span>
+              <span className="text-xl font-display font-black text-brand-800 tracking-tight">Global Roots Literacy Hub</span>
               <p className="text-xs text-brand-500 leading-none">Knowledge Empowers, Literacy Opens Doors</p>
             </div>
           </Link>
@@ -99,7 +99,7 @@ export default function HomePage() {
           <div className="relative w-full max-w-md rounded-3xl overflow-hidden shadow-2xl group-hover:shadow-brand-300/50 transition-shadow duration-300">
             <Image
               src="/images/poster.png"
-              alt="KELO Literacy Program — Knowledge Empowers, Literacy Opens Doors"
+              alt="Global Roots Literacy & Assessment Hub"
               width={500}
               height={400}
               className="w-full object-cover group-hover:scale-105 transition-transform duration-300"
@@ -141,7 +141,7 @@ export default function HomePage() {
       <section className="bg-brand-800 py-10">
         <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center gap-8">
           <Link href="/signup" className="relative w-52 h-52 flex-shrink-0 rounded-2xl overflow-hidden shadow-2xl hover:opacity-90 transition-opacity">
-            <Image src="/images/mascot.png" alt="KELO mascot" fill className="object-contain bg-white/10" />
+            <Image src="/images/mascot.png" alt="Global Roots mascot" fill className="object-contain bg-white/10" />
           </Link>
           <div className="flex-1 text-center md:text-left">
             <p className="text-brand-300 text-sm font-semibold uppercase tracking-widest mb-3">Our Promise</p>
@@ -225,7 +225,7 @@ export default function HomePage() {
       <section className="max-w-6xl mx-auto px-6 py-20">
         <div className="bg-gradient-to-br from-brand-700 to-brand-900 rounded-3xl p-12 flex flex-col md:flex-row items-center gap-8 shadow-xl">
           <Link href="/signup" className="relative w-48 h-48 flex-shrink-0 hover:opacity-90 transition-opacity">
-            <Image src="/images/mascot-thumb.png" alt="KELO mascot thumbs up" fill className="object-contain drop-shadow-xl" />
+            <Image src="/images/mascot-thumb.png" alt="Global Roots mascot thumbs up" fill className="object-contain drop-shadow-xl" />
           </Link>
           <div className="text-center md:text-left text-white">
             <h2 className="text-4xl font-display font-black mb-4">Ready to unlock reading?</h2>
@@ -250,7 +250,7 @@ export default function HomePage() {
           <Link href="/signup?role=teacher" className="hover:text-brand-700 transition-colors">For Teachers</Link>
           <a href="/grade-4-hub.html" className="hover:text-brand-700 transition-colors">Grade 4 Hub</a>
         </div>
-        KELO Literacy Program © {new Date().getFullYear()} · <em>Knowledge Empowers, Literacy Opens Doors</em> 🇯🇲
+        Global Roots Literacy & Assessment Hub © {new Date().getFullYear()} · Grades 1, 3 and 4 🇯🇲
       </footer>
     </div>
   )

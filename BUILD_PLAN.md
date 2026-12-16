@@ -1,4 +1,4 @@
-# KELO Literacy Program — Structured Phonics App
+# Global Roots Literacy & Assessment Hub — Structured Phonics App
 ## Complete Build Plan
 
 ---
@@ -142,7 +142,7 @@ src/components/
 - [ ] Link AI passages to lessons
 
 ### Phase 7: Assessment System (Week 6)
-- [ ] Placement test (KELO placement flow)
+- [ ] Placement test (placement flow)
 - [ ] Auto-assign starting level based on score
 - [ ] Progress monitoring assessments (every 6 weeks)
 - [ ] Fluency probe with timer + WCPM calculation
@@ -182,13 +182,13 @@ vercel --prod
 git init
 git remote add origin https://github.com/YOUR_USERNAME/readsmart-literacy.git
 git add .
-git commit -m "feat: initial KELO Literacy platform scaffold"
+git commit -m "feat: initial literacy platform scaffold"
 git push -u origin main
 ```
 
 ---
 
-## Phonics Progression (KELO / Global Roots sequence)
+## Phonics Progression (Global Roots sequence)
 
 | Level | Phonics Focus |
 |---|---|
