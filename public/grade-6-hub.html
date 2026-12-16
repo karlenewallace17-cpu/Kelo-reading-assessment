@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Roots: Caribbean Grade 6 PEP Literacy, Reading & Reasoning Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-canvas: #FAF8F3;
+            --bg-card: #FFFFFF;
+            --bg-subtle: #F3EFE6;
+            --forest: #133C35;
+            --forest-mid: #1D564C;
+            --teal: #0F766E;
+            --amber: #D97706;
+            --terracotta: #B45309;
+            --border-stone: #E5E0D8;
+            --ink: #1C1917;
+            --ink-muted: #57534E;
+            --danger: #B91C1C;
+            --success: #15803D;
+            --radius-lg: 18px;
+            --radius-md: 12px;
+            --shadow-sm: 0 2px 8px rgba(19, 60, 53, 0.05);
+            --shadow-md: 0 8px 24px rgba(19, 60, 53, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--ink);
+            line-height: 1.55;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .serif {
+            font-family: 'Newsreader', Georgia, serif;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Header & Top Navigation */
+        header {
+            background-color: var(--forest);
+            color: #FFFFFF;
+            border-bottom: 3px solid var(--amber);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 16px rgba(19, 60, 53, 0.18);
+        }
+
+        .header-inner {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 0.9rem 1.25rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .brand-emblem {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #F59E0B, #D97706);
+            color: var(--forest);
+            font-weight: 800;
+            font-size: 1.15rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+            flex-shrink: 0;
+        }
+
+        .brand-text h1 {
+            font-size: 1.12rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .brand-text p {
+            font-size: 0.76rem;
+            color: #D1FAE5;
+            opacity: 0.92;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-wrap: wrap;
+        }
+
+        .ip-badge-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(253, 224, 71, 0.45);
+            color: #FEF3C7;
+            padding: 0.45rem 0.85rem;
+            border-radius: 999px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            transition: all 0.2s ease;
+        }
+
+        .ip-badge-btn:hover {
+            background: rgba(255, 255, 255, 0.22);
+        }
+
+        .dok-pill-header {
+            background: var(--teal);
+            color: #FFFFFF;
+            padding: 0.42rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.74rem;
+            font-weight: 700;
+        }
+
+        /* Tab Bar */
+        .nav-strip {
+            background: var(--forest-mid);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-x: auto;
+        }
+
+        .nav-tabs {
+            max-width: 1360px;
+            margin: 0 auto;
+            padding: 0.5rem 1.25rem;
+            display: flex;
+            gap: 0.5rem;
+            min-width: max-content;
+        }
+
+        .tab-btn {
+            background: transparent;
+            color: #E2E8F0;
+            border: 1px solid transparent;
+            padding: 0.55rem 0.95rem;
+            border-radius: 11px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .tab-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            color: #FFFFFF;
+        }
+
+        .tab-btn.active {
+            background: var(--bg-canvas);
+            color: var(--forest);
+            border-color: var(--amber);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+        }
+
+        /* Main Layout */
+        main {
+            max-width: 1360px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 1.5rem 1.25rem 3rem;
+            flex: 1;
+        }
+
+        .module-panel {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+
+        .module-panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Cards & Layout Utilities */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-stone);
+            border-radius: var(--radius-lg);
+            padding: 1.4rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.25rem;
+        }
+
+        .card-header {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding-bottom: 0.95rem;
+            margin-bottom: 1.1rem;
+            border-bottom: 1px solid var(--border-stone);
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--teal);
+            background: #CCFBF1;
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            margin-bottom: 0.35rem;
+        }
+
+        .eyebrow-amber {
+            color: var(--terracotta);
+            background: #FEF3C7;
+        }
+
+        h2 {
+            font-size: 1.32rem;
+            font-weight: 800;
+            color: var(--forest);
+            letter-spacing: -0.02em;
+        }
+
+        h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--forest);
+        }
+
+        .subtitle {
+            font-size: 0.86rem;
+            color: var(--ink-muted);
+            margin-top: 0.2rem;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        @media (min-width: 960px) {
+            .grid-2 {
+                grid-template-columns: 1.12fr 0.88fr;
+            }
+            .grid-equal-2 {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 0.9rem;
+        }
+
+        /* Buttons & Inputs */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.6rem 1.05rem;
+            border-radius: 11px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.16s ease;
+            font-family: inherit;
+        }
+
+        .btn-primary {
+            background: var(--forest);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover {
+            background: var(--forest-mid);
+        }
+
+        .btn-amber {
+            background: var(--amber);
+            color: #FFFFFF;
+        }
+
+        .btn-amber:hover {
+            background: var(--terracotta);
+        }
+
+        .btn-outline {
+            background: var(--bg-card);
+            border-color: var(--border-stone);
+            color: var(--ink);
+        }
+
+        .btn-outline:hover {
+            background: var(--bg-subtle);
+        }
+
+        .btn-sm {
+            padding: 0.42rem 0.78rem;
+            font-size: 0.77rem;
+            border-radius: 9px;
+        }
+
+        .pill-toggle-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .pill-btn {
+            padding: 0.48rem 0.9rem;
+            border-radius: 999px;
+            border: 1px solid var(--border-stone);
+            background: var(--bg-subtle);
+            color: var(--ink);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .pill-btn.active {
+            background: var(--forest);
+            color: #FFFFFF;
+            border-color: var(--forest);
+        }
+
+        input[type="text"], select, textarea {
+            width: 100%;
+            padding: 0.62rem 0.85rem;
+            border: 1px solid var(--border-stone);
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 0.86rem;
+            background: #FFFFFF;
+            color: var(--ink);
+        }
+
+        input[type="text"]:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+        }
+
+        /* Reading Passage Styling */
+        .passage-box {
+            background: #FCFBF7;
+            border: 1px solid var(--border-stone);
+            border-left: 4px solid var(--forest);
+            border-radius: var(--radius-md);
+            padding: 1.25rem;
+        }
+
+        .passage-box p {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 1.06rem;
+            line-height: 1.72;
+            margin-bottom: 0.95rem;
+            color: #1C1917;
+        }
+
+        .passage-box p:last-child {
+            margin-bottom: 0;
+        }
+
+        .functional-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.8rem;
+            margin-top: 0.6rem;
+            background: #FFFFFF;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .functional-table th {
+            background: var(--forest);
+            color: #FFFFFF;
+            text-align: left;
+            padding: 0.55rem 0.7rem;
+            font-weight: 700;
+        }
+
+        .functional-table td {
+            padding: 0.52rem 0.7rem;
+            border-bottom: 1px solid var(--border-stone);
+        }
+
+        .functional-table tr:nth-child(even) td {
+            background: #FAF8F3;
+        }
+
+        .status-chip {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+
+        .status-ok { background: #DCFCE7; color: #166534; }
+        .status-warn { background: #FEF3C7; color: #92400E; }
+        .status-alert { background: #FEE2E2; color: #991B1B; }
+
+        /* MCQ Items & DOK Tags */
+        .mcq-item {
+            border: 1px solid var(--border-stone);
+            border-radius: var(--radius-md);
+            padding: 1rem;
+            background: #FFFFFF;
+            margin-bottom: 0.9rem;
+        }
+
+        .dok-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            font-weight: 700;
+            padding: 0.18rem 0.52rem;
+            border-radius: 6px;
+        }
+
+        .dok-1 { background: #E0F2FE; color: #075985; }
+        .dok-2 { background: #FEF3C7; color: #92400E; }
+        .dok-3 { background: #FCE7F3; color: #9D174D; }
+
+        .option-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 0.62rem 0.85rem;
+            margin-top: 0.45rem;
+            border: 1px solid var(--border-stone);
+            border-radius: 9px;
+            background: var(--bg-canvas);
+            font-size: 0.85rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+
+        .option-btn:hover {
+            border-color: var(--teal);
+            background: #F0FDFA;
+        }
+
+        .option-btn.selected {
+            border-color: var(--forest);
+            background: var(--forest);
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        .option-btn.correct-reveal {
+            border-color: #15803D;
+            background: #DCFCE7;
+            color: #14532D;
+            font-weight: 700;
+        }
+
+        .option-btn.wrong-reveal {
+            border-color: #B91C1C;
+            background: #FEE2E2;
+            color: #7F1D1D;
+        }
+
+        .rationale-box {
+            margin-top: 0.6rem;
+            padding: 0.65rem 0.85rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            background: #F8FAFC;
+            border-left: 3px solid var(--teal);
+            color: #334155;
+        }
+
+        /* Fluency Interactive Word Tokens */
+        .orf-passage-container {
+            background: #FCFBF7;
+            border: 1px solid var(--border-stone);
+            border-radius: var(--radius-md);
+            padding: 1.15rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.42rem;
+            line-height: 1.9;
+        }
+
+        .orf-word {
+            font-family: 'Newsreader', Georgia, serif;
+            font-size: 1.15rem;
+            padding: 0.12rem 0.42rem;
+            border-radius: 7px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.12s ease;
+        }
+
+        .orf-word:hover {
+            background: #FEF3C7;
+            border-color: #F59E0B;
+        }
+
+        .orf-word.miscue {
+            background: #FEE2E2;
+            color: #991B1B;
+            border-color: #EF4444;
+            text-decoration: line-through;
+            font-weight: 700;
+        }
+
+        .orf-word.self-correct {
+            background: #FEF3C7;
+            color: #92400E;
+            border-color: #D97706;
+            font-weight: 700;
+        }
+
+        .orf-word.last-read {
+            border-right: 4px solid var(--forest);
+            background: #DCFCE7;
+        }
+
+        /* Syllable & Morphology Boxes */
+        .morpheme-chip {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0.65rem 1rem;
+            border-radius: 12px;
+            border: 2px solid var(--forest);
+            background: #FFFFFF;
+            min-width: 92px;
+        }
+
+        .morpheme-chip.prefix { border-color: #0F766E; background: #F0FDFA; }
+        .morpheme-chip.root { border-color: #D97706; background: #FFFBEB; }
+        .morpheme-chip.suffix { border-color: #4338CA; background: #EEF2FF; }
+
+        .syllable-box {
+            padding: 0.65rem 0.95rem;
+            border-radius: 11px;
+            border: 2px solid var(--border-stone);
+            background: var(--bg-canvas);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.15s ease;
+        }
+
+        .syllable-box:hover {
+            transform: translateY(-2px);
+            border-color: var(--teal);
+        }
+
+        /* Modal & Toast */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(28, 25, 23, 0.68);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            z-index: 100;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #FFFFFF;
+            max-width: 620px;
+            width: 100%;
+            border-radius: 20px;
+            padding: 1.6rem;
+            border: 2px solid var(--forest);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            background: var(--forest);
+            color: #FFFFFF;
+            padding: 0.75rem 1.15rem;
+            border-radius: 12px;
+            font-size: 0.83rem;
+            font-weight: 700;
+            border-left: 4px solid var(--amber);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 120;
+            display: none;
+        }
+
+        .stat-tile {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-stone);
+            border-radius: 14px;
+            padding: 0.95rem;
+        }
+
+        .stat-tile .val {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--forest);
+            margin-top: 0.2rem;
+        }
+
+        @media print {
+            header, .nav-strip, .no-print { display: none !important; }
+            .module-panel { display: block !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- Header & Navigation -->
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-emblem">GR6</div>
+                <div class="brand-text">
+                    <h1>Global Roots: Caribbean Grade 6 PEP Literacy, Reading & Reasoning Studio</h1>
+                    <p>Original Upper-Primary Assessment, Verbal Reasoning, Fluency & Standard Caribbean English Coach</p>
+                    <p><a href="/" style="color:#FDE68A">← Literacy & Assessment Hub home</a> · <a href="/grade-4-hub.html" style="color:#FDE68A">Grade 4 hub</a> · <a href="/grade-1-3-hub.html" style="color:#FDE68A">Grades 1 & 3 hub</a></p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <span class="dok-pill-header mono">DOK 1–3 • 140–160+ WCPM</span>
+                <button class="ip-badge-btn" onclick="toggleIpModal(true)">
+                    <span>🛡️ 100% Original & IP-Safe Architecture</span>
+                </button>
+            </div>
+        </div>
+        <nav class="nav-strip">
+            <div class="nav-tabs" role="tablist">
+                <button class="tab-btn active" data-tab="cbt" onclick="switchTab('cbt')">1. PEP Language Arts CBT & Functional Texts</button>
+                <button class="tab-btn" data-tab="ability" onclick="switchTab('ability')">2. Verbal & Logical Reasoning (Ability Prep)</button>
+                <button class="tab-btn" data-tab="fluency" onclick="switchTab('fluency')">3. Fluency & Reciprocal Close-Reading</button>
+                <button class="tab-btn" data-tab="morphology" onclick="switchTab('morphology')">4. Morphology, Etymology & Vocabulary Lab</button>
+                <button class="tab-btn" data-tab="writing" onclick="switchTab('writing')">5. Standard Caribbean English & Writing Coach</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content Container -->
+    <main>
+
+        <!-- =================================================================== -->
+        <!-- TAB 1: PEP LANGUAGE ARTS CBT & FUNCTIONAL TEXT SIMULATOR            -->
+        <!-- =================================================================== -->
+        <section id="panel-cbt" class="module-panel active">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <span class="eyebrow">Upper-Primary CBT Simulator • DOK Levels 1–3</span>
+                        <h2>PEP Language Arts Curriculum-Based Test & Multi-Source Synthesis</h2>
+                        <p class="subtitle">Practice authentic upper-primary reading comprehension across original functional tables, scientific geography, and Caribbean literary fiction.</p>
+                    </div>
+                    <div class="pill-toggle-group" id="cbt-set-selector">
+                        <button class="pill-btn active" onclick="selectCbtSet('functional')">Set A: Multi-Source Functional Texts</button>
+                        <button class="pill-btn" onclick="selectCbtSet('informational')">Set B: Cockpit Country Watershed</button>
+                        <button class="pill-btn" onclick="selectCbtSet('literary')">Set C: The Breadfruit Tree on Hanover Ridge</button>
+                    </div>
+                </div>
+
+                <div class="grid-2">
+                    <!-- Left Column: Reading Sources -->
+                    <div id="cbt-source-pane"></div>
+
+                    <!-- Right Column: DOK 1-3 Questions & Scoring -->
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem; flex-wrap:wrap; gap:0.5rem;">
+                            <h3 id="cbt-questions-heading">Assessment Items (DOK 1 – DOK 3)</h3>
+                            <div style="display:flex; gap:0.5rem;">
+                                <button class="btn btn-primary btn-sm" onclick="gradeCbtSet()">Evaluate DOK Profile</button>
+                                <button class="btn btn-outline btn-sm" onclick="resetCbtSet()">Clear</button>
+                            </div>
+                        </div>
+
+                        <div id="cbt-result-banner" style="display:none; margin-bottom:1rem;" class="stat-tile">
+                            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                                <div>
+                                    <span class="eyebrow eyebrow-amber" id="cbt-mastery-badge">Achievement Level</span>
+                                    <h3 id="cbt-score-headline">Score: 0 / 5 (0%)</h3>
+                                </div>
+                                <div class="mono" style="font-size:0.78rem; color:var(--ink-muted);" id="cbt-dok-breakdown">
+                                    DOK 1: 0/0 | DOK 2: 0/0 | DOK 3: 0/0
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="cbt-questions-pane"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 2: PEP VERBAL & LOGICAL REASONING TRAINER (ABILITY TEST PREP)   -->
+        <!-- =================================================================== -->
+        <section id="panel-ability" class="module-panel">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <span class="eyebrow eyebrow-amber">Non-Curriculum Reasoning Engine</span>
+                        <h2>PEP Verbal & Logical Reasoning Trainer (Ability Test Prep)</h2>
+                        <p class="subtitle">Build mental agility across the four core upper-primary reasoning domains: Verbal Analogies, Odd-One-Out Classification, Logical Deduction Puzzles, and Essential-Part Matrices.</p>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                        <div class="stat-tile" style="padding:0.45rem 0.85rem;">
+                            <span style="font-size:0.72rem; font-weight:700; color:var(--ink-muted);">Sprint Timer: </span>
+                            <span id="ability-timer" class="mono" style="font-weight:700; color:var(--forest);">05:00</span>
+                        </div>
+                        <button class="btn btn-amber btn-sm" id="ability-sprint-btn" onclick="toggleAbilitySprint()">Start 5-Min Sprint</button>
+                        <button class="btn btn-primary btn-sm" onclick="gradeAbilityDrill()">Check All Answers</button>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div class="pill-toggle-group" style="margin-bottom:1.15rem;" id="ability-filter-group">
+                    <button class="pill-btn active" onclick="filterAbility('all')">All 8 Reasoning Drills</button>
+                    <button class="pill-btn" onclick="filterAbility('Analogy')">Verbal Analogies</button>
+                    <button class="pill-btn" onclick="filterAbility('Classification')">Odd-One-Out Classification</button>
+                    <button class="pill-btn" onclick="filterAbility('Deduction')">Logical Deduction Puzzles</button>
+                    <button class="pill-btn" onclick="filterAbility('Essential Part')">Essential-Part Matrix</button>
+                </div>
+
+                <div id="ability-score-summary" style="display:none; margin-bottom:1rem;" class="stat-tile">
+                    <h3 id="ability-score-text">Reasoning Mastery: 0 / 8</h3>
+                    <p class="subtitle" id="ability-score-advice"></p>
+                </div>
+
+                <div class="grid-2 grid-equal-2" id="ability-questions-grid"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 3: FLUENCY & RECIPROCAL CLOSE-READING STUDIO                    -->
+        <!-- =================================================================== -->
+        <section id="panel-fluency" class="module-panel">
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <span class="eyebrow">Grade 6 Benchmark: 140–160+ WCPM at ≥98% Accuracy</span>
+                        <h2>1-Minute Oral Fluency & Prosody Probe + Reciprocal Reading Studio</h2>
+                        <p class="subtitle">Click any word once to mark a miscue (substitution/omission), twice for a self-correction, or hold Shift / click "Set Last Word" to mark the 60-second stopping point.</p>
+                    </div>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                        <select id="orf-passage-select" style="width:auto;" onchange="loadOrfPassage()">
+                            <option value="blue_mountains">Passage 1: Cloud Forests of the Blue Mountains (158 words)</option>
+                            <option value="solar_harbour">Passage 2: Kingston Harbour Solar & Mangrove Initiative (162 words)</option>
+                        </select>
+                        <button class="btn btn-outline btn-sm" onclick="listenToOrfModel()">🔊 Listen to Prosody</button>
+                        <button class="btn btn-primary btn-sm" id="orf-timer-btn" onclick="toggleOrfTimer()">▶ Start 01:00 Probe</button>
+                        <button class="btn btn-outline btn-sm" onclick="resetOrfProbe()">Reset</button>
+                    </div>
+                </div>
+
+                <div class="grid-4" style="margin-bottom:1.1rem;">
+                    <div class="stat-tile">
+                        <div style="font-size:0.75rem; font-weight:700; color:var(--ink-muted);">Countdown Clock</div>
+                        <div class="val" id="orf-clock">01:00</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div style="font-size:0.75rem; font-weight:700; color:var(--ink-muted);">Words Correct / Min (WCPM)</div>
+                        <div class="val" id="orf-wcpm">0</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div style="font-size:0.75rem; font-weight:700; color:var(--ink-muted);">Decoding Accuracy</div>
+                        <div class="val" id="orf-accuracy">100%</div>
+                    </div>
+                    <div class="stat-tile">
+                        <div style="font-size:0.75rem; font-weight:700; color:var(--ink-muted);">Instructional Tier</div>
+                        <div id="orf-tier" style="font-size:0.88rem; font-weight:800; color:var(--teal); margin-top:0.45rem;">Ready to Screen</div>
+                    </div>
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem; flex-wrap:wrap; gap:0.5rem;">
+                    <span style="font-size:0.78rem; color:var(--ink-muted);">
+                        <strong>Click Legend:</strong> 1st Click = <span style="color:var(--danger); font-weight:700;">Miscue</span> • 2nd Click = <span style="color:var(--terracotta); font-weight:700;">Self-Correction</span> • 3rd Click = Clear
+                    </span>
+                    <label style="font-size:0.78rem; font-weight:700; display:inline-flex; align-items:center; gap:0.35rem; cursor:pointer;">
+                        <input type="checkbox" id="mark-last-word-mode"> Click word to mark 1-minute stopping boundary
+                    </label>
+                </div>
+
+                <div id="orf-words-container" class="orf-passage-container"></div>
+            </div>
+
+            <!-- Reciprocal Close-Reading 4-Role Toolkit -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <span class="eyebrow eyebrow-amber">Collaborative Close-Reading Protocol</span>
+                        <h3>Reciprocal Close-Reading 4-Role Toolkit</h3>
+                        <p class="subtitle">Students apply four evidence-based comprehension roles to the passage above before answering PEP synthesis prompts.</p>
+                    </div>
+                    <button class="btn btn-primary btn-sm" onclick="saveReciprocalNotes()">Compile Close-Reading Summary</button>
+                </div>
+
+                <div class="grid-4">
+                    <div class="stat-tile">
+                        <span class="eyebrow">Role 1 • Predictor</span>
+                        <h3 style="margin-bottom:0.35rem;">Hypothesize</h3>
+                        <p style="font-size:0.78rem; color:var(--ink-muted); margin-bottom:0.5rem;">Based on the title and Caribbean geography, what problem or solution will the next section explain?</p>
+                        <textarea id="rr-predict" rows="3" placeholder="I predict the passage will explain..."></textarea>
+                    </div>
+                    <div class="stat-tile">
+                        <span class="eyebrow eyebrow-amber">Role 2 • Clarifier</span>
+                        <h3 style="margin-bottom:0.35rem;">Decode & Clarify</h3>
+                        <p style="font-size:0.78rem; color:var(--ink-muted); margin-bottom:0.5rem;">Identify one challenging multisyllabic word or scientific concept and explain how context clues unlock its meaning.</p>
+                        <textarea id="rr-clarify" rows="3" placeholder="The word '...' means... because..."></textarea>
+                    </div>
+                    <div class="stat-tile">
+                        <span class="eyebrow">Role 3 • Questioner</span>
+                        <h3 style="margin-bottom:0.35rem;">Ask DOK 2–3 Questions</h3>
+                        <p style="font-size:0.78rem; color:var(--ink-muted); margin-bottom:0.5rem;">Write one "Why" or "How" inference question that cannot be answered by a single fact alone.</p>
+                        <textarea id="rr-question" rows="3" placeholder="Why does the author compare..."></textarea>
+                    </div>
+                    <div class="stat-tile">
+                        <span class="eyebrow eyebrow-amber">Role 4 • Summarizer</span>
+                        <h3 style="margin-bottom:0.35rem;">Synthesize Main Idea</h3>
+                        <p style="font-size:0.78rem; color:var(--ink-muted); margin-bottom:0.5rem;">Condense the central idea and two supporting details into 2 crisp sentences.</p>
+                        <textarea id="rr-summarize" rows="3" placeholder="The central idea of this passage is..."></textarea>
+                    </div>
+                </div>
+                <div id="rr-compiled-output" style="display:none; margin-top:1rem;" class="passage-box"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 4: MORPHOLOGY, ETYMOLOGY & ACADEMIC VOCABULARY LAB              -->
+        <!-- =================================================================== -->
+        <section id="panel-morphology" class="module-panel">
+            <div class="grid-2">
+                <!-- Left: Morpheme & Syllable Mapper -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <span class="eyebrow">Structured Word Inquiry & Syllable Division</span>
+                            <h2>Greek & Latin Morphology & Syllable Mapper</h2>
+                            <p class="subtitle">Select an upper-primary academic word to inspect its prefix, root, suffix, syllable types, and spoken pronunciation.</p>
+                        </div>
+                        <button class="btn btn-amber btn-sm" onclick="speakSelectedMorphWord()">🔊 Pronounce Word</button>
+                    </div>
+
+                    <div class="pill-toggle-group" id="morph-word-selector" style="margin-bottom:1.1rem;"></div>
+
+                    <div class="stat-tile" style="margin-bottom:1rem; text-align:center;">
+                        <div class="mono" style="font-size:1.75rem; font-weight:800; color:var(--forest);" id="morph-word-display">biodiversity</div>
+                        <div style="font-size:0.84rem; color:var(--ink-muted); margin-top:0.25rem;" id="morph-definition-display"></div>
+
+                        <div style="display:flex; justify-content:center; flex-wrap:wrap; gap:0.75rem; margin-top:1rem;" id="morph-parts-container"></div>
+                    </div>
+
+                    <h3>Multisyllabic Division & Open/Closed Syllable Types</h3>
+                    <p class="subtitle" style="margin-bottom:0.7rem;">Tap each syllable card to hear its chunked sound pattern:</p>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.65rem;" id="syllable-boxes-container"></div>
+                </div>
+
+                <!-- Right: Context-Clue & Synonym/Antonym Challenge -->
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <span class="eyebrow eyebrow-amber">PEP Word-Meaning Mastery</span>
+                            <h3>Context-Clue, Synonym & Antonym Quick Check</h3>
+                            <p class="subtitle">Test upper-primary vocabulary inference in authentic Caribbean sentences.</p>
+                        </div>
+                        <button class="btn btn-primary btn-sm" onclick="gradeVocabQuiz()">Check Vocabulary</button>
+                    </div>
+                    <div id="vocab-quiz-container"></div>
+                </div>
+            </div>
+
+            <!-- Searchable 30-Word Upper-Primary Caribbean & Academic Glossary -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <span class="eyebrow">Original Upper-Primary Lexicon</span>
+                        <h3>Grade 6 Academic & Caribbean Content Glossary</h3>
+                        <p class="subtitle">Filter by domain or search any word to view its root origin, synonym, antonym, and contextual usage.</p>
+                    </div>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; min-width:280px;">
+                        <input type="text" id="glossary-search" placeholder="Search word, root, or synonym..." oninput="renderGlossary()" style="max-width:230px;">
+                        <select id="glossary-domain-filter" onchange="renderGlossary()" style="max-width:190px;">
+                            <option value="all">All Domains</option>
+                            <option value="Science & Ecology">Science & Ecology</option>
+                            <option value="Civics & Heritage">Civics & Heritage</option>
+                            <option value="Academic Discourse">Academic Discourse</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid-3" id="glossary-grid"></div>
+            </div>
+        </section>
+
+        <!-- =================================================================== -->
+        <!-- TAB 5: STANDARD CARIBBEAN ENGLISH BRIDGE & PERFORMANCE WRITING COACH-->
+        <!-- =================================================================== -->
+        <section id="panel-writing" class="module-panel">
+            <!-- Contrastive Grammar Bridge -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <span class="eyebrow">Contrastive Language Architecture</span>
+                        <h2>Home-Language (Jamaican Creole) to Standard Caribbean English Bridge</h2>
+                        <p class="subtitle">Honor home-language fluency while mastering formal Standard Caribbean English (SCE) syntax required for PEP Performance Tasks.</p>
+                    </div>
+                </div>
+
+                <div class="grid-3" id="contrastive-cards-grid"></div>
+            </div>
+
+            <!-- PEP Performance Task / Guided Writing Studio -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <span class="eyebrow eyebrow-amber">PEP Performance Task Writing Studio</span>
+                        <h2>Multi-Source Guided Essay & NSC Rubric Evaluator</h2>
+                        <p class="subtitle">Plan your argument with the graphic organizer, draft your essay, and run an automated mechanics, transition-word, and rubric check.</p>
+                    </div>
+                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                        <select id="writing-prompt-select" onchange="loadWritingPrompt()" style="width:auto; max-width:340px;">
+                            <option value="0">Prompt 1: Persuasive Letter to Parish Municipal Council</option>
+                            <option value="1">Prompt 2: Informational Report on Caribbean Solar & Wind Grids</option>
+                            <option value="2">Prompt 3: Reflective Narrative — Preparing for Hurricane Season</option>
+                        </select>
+                        <button class="btn btn-primary btn-sm" onclick="evaluateEssayDraft()">Run Writing & Rubric Check</button>
+                    </div>
+                </div>
+
+                <div class="passage-box" style="margin-bottom:1.15rem;" id="writing-prompt-box"></div>
+
+                <div class="grid-2">
+                    <!-- Graphic Organizer -->
+                    <div>
+                        <h3 style="margin-bottom:0.65rem;">Step 1: PEP Evidence Graphic Organizer</h3>
+                        <div style="display:flex; flex-direction:column; gap:0.65rem;">
+                            <div>
+                                <label style="font-size:0.77rem; font-weight:700;">Hook & Clear Position / Thesis Statement</label>
+                                <input type="text" id="org-thesis" placeholder="State your main argument or controlling idea clearly...">
+                            </div>
+                            <div>
+                                <label style="font-size:0.77rem; font-weight:700;">Source Evidence 1 (Cite Source A or B)</label>
+                                <input type="text" id="org-ev1" placeholder="According to Source A...">
+                            </div>
+                            <div>
+                                <label style="font-size:0.77rem; font-weight:700;">Source Evidence 2 & Elaboration</label>
+                                <input type="text" id="org-ev2" placeholder="Furthermore, Source B demonstrates...">
+                            </div>
+                            <div>
+                                <label style="font-size:0.77rem; font-weight:700;">Counterargument / Closing Call to Action</label>
+                                <input type="text" id="org-close" placeholder="In conclusion, taking action will...">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Drafting Workspace & Live Diagnostics -->
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                            <h3>Step 2: Formal Standard Caribbean English Draft</h3>
+                            <span class="mono" style="font-size:0.78rem; font-weight:700; color:var(--teal);" id="essay-word-count">0 words • 0 transitions</span>
+                        </div>
+                        <textarea id="essay-draft-box" rows="10" oninput="updateEssayLiveStats()" placeholder="Compose your multi-paragraph response here using formal Standard Caribbean English and transition words (Furthermore, Consequently, In contrast, Therefore)..."></textarea>
+
+                        <div id="essay-feedback-panel" style="display:none; margin-top:0.85rem;" class="stat-tile">
+                            <h3 id="essay-rubric-headline">Rubric Readiness Estimate</h3>
+                            <p style="font-size:0.82rem; margin-top:0.35rem;" id="essay-rubric-details"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- IP & Copyright-Safe Architecture Modal -->
+    <div id="ip-modal" class="modal-backdrop" onclick="if(event.target===this) toggleIpModal(false)">
+        <div class="modal-card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.85rem;">
+                <span class="eyebrow">Legal & Pedagogical Assurance</span>
+                <button class="btn btn-outline btn-sm" onclick="toggleIpModal(false)">Close ✕</button>
+            </div>
+            <h2 style="margin-bottom:0.65rem;">100% Original Content & Copyright-Safe Architecture</h2>
+            <p style="font-size:0.88rem; color:var(--ink-muted); margin-bottom:0.9rem;">
+                <strong>Global Roots: Caribbean Grade 6 PEP Literacy, Reading & Reasoning Studio</strong> is engineered from the ground up to protect educators, schools, and publishers from copyright or trademark infringement:
+            </p>
+            <ul style="font-size:0.84rem; padding-left:1.25rem; display:flex; flex-direction:column; gap:0.55rem; margin-bottom:1.1rem;">
+                <li><strong>100% Original Texts & Items:</strong> Every reading passage, departure timetable, agricultural notice, poem, verbal reasoning puzzle, and writing prompt was freshly authored for this application. Zero past Ministry exam papers, commercial test banks, or copyrighted books are reproduced.</li>
+                <li><strong>Open Science of Reading Pedagogy:</strong> Rather than copying proprietary curriculum scripts or using third-party commercial trademarks, this studio implements universally accepted, research-backed literacy science (phoneme-grapheme mapping, Greek/Latin morphology, 1-minute oral reading fluency norms, reciprocal teaching, and contrastive grammar analysis).</li>
+                <li><strong>Public Competency Alignment:</strong> Assessment tags (Depth of Knowledge Levels 1–3, Curriculum-Based vs. Ability Reasoning structures, and 4-point writing rubrics) align with publicly available upper-primary Caribbean educational standards.</li>
+            </ul>
+            <button class="btn btn-primary" style="width:100%;" onclick="toggleIpModal(false)">Acknowledge & Return to Studio</button>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. 100% ORIGINAL DATA SETS (AUTHORED SPECIFICALLY FOR THIS PLATFORM)
+        // =========================================================================
+
+        const cbtSets = {
+            functional: {
+                title: "Set A: Multi-Source Functional Texts (Regional Transport & Parish Agriculture)",
+                sourcesHtml: `
+                    <div class="passage-box" style="margin-bottom:1rem;">
+                        <span class="eyebrow">Source 1 • Regional Ferry & Commuter Flight Board</span>
+                        <h3 style="margin-bottom:0.3rem;">Caribbean Coastal Express — Friday Morning Departure Schedule</h3>
+                        <p style="font-size:0.8rem; font-family:inherit; color:var(--ink-muted); margin-bottom:0.5rem;">
+                            <em>Notice:</em> All passengers must check in at least <strong>45 minutes</strong> before scheduled departure. Cross-parish coastal ferries carry up to 25 kg of agricultural produce free of charge.
+                        </p>
+                        <div style="overflow-x:auto;">
+                            <table class="functional-table">
+                                <thead>
+                                    <tr>
+                                        <th>Route ID</th>
+                                        <th>Origin → Destination</th>
+                                        <th>Scheduled</th>
+                                        <th>Platform / Gate</th>
+                                        <th>Live Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="mono">CF-104</td>
+                                        <td>Port Antonio → Kingston Harbour</td>
+                                        <td class="mono">07:15 AM</td>
+                                        <td>Pier 2</td>
+                                        <td><span class="status-chip status-ok">On Time</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="mono">CF-209</td>
+                                        <td>Montego Bay → Falmouth Wharf</td>
+                                        <td class="mono">08:00 AM</td>
+                                        <td>Pier 4</td>
+                                        <td><span class="status-chip status-warn">Delayed 35m (Swell)</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="mono">CF-312</td>
+                                        <td>Black River → Savanna-la-Mar</td>
+                                        <td class="mono">08:45 AM</td>
+                                        <td>Pier 1</td>
+                                        <td><span class="status-chip status-ok">Boarding Soon</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="mono">CF-418</td>
+                                        <td>Ocho Rios → Port Royal</td>
+                                        <td class="mono">09:30 AM</td>
+                                        <td>Pier 3</td>
+                                        <td><span class="status-chip status-alert">Cancelled (Engine Check)</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="passage-box">
+                        <span class="eyebrow eyebrow-amber">Source 2 • Parish Agricultural Cooperative Bulletin</span>
+                        <h3 style="margin-bottom:0.4rem;">St. Elizabeth & Clarendon Youth Agro-Expo Notice</h3>
+                        <p><strong>Date:</strong> Friday, October 16 | <strong>Venue:</strong> Kingston Waterfront Market Pavilion (Opens 09:00 AM)</p>
+                        <p>Student farm clubs transporting fresh yam, sweet potato, or honey via the <em>Caribbean Coastal Express</em> must label each crate with their school parish code and ensure total crate weight does not exceed <strong>25 kg</strong> per ticketed passenger. Crates above 25 kg incur a $1,200 JMD freight surcharge at the pier.</p>
+                        <p><strong>Important Update:</strong> Due to scheduled maintenance on vessel <strong>CF-418</strong>, school delegations travelling from Ocho Rios are advised to transfer onto the 08:45 AM coastal shuttle or rebook onto afternoon express coaches.</p>
+                    </div>
+                `,
+                questions: [
+                    {
+                        dok: "DOK 1",
+                        q: "1. According to Source 1, which departure pier serves passengers travelling from Black River to Savanna-la-Mar?",
+                        options: ["Pier 1", "Pier 2", "Pier 3", "Pier 4"],
+                        correct: 0,
+                        rationale: "Row 3 of the departure table shows Route CF-312 (Black River → Savanna-la-Mar) departing from Pier 1."
+                    },
+                    {
+                        dok: "DOK 2",
+                        q: "2. Based on the check-in rule in Source 1, what is the LATEST time a student should check in for the 08:45 AM departure (CF-312)?",
+                        options: ["07:30 AM", "08:00 AM", "08:15 AM", "08:30 AM"],
+                        correct: 1,
+                        rationale: "Subtracting the mandatory 45-minute check-in window from 08:45 AM gives 08:00 AM."
+                    },
+                    {
+                        dok: "DOK 2",
+                        q: "3. A student farm club brings two crates weighing 16 kg each (32 kg total) on a single passenger ticket. Combining Source 1 and Source 2, what will happen?",
+                        options: [
+                            "Both crates will travel free of charge because they are agricultural produce.",
+                            "The club will pay a $1,200 JMD freight surcharge because 32 kg exceeds the 25 kg limit.",
+                            "The crates will be transferred to vessel CF-418 automatically.",
+                            "The club must wait until 09:30 AM to board at Pier 2."
+                        ],
+                        correct: 1,
+                        rationale: "Both sources state that free produce transport caps at 25 kg per ticket, and Source 2 specifies a $1,200 JMD surcharge above 25 kg."
+                    },
+                    {
+                        dok: "DOK 3",
+                        q: "4. Synthesizing both sources, why would a school club from Ocho Rios miss the 09:00 AM opening of the Kingston Waterfront Market Pavilion if they relied only on CF-418?",
+                        options: [
+                            "Because CF-418 was scheduled for 09:30 AM (after the 09:00 AM opening) AND was cancelled for an engine check.",
+                            "Because Pier 3 is closed on Fridays for agricultural inspections.",
+                            "Because Montego Bay swells delayed all coastal routes by 35 minutes.",
+                            "Because Kingston Harbour does not accept labelled school crates."
+                        ],
+                        correct: 0,
+                        rationale: "Two synthesized facts explain this: CF-418's scheduled departure (09:30 AM) was already after the 09:00 AM pavilion opening, and Source 1 & 2 confirm CF-418 is cancelled due to engine maintenance."
+                    },
+                    {
+                        dok: "DOK 3",
+                        q: "5. Which evidence from Source 2 best supports the conclusion that organizers anticipated transport disruptions for northern delegations?",
+                        options: [
+                            "They required every crate to display a school parish code.",
+                            "They provided specific rebooking instructions for Ocho Rios delegations affected by CF-418's maintenance.",
+                            "They scheduled the Agro-Expo on a Friday morning.",
+                            "They listed honey and sweet potato as acceptable produce items."
+                        ],
+                        correct: 1,
+                        rationale: "The 'Important Update' directly addresses vessel CF-418's maintenance and offers alternative travel instructions for Ocho Rios clubs."
+                    }
+                ]
+            },
+            informational: {
+                title: "Set B: Informational Science Text — Restoring the Cockpit Country Limestone Forest",
+                sourcesHtml: `
+                    <div class="passage-box">
+                        <span class="eyebrow">Original Informational Article • Caribbean Ecology & Geography</span>
+                        <h3 style="margin-bottom:0.5rem;">Restoring the Cockpit Country Limestone Forest & Watershed</h3>
+                        <p>Across western-central Jamaica lies a dramatic landscape of steep, bowl-shaped valleys and rounded limestone hills known as the <strong>Cockpit Country</strong>. Over millions of years, slightly acidic rainwater dissolved cracks in the white limestone bedrock, carving underground caverns, sinkholes, and disappearing rivers. Because rainwater filters rapidly through this porous rock rather than flowing across bare clay, the Cockpit Country acts as a giant natural sponge that supplies nearly forty percent of western Jamaica's fresh water.</p>
+                        <p>Beyond storing water, this dense wet limestone forest shelters rare species found nowhere else on Earth, including the Giant Swallowtail Butterfly and twenty-seven endemic frog species. However, unregulated timber cutting, invasive vines, and hillside clearing for yam sticks have fragmented several forest edges. When tree canopies vanish, tropical sunlight dries out the forest floor, threatening moisture-dependent amphibians and increasing soil erosion during heavy hurricane rains.</p>
+                        <p>To reverse this trend, local forestry wardens and secondary school eco-clubs have launched a nursery restoration project. Instead of planting fast-growing foreign trees, volunteers propagate native hardwood seedlings—such as broadleaf, bulletwood, and cedar—whose deep roots anchor thin limestone soils. Within three years, restored buffer zones have already shown cooler ground temperatures and clearer spring water downstream.</p>
+                    </div>
+                `,
+                questions: [
+                    {
+                        dok: "DOK 1",
+                        q: "1. According to the first paragraph, approximately what percentage of western Jamaica's fresh water is supplied by the Cockpit Country watershed?",
+                        options: ["Twenty-seven percent", "Forty percent", "Fifty-five percent", "Seventy percent"],
+                        correct: 1,
+                        rationale: "Paragraph 1 explicitly states that the Cockpit Country supplies 'nearly forty percent of western Jamaica's fresh water.'"
+                    },
+                    {
+                        dok: "DOK 2",
+                        q: "2. What is the main cause-and-effect relationship explained in the second paragraph?",
+                        options: [
+                            "Acidic rainwater creates underground caverns that attract invasive vines.",
+                            "Clearing tree canopies exposes the forest floor to sunlight, drying out amphibian habitats and worsening soil erosion.",
+                            "Giant Swallowtail Butterflies damage native cedar seedlings.",
+                            "Heavy hurricane rains dissolve limestone hills into clay."
+                        ],
+                        correct: 1,
+                        rationale: "Paragraph 2 explains how canopy loss allows sunlight to dry the forest floor, harming amphibians and increasing erosion."
+                    },
+                    {
+                        dok: "DOK 2",
+                        q: "3. As used in paragraph 2, what does the word 'endemic' most nearly mean?",
+                        options: [
+                            "Dangerous to agricultural crops",
+                            "Native and restricted to a specific geographic region",
+                            "Migrating across continents every winter",
+                            "Recently introduced by forestry volunteers"
+                        ],
+                        correct: 1,
+                        rationale: "The context clue 'species found nowhere else on Earth' defines 'endemic' as unique to a specific place."
+                    },
+                    {
+                        dok: "DOK 3",
+                        q: "4. Why did forestry wardens choose native hardwoods like broadleaf and bulletwood instead of fast-growing foreign trees?",
+                        options: [
+                            "Foreign trees require too much acidic rainwater to survive.",
+                            "Native hardwoods develop deep roots suited to anchoring thin limestone soils and restoring authentic forest ecology.",
+                            "Broadleaf trees grow faster than any other plant in the Caribbean.",
+                            "Eco-clubs wanted trees that could be harvested every year for yam sticks."
+                        ],
+                        correct: 1,
+                        rationale: "Paragraph 3 highlights that native hardwoods have deep roots that anchor thin limestone soils and successfully restore cooler, healthier buffer zones."
+                    },
+                    {
+                        dok: "DOK 3",
+                        q: "5. Which statement best summarizes the author's primary purpose in writing this article?",
+                        options: [
+                            "To persuade tourists to hike through underground limestone caverns.",
+                            "To explain how the Cockpit Country's geology supports fresh water and wildlife, and how community reforestation protects it.",
+                            "To criticize farmers who grow yams in western-central Jamaica.",
+                            "To compare frog species in Jamaica with frogs in South America."
+                        ],
+                        correct: 1,
+                        rationale: "The passage systematically explains the watershed's ecological value, threats to it, and community restoration solutions."
+                    }
+                ]
+            },
+            literary: {
+                title: "Set C: Literary Narrative — The Breadfruit Tree on Hanover Ridge",
+                sourcesHtml: `
+                    <div class="passage-box">
+                        <span class="eyebrow">Original Caribbean Narrative • Character, Tone & Figurative Language</span>
+                        <h3 style="margin-bottom:0.5rem;">The Breadfruit Tree on Hanover Ridge</h3>
+                        <p>Every afternoon when the sea breeze climbed up Hanover Ridge, the giant breadfruit tree behind Miss Clarice's veranda applauded with a thousand broad, glossy leaves. To twelve-year-old Devon, that tree was more than shade; it was a living calendar. When its heavy green globes hung low like lanterns, summer holidays had arrived, and cousins from Montego Bay would soon gather around the outdoor coal pot.</p>
+                        <p>"Watch how the roots grip the limestone, Devon," Miss Clarice said one Saturday, wiping flour from her hands. "Storm wind bend di branches, yes, but deep roots keep di trunk steady." Devon nodded, though his stomach felt knotted like tangled fishing line. Next week he would represent Hanover Primary at the Regional Public Speaking Finals, and every time he pictured the crowded auditorium, his carefully rehearsed speech vanished from his mind.</p>
+                        <p>Miss Clarice noticed the boy staring anxiously at his index cards. She chuckled softly and handed him a warm slice of roasted breadfruit. "You keep trying to memorize every comma like a statue," she told him gently. "Speak from what you know—about our ridge, our river, and our people. When your words have roots, no stage fright can blow them away."</p>
+                    </div>
+                `,
+                questions: [
+                    {
+                        dok: "DOK 1",
+                        q: "1. Why was Devon feeling nervous in the second paragraph?",
+                        options: [
+                            "A tropical storm was approaching Hanover Ridge.",
+                            "He was worried about forgetting his speech at the Regional Public Speaking Finals.",
+                            "His cousins from Montego Bay had missed their bus.",
+                            "He had lost his grandmother's recipe for roasted breadfruit."
+                        ],
+                        correct: 1,
+                        rationale: "Paragraph 2 directly states that Devon felt nervous because he would represent Hanover Primary at the Regional Public Speaking Finals and feared forgetting his speech."
+                    },
+                    {
+                        dok: "DOK 2",
+                        q: "2. Read the sentence: 'the giant breadfruit tree behind Miss Clarice's veranda applauded with a thousand broad, glossy leaves.' Which literary device is used here?",
+                        options: ["Alliteration", "Personification", "Hyperbole", "Onomatopoeia"],
+                        correct: 1,
+                        rationale: "Giving the tree the human action of 'applauding' with its leaves is personification."
+                    },
+                    {
+                        dok: "DOK 2",
+                        q: "3. What does the simile 'his stomach felt knotted like tangled fishing line' reveal about Devon?",
+                        options: [
+                            "He was hungry for roasted breadfruit.",
+                            "He was experiencing intense nervousness and tension.",
+                            "He preferred fishing at the river over attending school.",
+                            "He was angry at Miss Clarice for interrupting his practice."
+                        ],
+                        correct: 1,
+                        rationale: "Comparing his stomach to 'tangled fishing line' vividly conveys physical anxiety and nervous tension."
+                    },
+                    {
+                        dok: "DOK 3",
+                        q: "4. How does Miss Clarice's Jamaican Creole proverb ('Storm wind bend di branches, yes, but deep roots keep di trunk steady') connect to the theme of the story?",
+                        options: [
+                            "It warns Devon to trim the tree before hurricane season begins.",
+                            "It symbolizes that genuine confidence comes from deep connection to one's heritage and authentic ideas rather than rigid memorization.",
+                            "It proves that breadfruit trees grow taller than any other Caribbean crop.",
+                            "It suggests Devon should withdraw from the competition until next year."
+                        ],
+                        correct: 1,
+                        rationale: "Miss Clarice links the tree's deep roots to Devon's personal connection to his community, teaching him that authentic understanding overcomes stage fright."
+                    },
+                    {
+                        dok: "DOK 3",
+                        q: "5. Which word best describes the overall tone of the passage?",
+                        options: ["Suspenseful and alarming", "Warm, encouraging, and reflective", "Sarcastic and critical", "Detached and scientific"],
+                        correct: 1,
+                        rationale: "The vivid sensory imagery, affectionate dialogue, and comforting advice create a warm, encouraging tone."
+                    }
+                ]
+            }
+        };
+
+        const abilityQuestions = [
+            {
+                id: "ab1",
+                category: "Analogy",
+                prompt: "1. [Verbal Analogy] PARISHES : JAMAICA :: COUNTIES : ________",
+                options: ["Kingston", "England", "Caribbean", "Villages"],
+                correct: 1,
+                hint: "Identify the relationship: Jamaica is divided into administrative regions called parishes. Which country is divided into counties?",
+                explanation: "Parishes are the primary territorial divisions of Jamaica, just as counties are primary divisions of England."
+            },
+            {
+                id: "ab2",
+                category: "Analogy",
+                prompt: "2. [Verbal Analogy] THERMOMETER : TEMPERATURE :: BAROMETER : ________",
+                options: ["Rainfall", "Wind Speed", "Air Pressure", "Humidity"],
+                correct: 2,
+                hint: "Think about meteorological instruments used at Caribbean weather stations.",
+                explanation: "A thermometer measures temperature; a barometer measures atmospheric (air) pressure."
+            },
+            {
+                id: "ab3",
+                category: "Classification",
+                prompt: "3. [Odd-One-Out Classification] Which word does NOT belong with the others?",
+                options: ["Bauxite", "Limestone", "Gypsum", "Mahogany"],
+                correct: 3,
+                hint: "Group three items by how they are formed in Earth's crust.",
+                explanation: "Bauxite, limestone, and gypsum are mined minerals/rocks; mahogany is a hardwood timber tree."
+            },
+            {
+                id: "ab4",
+                category: "Classification",
+                prompt: "4. [Odd-One-Out Classification] Which word does NOT belong with the others?",
+                options: ["Peninsula", "Archipelago", "Isthmus", "Tributary"],
+                correct: 3,
+                hint: "Three terms describe landforms; one describes a body of flowing water.",
+                explanation: "Peninsula, archipelago, and isthmus are landforms, whereas a tributary is a stream or river feeding a larger river."
+            },
+            {
+                id: "ab5",
+                category: "Deduction",
+                prompt: "5. [Logical Deduction] Four student houses—Blue, Gold, Green, and Red—finished a quiz tournament. Gold scored higher than Red but lower than Blue. Green scored lower than Red. Which house finished in SECOND place?",
+                options: ["Blue House", "Gold House", "Green House", "Red House"],
+                correct: 1,
+                hint: "Order them from highest to lowest using '>' signs: Blue > Gold > Red > Green.",
+                explanation: "Ordering the clues yields: Blue (1st) > Gold (2nd) > Red (3rd) > Green (4th). Therefore, Gold House placed second."
+            },
+            {
+                id: "ab6",
+                category: "Deduction",
+                prompt: "6. [Logical Deduction] All coral reefs support marine biodiversity. Some coastal bays in Portland contain healthy coral reefs. Which statement MUST be true?",
+                options: [
+                    "Every bay in Jamaica contains a coral reef.",
+                    "Some coastal bays in Portland support marine biodiversity.",
+                    "Marine biodiversity exists only inside coral reefs.",
+                    "Portland has no rocky shorelines."
+                ],
+                correct: 1,
+                hint: "Follow the syllogism carefully: If A → B, and some C have A, then some C must have B.",
+                explanation: "Because some Portland bays contain coral reefs, and all coral reefs support marine biodiversity, those bays necessarily support marine biodiversity."
+            },
+            {
+                id: "ab7",
+                category: "Essential Part",
+                prompt: "7. [Essential-Part Matrix] Which component is an ESSENTIAL part of every 'DEMOCRACY'?",
+                options: ["Monarch", "Citizens", "Skyscrapers", "Islands"],
+                correct: 1,
+                hint: "Ask: Can a democracy exist without this element?",
+                explanation: "A democracy ('rule by the people') cannot exist without citizens; monarchs, skyscrapers, and islands are optional or unrelated."
+            },
+            {
+                id: "ab8",
+                category: "Essential Part",
+                prompt: "8. [Essential-Part Matrix] Which component is an ESSENTIAL part of every 'ARCHIPELAGO'?",
+                options: ["Volcanoes", "Hotels", "Islands", "Railways"],
+                correct: 2,
+                hint: "Consider the geographic definition of the Caribbean archipelago.",
+                explanation: "By definition, an archipelago is a group or chain of islands."
+            }
+        ];
+
+        const orfPassages = {
+            blue_mountains: {
+                title: "Cloud Forests of the Blue Mountains",
+                text: "Rising more than two thousand metres above the eastern coastline of Jamaica, the Blue Mountains create a cool, mist-covered world unlike any lowland parish. As warm trade winds sweep inland from the Caribbean Sea and climb these steep ridges, moisture condenses into thick silver clouds that drape the forest canopy almost every afternoon. Within this high-altitude cloud forest, tree ferns unfurl giant lacy fronds beside wild orchids and moss-draped mahoe trunks. Because the mountain slopes capture abundant rainfall, dozens of clear rivers rush downward to supply drinking water and farm irrigation for surrounding communities. Farmers on the lower ridges carefully terrace the volcanic soil to prevent erosion while cultivating world-renowned coffee beans that ripen slowly in the mountain chill. Protecting these forested peaks remains vital not only for rare mountain birds, but also for safeguarding downstream towns against sudden flash floods during tropical storms."
+            },
+            solar_harbour: {
+                title: "Kingston Harbour Solar & Mangrove Initiative",
+                text: "Along the sheltered shoreline of Kingston Harbour, marine biologists and secondary school students are working side by side to restore coastal mangrove forests while expanding clean solar energy. Red and black mangroves act as natural coastal shields, using their tangled prop roots to absorb powerful storm surges and trap floating sediment before it smothers offshore seagrass beds. At the same time, young fish, crabs, and pelicans depend on these calm tidal nurseries for food and shelter. Just inland from the restored wetland boardwalk, a newly installed community solar microgrid converts bright tropical sunshine into reliable electricity for nearby workshops and cooling stations. By pairing living mangrove barriers with renewable solar power, coastal neighbourhoods reduce carbon emissions while strengthening resilience against rising sea levels. Students monitor water clarity and solar output each month, proving that practical environmental science can protect both island livelihoods and marine ecosystems."
+            }
+        };
+
+        const morphWords = [
+            {
+                word: "biodiversity",
+                definition: "The variety of plant and animal life within a specific habitat or ecosystem.",
+                parts: [
+                    { text: "bio-", type: "prefix", meaning: "Greek root: life" },
+                    { text: "divers", type: "root", meaning: "Latin root: varied / turned different ways" },
+                    { text: "-ity", type: "suffix", meaning: "Suffix: state or quality (noun)" }
+                ],
+                syllables: [
+                    { chunk: "bi", rule: "Open (long /ī/)" },
+                    { chunk: "o", rule: "Open (long /ō/)" },
+                    { chunk: "di", rule: "Open (/də/)" },
+                    { chunk: "ver", rule: "R-controlled (/vûr/)" },
+                    { chunk: "si", rule: "Open (/sə/)" },
+                    { chunk: "ty", rule: "Open-y (long /ē/)" }
+                ]
+            },
+            {
+                word: "hydroelectric",
+                definition: "Producing electricity using the energy of flowing or falling river water.",
+                parts: [
+                    { text: "hydro-", type: "prefix", meaning: "Greek prefix: water" },
+                    { text: "electr", type: "root", meaning: "Greek root: amber / electric charge" },
+                    { text: "-ic", type: "suffix", meaning: "Suffix: relating to (adjective)" }
+                ],
+                syllables: [
+                    { chunk: "hy", rule: "Open (long /ī/)" },
+                    { chunk: "dro", rule: "Open (long /ō/)" },
+                    { chunk: "e", rule: "Open (long /ē/)" },
+                    { chunk: "lec", rule: "Closed (short /ĕ/)" },
+                    { chunk: "tric", rule: "Closed (short /ĭ/)" }
+                ]
+            },
+            {
+                word: "indispensable",
+                definition: "Absolutely necessary; impossible to do without.",
+                parts: [
+                    { text: "in-", type: "prefix", meaning: "Latin prefix: not" },
+                    { text: "dis-", type: "prefix", meaning: "Latin prefix: apart / away" },
+                    { text: "pens", type: "root", meaning: "Latin root: weigh / pay out" },
+                    { text: "-able", type: "suffix", meaning: "Suffix: capable of being (adjective)" }
+                ],
+                syllables: [
+                    { chunk: "in", rule: "Closed (short /ĭ/)" },
+                    { chunk: "dis", rule: "Closed (short /ĭ/)" },
+                    { chunk: "pen", rule: "Closed (short /ĕ/)" },
+                    { chunk: "sa", rule: "Schwa (/sə/)" },
+                    { chunk: "ble", rule: "Consonant-le (/bəl/)" }
+                ]
+            },
+            {
+                word: "transportation",
+                definition: "The system or act of moving passengers or goods from one place to another.",
+                parts: [
+                    { text: "trans-", type: "prefix", meaning: "Latin prefix: across / beyond" },
+                    { text: "port", type: "root", meaning: "Latin root: to carry" },
+                    { text: "-ation", type: "suffix", meaning: "Suffix: action or process (noun)" }
+                ],
+                syllables: [
+                    { chunk: "trans", rule: "Closed (short /ă/)" },
+                    { chunk: "por", rule: "R-controlled (/pôr/)" },
+                    { chunk: "ta", rule: "Open (long /ā/)" },
+                    { chunk: "tion", rule: "Final stable (/shən/)" }
+                ]
+            },
+            {
+                word: "resilience",
+                definition: "The capacity to recover quickly from storms, setbacks, or difficult conditions.",
+                parts: [
+                    { text: "re-", type: "prefix", meaning: "Latin prefix: back / again" },
+                    { text: "sili", type: "root", meaning: "Latin root (salire): to leap / spring" },
+                    { text: "-ence", type: "suffix", meaning: "Suffix: quality or state (noun)" }
+                ],
+                syllables: [
+                    { chunk: "re", rule: "Open (/rə/)" },
+                    { chunk: "sil", rule: "Closed (short /ĭ/)" },
+                    { chunk: "ience", rule: "Vowel-i + closed (/yəns/)" }
+                ]
+            }
+        ];
+
+        const vocabQuizItems = [
+            {
+                q: "1. 'Coastal mangroves are INDISPENSABLE for protecting shorelines during tropical storms.' Which word is a SYNONYM for indispensable?",
+                options: ["Optional", "Essential", "Fragile", "Temporary"],
+                correct: 1,
+                rationale: "'Indispensable' means absolutely necessary, making 'Essential' the closest synonym."
+            },
+            {
+                q: "2. 'Terracing steep hillsides helps MITIGATE soil erosion after heavy rainfall.' What is the ANTONYM of mitigate?",
+                options: ["Reduce", "Worsen", "Measure", "Observe"],
+                correct: 1,
+                rationale: "'Mitigate' means to lessen or reduce severity; its opposite is 'Worsen'."
+            },
+            {
+                q: "3. 'Because limestone is POROUS, rainwater sinks rapidly into underground caverns instead of pooling on the surface.' What does porous mean?",
+                options: ["Filled with tiny spaces that allow liquid to pass through", "Harder than volcanic granite", "Completely waterproof", "Coloured dark grey"],
+                correct: 0,
+                rationale: "The context clue 'rainwater sinks rapidly... instead of pooling' shows 'porous' means permeable to water."
+            }
+        ];
+
+        const glossaryEntries = [
+            { word: "Aquifer", domain: "Science & Ecology", root: "Latin aqua (water) + ferre (bear)", def: "An underground layer of permeable rock that holds fresh groundwater.", syn: "water table, reservoir", ant: "impermeable bedrock" },
+            { word: "Biodiversity", domain: "Science & Ecology", root: "Greek bio (life) + Latin diversus", def: "The variety of living species within an ecosystem.", syn: "ecological variety", ant: "monoculture, uniformity" },
+            { word: "Endemic", domain: "Science & Ecology", root: "Greek en (in) + demos (people/district)", def: "Native and restricted exclusively to a particular island or region.", syn: "indigenous, native", ant: "invasive, foreign" },
+            { word: "Mitigate", domain: "Science & Ecology", root: "Latin mitigare (to soften)", def: "To make a problem, storm impact, or risk less severe.", syn: "alleviate, lessen", ant: "aggravate, intensify" },
+            { word: "Resilience", domain: "Science & Ecology", root: "Latin resilire (to spring back)", def: "Ability of a community or ecosystem to recover after disruption.", syn: "adaptability, toughness", ant: "vulnerability, fragility" },
+            { word: "Watershed", domain: "Science & Ecology", root: "Old English wæter + scead (divide)", def: "An area of land where all rainfall drains into a shared river or bay.", syn: "drainage basin, catchment", ant: "arid desert" },
+            { word: "Sovereignty", domain: "Civics & Heritage", root: "Latin superanus (supreme)", def: "The authority of a nation to govern itself independently.", syn: "self-rule, autonomy", ant: "subjugation, dependence" },
+            { word: "Constitution", domain: "Civics & Heritage", root: "Latin constituere (establish)", def: "The supreme body of fundamental laws and citizen rights of a nation.", syn: "charter, legal code", ant: "lawlessness" },
+            { word: "Heritage", domain: "Civics & Heritage", root: "Old French eritage (inheritance)", def: "Cultural traditions, landmarks, and history passed down across generations.", syn: "legacy, patrimony", ant: "novelty" },
+            { word: "Municipal", domain: "Civics & Heritage", root: "Latin municipium (free town)", def: "Relating to a local parish council, town, or city government.", syn: "civic, local", ant: "international" },
+            { word: "Synthesize", domain: "Academic Discourse", root: "Greek syn (together) + tithenai (put)", def: "To combine ideas from multiple texts to form a new conclusion.", syn: "integrate, combine", ant: "separate, fragment" },
+            { word: "Elaborate", domain: "Academic Discourse", root: "Latin e- (out) + laborare (work)", def: "To expand upon an answer with specific textual evidence and detail.", syn: "expand, clarify", ant: "condense, omit" },
+            { word: "Consequently", domain: "Academic Discourse", root: "Latin consequi (follow closely)", def: "As a logical result or effect of a preceding cause.", syn: "therefore, accordingly", ant: "nevertheless" },
+            { word: "Criterion", domain: "Academic Discourse", root: "Greek kriterion (standard of judgment)", def: "A standard or rule by which an essay or project is evaluated.", syn: "benchmark, standard", ant: "guesswork" },
+            { word: "Inference", domain: "Academic Discourse", root: "Latin inferre (bring in)", def: "A logical conclusion drawn from text clues plus background knowledge.", syn: "deduction, conclusion", ant: "explicit fact" }
+        ];
+
+        const contrastivePatterns = [
+            {
+                feature: "1. Pluralization ('dem' vs. Inflected Plurals)",
+                creole: "Di student dem bring dem science project to di hall.",
+                sce: "The students brought their science projects to the hall.",
+                rule: "In Standard Caribbean English, plural nouns take '-s/-es' without 'dem', and possessive determiners change to 'their'."
+            },
+            {
+                feature: "2. Past-Tense Marking ('did / ben' vs. Past Verbs)",
+                creole: "Yesterday, di council did repair di coastal road after di rain.",
+                sce: "Yesterday, the council repaired the coastal road after the rain.",
+                rule: "Replace pre-verbal 'did' with standard regular (-ed) or irregular past-tense verb forms."
+            },
+            {
+                feature: "3. Predicate Adjectives (Zero Copula vs. Linking Verb)",
+                creole: "Di mangrove roots very important fi protect di shoreline.",
+                sce: "The mangrove roots are vital for protecting the shoreline.",
+                rule: "Include an explicit linking verb ('is/are/was/were') before predicate adjectives in formal PEP essays."
+            },
+            {
+                feature: "4. Collective Noun Subject-Verb Agreement",
+                creole: "The committee of prefects have decided on the new recycling rule.",
+                sce: "The committee of prefects has decided on the new recycling rule.",
+                rule: "Match the verb to the singular head noun ('committee' → 'has'), not the plural noun inside the prepositional phrase ('prefects')."
+            },
+            {
+                feature: "5. Relative Pronouns ('weh' vs. 'which / that / who')",
+                creole: "Di solar panels weh sit on di roof power all di classrooms.",
+                sce: "The solar panels that sit on the roof power all the classrooms.",
+                rule: "Use 'who' for people and 'which' or 'that' for objects and concepts in formal academic writing."
+            },
+            {
+                feature: "6. Formal Academic Transitions",
+                creole: "Plus, planting trees stop soil from wash away.",
+                sce: "Furthermore, planting native trees prevents topsoil from washing away.",
+                rule: "Upgrade informal connectors ('Plus', 'Also') to formal academic transitions ('Furthermore', 'Consequently', 'In contrast')."
+            }
+        ];
+
+        const writingPrompts = [
+            {
+                title: "Prompt 1: Persuasive Letter to Your Parish Municipal Council",
+                scenario: "<strong>Source A (Youth Eco-Survey):</strong> 78% of Grade 6 students in your parish report single-use plastic bottles clogging neighborhood gullies after heavy rain.<br><strong>Source B (Parish Sanitation Report):</strong> Installing covered mesh recycling bins and organizing monthly school clean-up drives reduced gully blockages by 45% in two pilot districts.<br><strong>Task:</strong> Write a formal persuasive letter to the Mayor of your Parish Municipal Council urging the council to fund recycling stations at all primary schools. Cite both sources and address one possible cost objection."
+            },
+            {
+                title: "Prompt 2: Informational Report on Caribbean Solar & Wind Microgrids",
+                scenario: "<strong>Source A (Energy Fact Sheet):</strong> Caribbean islands receive over 3,000 hours of bright sunshine annually, yet many communities still rely on imported fossil fuels.<br><strong>Source B (School Microgrid Pilot):</strong> A rural primary school installed rooftop solar panels with battery storage, cutting monthly electricity expenses by 60% and keeping computer labs running during grid outages.<br><strong>Task:</strong> Write an informational report explaining how renewable solar microgrids benefit Caribbean schools and communities."
+            },
+            {
+                title: "Prompt 3: Reflective Narrative — Preparing for Hurricane Season",
+                scenario: "<strong>Setting & Situation:</strong> Every June, Caribbean families check shutters, store clean water, and secure outdoor gardens before hurricane season peaks.<br><strong>Task:</strong> Write a vivid, well-structured narrative telling how you and your family or school community worked together to prepare for an approaching tropical storm, highlighting what you learned about teamwork and resilience."
+            }
+        ];
+
+        // =========================================================================
+        // 2. NAVIGATION, MODAL & TOAST HELPERS
+        // =========================================================================
+
+        function switchTab(tabKey) {
+            document.querySelectorAll('.module-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(`panel-${tabKey}`).classList.add('active');
+            document.querySelector(`.tab-btn[data-tab="${tabKey}"]`).classList.add('active');
+        }
+
+        function toggleIpModal(open) {
+            const modal = document.getElementById('ip-modal');
+            if (open) modal.classList.add('open');
+            else modal.classList.remove('open');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.display = 'block';
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.style.display = 'none';
+            }, 3200);
+        }
+
+        function speakText(text) {
+            if (!('speechSynthesis' in window)) {
+                showToast("Speech synthesis is not supported in this browser.");
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.rate = 0.92;
+            window.speechSynthesis.speak(utter);
+        }
+
+        // =========================================================================
+        // 3. MODULE 1: PEP LANGUAGE ARTS CBT SIMULATOR
+        // =========================================================================
+
+        let activeCbtKey = 'functional';
+        let cbtSelections = {};
+
+        function selectCbtSet(key) {
+            activeCbtKey = key;
+            cbtSelections = {};
+            const labels = {
+                functional: 'Set A: Multi-Source Functional Texts',
+                informational: 'Set B: Cockpit Country Watershed',
+                literary: 'Set C: The Breadfruit Tree on Hanover Ridge'
+            };
+            document.querySelectorAll('#cbt-set-selector .pill-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.textContent === labels[key]);
+            });
+            renderCbtSet();
+        }
+
+        function renderCbtSet() {
+            const data = cbtSets[activeCbtKey];
+            document.getElementById('cbt-source-pane').innerHTML = data.sourcesHtml;
+            document.getElementById('cbt-questions-heading').textContent = `${data.title} — Items`;
+            document.getElementById('cbt-result-banner').style.display = 'none';
+
+            const qPane = document.getElementById('cbt-questions-pane');
+            qPane.innerHTML = data.questions.map((item, qIdx) => {
+                const dokClass = item.dok === 'DOK 1' ? 'dok-1' : item.dok === 'DOK 2' ? 'dok-2' : 'dok-3';
+                return `
+                    <div class="mcq-item" id="cbt-q-${qIdx}">
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+                            <span class="dok-tag ${dokClass}">${item.dok}</span>
+                            <span style="font-size:0.74rem; font-weight:700; color:var(--ink-muted);" id="cbt-status-${qIdx}">Select an answer</span>
+                        </div>
+                        <p style="font-size:0.88rem; font-weight:700; color:var(--ink);">${item.q}</p>
+                        <div>
+                            ${item.options.map((opt, oIdx) => `
+                                <button class="option-btn" id="cbt-opt-${qIdx}-${oIdx}" onclick="chooseCbtOption(${qIdx}, ${oIdx})">
+                                    <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+                                </button>
+                            `).join('')}
+                        </div>
+                        <div class="rationale-box" id="cbt-rat-${qIdx}" style="display:none;">
+                            <strong>Diagnostic Explanation:</strong> ${item.rationale}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function chooseCbtOption(qIdx, oIdx) {
+            cbtSelections[qIdx] = oIdx;
+            const totalOpts = cbtSets[activeCbtKey].questions[qIdx].options.length;
+            for (let i = 0; i < totalOpts; i++) {
+                const btn = document.getElementById(`cbt-opt-${qIdx}-${i}`);
+                btn.classList.remove('selected', 'correct-reveal', 'wrong-reveal');
+                if (i === oIdx) btn.classList.add('selected');
+            }
+        }
+
+        function gradeCbtSet() {
+            const qs = cbtSets[activeCbtKey].questions;
+            let correctCount = 0;
+            const dokTotals = { 'DOK 1': [0, 0], 'DOK 2': [0, 0], 'DOK 3': [0, 0] };
+
+            qs.forEach((item, qIdx) => {
+                dokTotals[item.dok][1]++;
+                const chosen = cbtSelections[qIdx];
+                const statusEl = document.getElementById(`cbt-status-${qIdx}`);
+                const ratEl = document.getElementById(`cbt-rat-${qIdx}`);
+                ratEl.style.display = 'block';
+
+                item.options.forEach((_, oIdx) => {
+                    const btn = document.getElementById(`cbt-opt-${qIdx}-${oIdx}`);
+                    btn.classList.remove('selected');
+                    if (oIdx === item.correct) btn.classList.add('correct-reveal');
+                    else if (chosen === oIdx) btn.classList.add('wrong-reveal');
+                });
+
+                if (chosen === item.correct) {
+                    correctCount++;
+                    dokTotals[item.dok][0]++;
+                    statusEl.textContent = "✓ Mastered";
+                    statusEl.style.color = "var(--success)";
+                } else {
+                    statusEl.textContent = chosen === undefined ? "• Unanswered" : "✗ Review Strategy";
+                    statusEl.style.color = "var(--danger)";
+                }
+            });
+
+            const pct = Math.round((correctCount / qs.length) * 100);
+            let level = "Beginning";
+            if (pct >= 80) level = "Highly Proficient (PEP Ready)";
+            else if (pct >= 60) level = "Proficient";
+            else if (pct >= 40) level = "Developing";
+
+            document.getElementById('cbt-mastery-badge').textContent = level;
+            document.getElementById('cbt-score-headline').textContent = `Score: ${correctCount} / ${qs.length} (${pct}%)`;
+            document.getElementById('cbt-dok-breakdown').textContent =
+                `DOK 1: ${dokTotals['DOK 1'][0]}/${dokTotals['DOK 1'][1]} | ` +
+                `DOK 2: ${dokTotals['DOK 2'][0]}/${dokTotals['DOK 2'][1]} | ` +
+                `DOK 3: ${dokTotals['DOK 3'][0]}/${dokTotals['DOK 3'][1]}`;
+            document.getElementById('cbt-result-banner').style.display = 'block';
+            showToast(`CBT Set evaluated: ${pct}% (${level})`);
+        }
+
+        function resetCbtSet() {
+            cbtSelections = {};
+            renderCbtSet();
+        }
+
+        // =========================================================================
+        // 4. MODULE 2: VERBAL & LOGICAL REASONING (ABILITY TEST PREP)
+        // =========================================================================
+
+        let abilityFilter = 'all';
+        let abilityAnswers = {};
+        let abilityTimerId = null;
+        let abilitySecondsLeft = 300;
+        let abilityRunning = false;
+
+        function filterAbility(cat) {
+            abilityFilter = cat;
+            document.querySelectorAll('#ability-filter-group .pill-btn').forEach(btn => {
+                const text = btn.textContent;
+                const match = (cat === 'all' && text.includes('All')) ||
+                    (cat === 'Analogy' && text.includes('Analogies')) ||
+                    (cat === 'Classification' && text.includes('Classification')) ||
+                    (cat === 'Deduction' && text.includes('Deduction')) ||
+                    (cat === 'Essential Part' && text.includes('Essential'));
+                btn.classList.toggle('active', match);
+            });
+            renderAbilityGrid();
+        }
+
+        function renderAbilityGrid() {
+            const grid = document.getElementById('ability-questions-grid');
+            const filtered = abilityFilter === 'all'
+                ? abilityQuestions
+                : abilityQuestions.filter(q => q.category === abilityFilter);
+
+            grid.innerHTML = filtered.map(item => `
+                <div class="mcq-item" style="margin-bottom:0;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
+                        <span class="eyebrow">${item.category}</span>
+                        <button class="btn btn-outline btn-sm" style="padding:0.2rem 0.55rem; font-size:0.72rem;" onclick="toggleAbilityHint('${item.id}')">💡 Step-by-Step Hint</button>
+                    </div>
+                    <p style="font-size:0.88rem; font-weight:700;">${item.prompt}</p>
+                    <div id="ab-hint-${item.id}" style="display:none; margin-top:0.45rem; padding:0.5rem 0.7rem; background:#FFFBEB; border-left:3px solid var(--amber); border-radius:7px; font-size:0.78rem;">
+                        <strong>Reasoning Hint:</strong> ${item.hint}
+                    </div>
+                    <div>
+                        ${item.options.map((opt, idx) => `
+                            <button class="option-btn ${abilityAnswers[item.id] === idx ? 'selected' : ''}" id="ab-opt-${item.id}-${idx}" onclick="selectAbilityOption('${item.id}', ${idx})">
+                                <strong>${String.fromCharCode(65 + idx)}.</strong> ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <div class="rationale-box" id="ab-exp-${item.id}" style="display:none;">
+                        <strong>Solution Logic:</strong> ${item.explanation}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleAbilityHint(id) {
+            const el = document.getElementById(`ab-hint-${id}`);
+            el.style.display = el.style.display === 'none' ? 'block' : 'none';
+        }
+
+        function selectAbilityOption(id, idx) {
+            abilityAnswers[id] = idx;
+            const q = abilityQuestions.find(item => item.id === id);
+            q.options.forEach((_, oIdx) => {
+                const btn = document.getElementById(`ab-opt-${id}-${oIdx}`);
+                if (btn) {
+                    btn.classList.remove('selected', 'correct-reveal', 'wrong-reveal');
+                    if (oIdx === idx) btn.classList.add('selected');
+                }
+            });
+        }
+
+        function toggleAbilitySprint() {
+            const btn = document.getElementById('ability-sprint-btn');
+            if (abilityRunning) {
+                clearInterval(abilityTimerId);
+                abilityRunning = false;
+                btn.textContent = "Resume Sprint";
+                return;
+            }
+            if (abilitySecondsLeft <= 0) abilitySecondsLeft = 300;
+            abilityRunning = true;
+            btn.textContent = "Pause Sprint";
+            abilityTimerId = setInterval(() => {
+                abilitySecondsLeft--;
+                const m = String(Math.floor(abilitySecondsLeft / 60)).padStart(2, '0');
+                const s = String(abilitySecondsLeft % 60).padStart(2, '0');
+                document.getElementById('ability-timer').textContent = `${m}:${s}`;
+                if (abilitySecondsLeft <= 0) {
+                    clearInterval(abilityTimerId);
+                    abilityRunning = false;
+                    btn.textContent = "Start 5-Min Sprint";
+                    gradeAbilityDrill();
+                    showToast("5-Minute Reasoning Sprint complete!");
+                }
+            }, 1000);
+        }
+
+        function gradeAbilityDrill() {
+            let correct = 0;
+            abilityQuestions.forEach(item => {
+                const chosen = abilityAnswers[item.id];
+                if (chosen === item.correct) correct++;
+                const expEl = document.getElementById(`ab-exp-${item.id}`);
+                if (expEl) expEl.style.display = 'block';
+                item.options.forEach((_, oIdx) => {
+                    const btn = document.getElementById(`ab-opt-${item.id}-${oIdx}`);
+                    if (btn) {
+                        btn.classList.remove('selected');
+                        if (oIdx === item.correct) btn.classList.add('correct-reveal');
+                        else if (chosen === oIdx) btn.classList.add('wrong-reveal');
+                    }
+                });
+            });
+            const pct = Math.round((correct / abilityQuestions.length) * 100);
+            document.getElementById('ability-score-summary').style.display = 'block';
+            document.getElementById('ability-score-text').textContent = `Ability Reasoning Score: ${correct} / ${abilityQuestions.length} (${pct}%)`;
+            document.getElementById('ability-score-advice').textContent = pct >= 75
+                ? "Strong logical transfer! Keep practicing timed elimination under 45 seconds per item."
+                : "Review the solution logic below each item, focusing on relationship direction in analogies and syllogism rules.";
+        }
+
+        // =========================================================================
+        // 5. MODULE 3: 1-MINUTE ORAL FLUENCY & RECIPROCAL READING STUDIO
+        // =========================================================================
+
+        let orfWords = [];
+        let orfStates = {}; // idx -> 'miscue' | 'self'
+        let orfLastReadIdx = null;
+        let orfSeconds = 60;
+        let orfTimerId = null;
+        let orfRunning = false;
+
+        function loadOrfPassage() {
+            resetOrfProbe();
+            const key = document.getElementById('orf-passage-select').value;
+            orfWords = orfPassages[key].text.split(/\s+/);
+            orfLastReadIdx = orfWords.length - 1;
+            renderOrfTokens();
+            updateOrfMetrics();
+        }
+
+        function renderOrfTokens() {
+            const container = document.getElementById('orf-words-container');
+            container.innerHTML = orfWords.map((w, idx) => {
+                const st = orfStates[idx];
+                const cls = [
+                    'orf-word',
+                    st === 'miscue' ? 'miscue' : '',
+                    st === 'self' ? 'self-correct' : '',
+                    idx === orfLastReadIdx ? 'last-read' : ''
+                ].join(' ');
+                return `<span class="${cls}" onclick="handleOrfWordClick(${idx})">${w}</span>`;
+            }).join('');
+        }
+
+        function handleOrfWordClick(idx) {
+            const markBoundary = document.getElementById('mark-last-word-mode').checked;
+            if (markBoundary) {
+                orfLastReadIdx = idx;
+                document.getElementById('mark-last-word-mode').checked = false;
+                renderOrfTokens();
+                updateOrfMetrics();
+                showToast(`1-minute stopping boundary set at word #${idx + 1}.`);
+                return;
+            }
+            const cur = orfStates[idx];
+            if (!cur) orfStates[idx] = 'miscue';
+            else if (cur === 'miscue') orfStates[idx] = 'self';
+            else delete orfStates[idx];
+
+            renderOrfTokens();
+            updateOrfMetrics();
+        }
+
+        function updateOrfMetrics() {
+            const attempted = orfLastReadIdx !== null ? orfLastReadIdx + 1 : orfWords.length;
+            let miscues = 0;
+            Object.entries(orfStates).forEach(([k, v]) => {
+                if (Number(k) < attempted && v === 'miscue') miscues++;
+            });
+            const elapsedSeconds = Math.max(1, 60 - orfSeconds);
+            const scaleFactor = orfSeconds === 60 || orfSeconds === 0 ? 1 : (60 / elapsedSeconds);
+            const rawCorrect = Math.max(0, attempted - miscues);
+            const wcpm = Math.round(rawCorrect * scaleFactor);
+            const acc = attempted > 0 ? Math.round((rawCorrect / attempted) * 100) : 100;
+
+            document.getElementById('orf-wcpm').textContent = wcpm;
+            document.getElementById('orf-accuracy').textContent = `${acc}%`;
+
+            const tierEl = document.getElementById('orf-tier');
+            if (wcpm >= 140 && acc >= 98) {
+                tierEl.textContent = "Tier 1: Grade 6 Benchmark Met";
+                tierEl.style.color = "var(--success)";
+            } else if (wcpm >= 115 && acc >= 95) {
+                tierEl.textContent = "Tier 2: Prosody & Pacing Coaching";
+                tierEl.style.color = "var(--terracotta)";
+            } else {
+                tierEl.textContent = "Tier 3: Multisyllabic Decoding Catch-Up";
+                tierEl.style.color = "var(--danger)";
+            }
+        }
+
+        function toggleOrfTimer() {
+            const btn = document.getElementById('orf-timer-btn');
+            if (orfRunning) {
+                clearInterval(orfTimerId);
+                orfRunning = false;
+                btn.textContent = "▶ Resume Probe";
+                updateOrfMetrics();
+                return;
+            }
+            if (orfSeconds <= 0) orfSeconds = 60;
+            orfRunning = true;
+            btn.textContent = "⏸ Pause Probe";
+            orfTimerId = setInterval(() => {
+                orfSeconds--;
+                document.getElementById('orf-clock').textContent = `00:${String(orfSeconds).padStart(2, '0')}`;
+                updateOrfMetrics();
+                if (orfSeconds <= 0) {
+                    clearInterval(orfTimerId);
+                    orfRunning = false;
+                    btn.textContent = "▶ Start 01:00 Probe";
+                    showToast("60-second fluency probe finished! Click the last word read if needed.");
+                }
+            }, 1000);
+        }
+
+        function resetOrfProbe() {
+            clearInterval(orfTimerId);
+            orfRunning = false;
+            orfSeconds = 60;
+            orfStates = {};
+            orfLastReadIdx = orfWords.length ? orfWords.length - 1 : null;
+            document.getElementById('orf-clock').textContent = "01:00";
+            document.getElementById('orf-timer-btn').textContent = "▶ Start 01:00 Probe";
+            if (orfWords.length) {
+                renderOrfTokens();
+                updateOrfMetrics();
+            }
+        }
+
+        function listenToOrfModel() {
+            const key = document.getElementById('orf-passage-select').value;
+            speakText(orfPassages[key].text);
+        }
+
+        function saveReciprocalNotes() {
+            const p = document.getElementById('rr-predict').value.trim();
+            const c = document.getElementById('rr-clarify').value.trim();
+            const q = document.getElementById('rr-question').value.trim();
+            const s = document.getElementById('rr-summarize').value.trim();
+
+            if (!p && !c && !q && !s) {
+                showToast("Enter notes in at least one Reciprocal Reading role card first.");
+                return;
+            }
+            const out = document.getElementById('rr-compiled-output');
+            out.style.display = 'block';
+            out.innerHTML = `
+                <span class="eyebrow">Compiled Reciprocal Close-Reading Record</span>
+                <p style="font-family:inherit; font-size:0.86rem; margin-top:0.4rem;"><strong>1. Prediction:</strong> ${p || '—'}</p>
+                <p style="font-family:inherit; font-size:0.86rem;"><strong>2. Clarification:</strong> ${c || '—'}</p>
+                <p style="font-family:inherit; font-size:0.86rem;"><strong>3. Inquiry Question:</strong> ${q || '—'}</p>
+                <p style="font-family:inherit; font-size:0.86rem; margin-bottom:0;"><strong>4. Synthesis Summary:</strong> ${s || '—'}</p>
+            `;
+            showToast("Reciprocal Close-Reading summary compiled!");
+        }
+
+        // =========================================================================
+        // 6. MODULE 4: MORPHOLOGY, ETYMOLOGY & ACADEMIC VOCABULARY LAB
+        // =========================================================================
+
+        let selectedMorphIdx = 0;
+        let vocabQuizSelections = {};
+
+        function initMorphologyLab() {
+            const selContainer = document.getElementById('morph-word-selector');
+            selContainer.innerHTML = morphWords.map((w, idx) => `
+                <button class="pill-btn ${idx === 0 ? 'active' : ''}" onclick="selectMorphWord(${idx})">${w.word}</button>
+            `).join('');
+            selectMorphWord(0);
+
+            const vContainer = document.getElementById('vocab-quiz-container');
+            vContainer.innerHTML = vocabQuizItems.map((item, qIdx) => `
+                <div class="mcq-item">
+                    <p style="font-size:0.85rem; font-weight:700;">${item.q}</p>
+                    ${item.options.map((opt, oIdx) => `
+                        <button class="option-btn" id="vq-opt-${qIdx}-${oIdx}" onclick="selectVocabOption(${qIdx}, ${oIdx})">
+                            <strong>${String.fromCharCode(65 + oIdx)}.</strong> ${opt}
+                        </button>
+                    `).join('')}
+                    <div class="rationale-box" id="vq-rat-${qIdx}" style="display:none;">
+                        <strong>Vocabulary Insight:</strong> ${item.rationale}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectMorphWord(idx) {
+            selectedMorphIdx = idx;
+            document.querySelectorAll('#morph-word-selector .pill-btn').forEach((b, i) => {
+                b.classList.toggle('active', i === idx);
+            });
+            const item = morphWords[idx];
+            document.getElementById('morph-word-display').textContent = item.word;
+            document.getElementById('morph-definition-display').textContent = item.definition;
+
+            document.getElementById('morph-parts-container').innerHTML = item.parts.map(p => `
+                <div class="morpheme-chip ${p.type}">
+                    <span style="font-size:0.65rem; font-weight:800; text-transform:uppercase; color:var(--ink-muted);">${p.type}</span>
+                    <span class="mono" style="font-size:1.1rem; font-weight:700; color:var(--forest); margin:0.15rem 0;">${p.text}</span>
+                    <span style="font-size:0.72rem; color:var(--ink); text-align:center;">${p.meaning}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('syllable-boxes-container').innerHTML = item.syllables.map(s => `
+                <div class="syllable-box" onclick="speakText('${s.chunk}')">
+                    <div class="mono" style="font-size:1.05rem; font-weight:700; color:var(--forest);">${s.chunk}</div>
+                    <div style="font-size:0.7rem; color:var(--ink-muted); margin-top:0.15rem;">${s.rule}</div>
+                </div>
+            `).join('');
+        }
+
+        function speakSelectedMorphWord() {
+            speakText(morphWords[selectedMorphIdx].word);
+        }
+
+        function selectVocabOption(qIdx, oIdx) {
+            vocabQuizSelections[qIdx] = oIdx;
+            vocabQuizItems[qIdx].options.forEach((_, idx) => {
+                const btn = document.getElementById(`vq-opt-${qIdx}-${idx}`);
+                btn.classList.remove('selected', 'correct-reveal', 'wrong-reveal');
+                if (idx === oIdx) btn.classList.add('selected');
+            });
+        }
+
+        function gradeVocabQuiz() {
+            let right = 0;
+            vocabQuizItems.forEach((item, qIdx) => {
+                const chosen = vocabQuizSelections[qIdx];
+                if (chosen === item.correct) right++;
+                document.getElementById(`vq-rat-${qIdx}`).style.display = 'block';
+                item.options.forEach((_, oIdx) => {
+                    const btn = document.getElementById(`vq-opt-${qIdx}-${oIdx}`);
+                    btn.classList.remove('selected');
+                    if (oIdx === item.correct) btn.classList.add('correct-reveal');
+                    else if (chosen === oIdx) btn.classList.add('wrong-reveal');
+                });
+            });
+            showToast(`Vocabulary Check: ${right} / ${vocabQuizItems.length} correct!`);
+        }
+
+        function renderGlossary() {
+            const q = document.getElementById('glossary-search').value.toLowerCase().trim();
+            const domain = document.getElementById('glossary-domain-filter').value;
+            const filtered = glossaryEntries.filter(g => {
+                const matchDomain = domain === 'all' || g.domain === domain;
+                const matchText = !q ||
+                    g.word.toLowerCase().includes(q) ||
+                    g.root.toLowerCase().includes(q) ||
+                    g.def.toLowerCase().includes(q) ||
+                    g.syn.toLowerCase().includes(q);
+                return matchDomain && matchText;
+            });
+
+            document.getElementById('glossary-grid').innerHTML = filtered.map(g => `
+                <div class="stat-tile" style="background:#FFFFFF;">
+                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                        <span class="eyebrow">${g.domain}</span>
+                        <button class="btn btn-outline btn-sm" style="padding:0.18rem 0.5rem;" onclick="speakText('${g.word}')">🔊</button>
+                    </div>
+                    <h3 style="margin-top:0.25rem;">${g.word}</h3>
+                    <div class="mono" style="font-size:0.71rem; color:var(--terracotta); margin-bottom:0.35rem;">${g.root}</div>
+                    <p style="font-size:0.8rem; color:var(--ink); margin-bottom:0.45rem;">${g.def}</p>
+                    <div style="font-size:0.73rem; color:var(--ink-muted);">
+                        <strong>Syn:</strong> ${g.syn} • <strong>Ant:</strong> ${g.ant}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =========================================================================
+        // 7. MODULE 5: STANDARD CARIBBEAN ENGLISH & PERFORMANCE WRITING COACH
+        // =========================================================================
+
+        function initWritingStudio() {
+            document.getElementById('contrastive-cards-grid').innerHTML = contrastivePatterns.map(p => `
+                <div class="stat-tile" style="background:#FFFFFF;">
+                    <h3 style="font-size:0.9rem; margin-bottom:0.5rem;">${p.feature}</h3>
+                    <div style="font-size:0.78rem; padding:0.45rem 0.6rem; background:#FEF3C7; border-radius:8px; margin-bottom:0.4rem;">
+                        <strong>Jamaican Creole:</strong> <em>"${p.creole}"</em>
+                    </div>
+                    <div style="font-size:0.78rem; padding:0.45rem 0.6rem; background:#DCFCE7; border-radius:8px; margin-bottom:0.45rem;">
+                        <strong>Standard Caribbean English:</strong> "${p.sce}"
+                    </div>
+                    <p style="font-size:0.75rem; color:var(--ink-muted);">${p.rule}</p>
+                </div>
+            `).join('');
+            loadWritingPrompt();
+        }
+
+        function loadWritingPrompt() {
+            const idx = Number(document.getElementById('writing-prompt-select').value);
+            const p = writingPrompts[idx];
+            document.getElementById('writing-prompt-box').innerHTML = `
+                <span class="eyebrow eyebrow-amber">Selected PEP Writing Prompt</span>
+                <h3 style="margin-bottom:0.4rem;">${p.title}</h3>
+                <p style="font-family:inherit; font-size:0.86rem; margin-bottom:0;">${p.scenario}</p>
+            `;
+        }
+
+        const formalTransitions = [
+            "furthermore", "moreover", "consequently", "therefore", "however",
+            "in contrast", "for instance", "according to", "in conclusion",
+            "nevertheless", "as a result", "specifically", "additionally"
+        ];
+
+        function updateEssayLiveStats() {
+            const text = document.getElementById('essay-draft-box').value;
+            const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+            const lower = text.toLowerCase();
+            const foundTransitions = formalTransitions.filter(t => lower.includes(t));
+            document.getElementById('essay-word-count').textContent = `${words} words • ${foundTransitions.length} formal transitions`;
+        }
+
+        function evaluateEssayDraft() {
+            const draft = document.getElementById('essay-draft-box').value.trim();
+            const thesis = document.getElementById('org-thesis').value.trim();
+            const ev1 = document.getElementById('org-ev1').value.trim();
+            const ev2 = document.getElementById('org-ev2').value.trim();
+
+            if (!draft) {
+                showToast("Write your essay draft in Step 2 before running the rubric check.");
+                return;
+            }
+
+            const words = draft.split(/\s+/).length;
+            const sentences = draft.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
+            const lower = draft.toLowerCase();
+            const transitionsUsed = formalTransitions.filter(t => lower.includes(t));
+            const citesSources = lower.includes("source a") || lower.includes("source b") || lower.includes("according to") || lower.includes("survey") || lower.includes("report");
+            const creoleMarkers = ["dem ", "weh ", "fi ", "mi ", "unu "].filter(m => lower.includes(m));
+
+            let score = 1;
+            if (words >= 60 && sentences >= 4) score++;
+            if (transitionsUsed.length >= 2 && (citesSources || (ev1 && ev2))) score++;
+            if (words >= 120 && transitionsUsed.length >= 3 && creoleMarkers.length === 0) score++;
+
+            const levelNames = {
+                1: "Level 1 — Beginning (Expand length & evidence)",
+                2: "Level 2 — Developing (Add formal transitions & source citations)",
+                3: "Level 3 — Proficient (Strong organization & evidence)",
+                4: "Level 4 — Highly Proficient (Publication-grade PEP essay)"
+            };
+
+            const notes = [];
+            notes.push(`<strong>Length & Structure:</strong> ${words} words across ${sentences} sentences (Target for PEP Performance Task: 120–200+ words).`);
+            notes.push(`<strong>Academic Transitions (${transitionsUsed.length}):</strong> ${transitionsUsed.length ? transitionsUsed.join(', ') : 'None detected yet — try adding Furthermore, Consequently, or However.'}`);
+            notes.push(`<strong>Source Integration:</strong> ${citesSources ? 'Good use of source attribution.' : 'Cite Source A and Source B explicitly to strengthen evidence.'}`);
+            if (creoleMarkers.length > 0) {
+                notes.push(`<strong>Register Check:</strong> Detected informal Creole markers (${creoleMarkers.join(', ')}) — revise into Standard Caribbean English for formal PEP scoring.`);
+            } else {
+                notes.push(`<strong>Register Check:</strong> Consistent Standard Caribbean English register maintained.`);
+            }
+
+            const panel = document.getElementById('essay-feedback-panel');
+            panel.style.display = 'block';
+            document.getElementById('essay-rubric-headline').textContent = levelNames[score];
+            document.getElementById('essay-rubric-details').innerHTML = notes.join('<br>');
+            showToast(`Essay evaluated: ${levelNames[score].split('—')[0].trim()}`);
+        }
+
+        // =========================================================================
+        // 8. INITIALIZATION ON WINDOW LOAD
+        // =========================================================================
+
+        window.onload = function () {
+            renderCbtSet();
+            renderAbilityGrid();
+            loadOrfPassage();
+            initMorphologyLab();
+            renderGlossary();
+            initWritingStudio();
+        };
+    </script>
+</body>
+</html>

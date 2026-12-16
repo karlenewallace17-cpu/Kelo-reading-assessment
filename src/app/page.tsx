@@ -32,6 +32,13 @@ const features = [
     href:  '/grade-4-hub.html',
   },
   {
+    icon: <BookOpen className="w-6 h-6" />,
+    title: 'Grade 6 PEP Literacy & Reasoning',
+    desc:  'PEP-style Language Arts practice (DOK 1–3), verbal reasoning drills, fluency probe, word lab and writing coach.',
+    color: 'bg-brand-100 text-brand-700',
+    href:  '/grade-6-hub.html',
+  },
+  {
     icon: <Zap className="w-6 h-6" />,
     title: 'Interactive Activities',
     desc:  'Drag-and-drop phoneme segmentation, word building, flashcards, and more.',
@@ -257,8 +264,9 @@ export default function HomePage() {
           <Link href="/signup?role=teacher" className="hover:text-brand-700 transition-colors">For Teachers</Link>
           <a href="/grade-1-3-hub.html" className="hover:text-brand-700 transition-colors">Grades 1 & 3</a>
           <a href="/grade-4-hub.html" className="hover:text-brand-700 transition-colors">Grade 4</a>
+          <a href="/grade-6-hub.html" className="hover:text-brand-700 transition-colors">Grade 6</a>
         </div>
-        Global Roots Literacy & Assessment Hub © {new Date().getFullYear()} · Grades 1, 3 and 4 🇯🇲
+        Global Roots Literacy & Assessment Hub © {new Date().getFullYear()} · Grades 1, 3, 4 and 6 🇯🇲
       </footer>
     </div>
   )
