@@ -1,5 +1,5 @@
 -- ============================================================
--- ReadSmart / S.P.I.R.E.-Inspired Literacy App — Supabase Schema
+-- KELO Literacy Program — Supabase Schema
 -- ============================================================
 
 -- Enable UUID extension
@@ -69,7 +69,7 @@ CREATE TABLE lessons (
 );
 
 -- ─────────────────────────────────────────────
--- LESSON STEPS (10 S.P.I.R.E. steps per lesson)
+-- LESSON STEPS (10 structured steps per lesson)
 -- ─────────────────────────────────────────────
 
 CREATE TYPE step_type AS ENUM (

@@ -1,4 +1,4 @@
-# ReadSmart — S.P.I.R.E. Literacy App
+# KELO Literacy Program — Structured Phonics App
 ## Complete Build Plan
 
 ---
@@ -142,7 +142,7 @@ src/components/
 - [ ] Link AI passages to lessons
 
 ### Phase 7: Assessment System (Week 6)
-- [ ] Placement test (mirrors SPIRE placement flow)
+- [ ] Placement test (KELO placement flow)
 - [ ] Auto-assign starting level based on score
 - [ ] Progress monitoring assessments (every 6 weeks)
 - [ ] Fluency probe with timer + WCPM calculation
@@ -182,13 +182,13 @@ vercel --prod
 git init
 git remote add origin https://github.com/YOUR_USERNAME/readsmart-literacy.git
 git add .
-git commit -m "feat: initial ReadSmart S.P.I.R.E. platform scaffold"
+git commit -m "feat: initial KELO Literacy platform scaffold"
 git push -u origin main
 ```
 
 ---
 
-## Phonics Progression (S.P.I.R.E. Aligned)
+## Phonics Progression (KELO / Global Roots sequence)
 
 | Level | Phonics Focus |
 |---|---|

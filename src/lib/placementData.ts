@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// S.P.I.R.E.-Aligned Placement Test Data
-// Mirrors the structure of the official SPIRE 4E Placement Test:
+// KELO Literacy Placement Test Data
+// Original KELO placement sections:
 //   Section A – Letter Names
 //   Section B – Letter Sounds / Phonograms
 //   Section C – Nonsense Words (pure decoding, no sight-word advantage)
