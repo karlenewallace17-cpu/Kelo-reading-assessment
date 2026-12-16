@@ -149,6 +149,13 @@ export const SECTION_REAL_WORDS: PlacementSection = {
     { id: 'rw-18', prompt: 'contest',   answer: 'contest',   level: 4 },
     { id: 'rw-19', prompt: 'merchant',  answer: 'merchant',  level: 4 },
     { id: 'rw-20', prompt: 'displease', answer: 'displease', level: 4 },
+    // Global Roots words (original, Caribbean context)
+    { id: 'rw-gr-01', prompt: 'hut',     answer: 'hut',     level: 1 },
+    { id: 'rw-gr-02', prompt: 'crab',    answer: 'crab',    level: 2 },
+    { id: 'rw-gr-03', prompt: 'shell',   answer: 'shell',   level: 2 },
+    { id: 'rw-gr-04', prompt: 'goat',    answer: 'goat',    level: 3 },
+    { id: 'rw-gr-05', prompt: 'beach',   answer: 'beach',   level: 3 },
+    { id: 'rw-gr-06', prompt: 'sunset',  answer: 'sunset',  level: 4 },
   ],
 }
 
@@ -179,6 +186,28 @@ export const SECTION_PASSAGES: PlacementSection = {
     {
       id: 'pass-3',
       prompt: 'The lake was still and bright in the morning light. Jake and his dog raced along the grassy trail near the shore. Jake hoped to find shells and smooth stones. He made a wish and skipped a stone five times. The dog barked and splashed in the cool water.',
+      answer: '',
+      level: 3,
+      hint: '~55 words · long vowels/vowel teams · Benchmark: 90 WCPM',
+    },
+    // Global Roots passages (original, featuring the Global Roots characters)
+    {
+      id: 'pass-gr-1',
+      prompt: 'Maya has a red cup. She can fill the cup at the tap. Tariq has a big hat. He sets the hat on a log. Mateo can run in the sun. The kids sit and sip. It is fun!',
+      answer: '',
+      level: 1,
+      hint: '~40 words · CVC · Benchmark: 40 WCPM',
+    },
+    {
+      id: 'pass-gr-2',
+      prompt: 'Zuri and Mateo went to the beach with Abuela Rosa. They got a fresh fish and a bunch of plums. A small crab dug in the sand. Mateo held a shell up to his ear. Zuri said, "Shh! I think the shell can sing!"',
+      answer: '',
+      level: 2,
+      hint: '~50 words · digraphs/blends · Benchmark: 65 WCPM',
+    },
+    {
+      id: 'pass-gr-3',
+      prompt: 'The rain came down on the green hills. Mei-Lin and Tariq waited by the window and made a plan. When the rain stopped, they would plant seeds in the garden. They dreamed of sweet corn and bright peppers. At last the sun peeked out, and the friends ran outside to dig.',
       answer: '',
       level: 3,
       hint: '~55 words · long vowels/vowel teams · Benchmark: 90 WCPM',
